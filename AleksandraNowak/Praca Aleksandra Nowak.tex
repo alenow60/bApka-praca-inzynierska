@@ -1,0 +1,207 @@
+\documentclass[oneside]{amuthesis}
+
+\usepackage[utf8]{inputenc}
+
+\firstAuthor{Aleksandra Nowak}
+\firstAlbum{490084}
+\titlePL{Projekt i implementacja systemu powiadomień oraz integracji z urządzeniem IoT}
+\titleEN{Design and implementation of a notification system and IoT device integration}
+\type{inżynierska}
+\faculty{WMiI}
+\field{informatyka}
+\specialty{}
+\supervisor{Dr. Wojciecha Wawrzyniaka}
+\date{Poznań, 2026}
+
+\begin{document}
+	\maketitle
+	
+	\begin{streszczenie}
+		\textbf{Problem inżynierski:} Jak zaprojektować system powiadomień i alarmów SOS współpracujący z urządzeniem IoT, uwzględniający ograniczenia Androida i problemy z dostępnością komunikacji?
+	\end{streszczenie}
+	
+	\tableofcontents
+	
+	\chapter{[Tytuł pierwszego rozdziału]}
+	
+	\chapter{Projekt i implementacja systemu powiadomień oraz integracji z urządzeniem IoT}
+	
+	\section*{Wstęp}
+	\addcontentsline{toc}{section}{Wstęp}
+	
+	Dobór odpowiedniej technologii powiadomień mobilnych to wyzwanie każdego nowoczesnego projektu aplikacji mobilnej. W ramach projektu bApka dodatkowym etapem było zaprojektowanie warstwy integracji z urządzeniem IoT. 
+	
+	Celem niniejszego rozdziału jest analiza i opis technologii powiadomień oraz łączenia z urządzeniem IoT w ramach projektu bApka. W pierwszej części omówiono kluczowe wymagania oraz ograniczenia. Następnie zaprezentowano użytą architekturę oraz weryfikację jej działania. Skupiono się zarówno na połączeniu urządzenia IoT z warstwą serwerową, jak i na samym systemie powiadomień między urządzeniami mobilnymi.
+	
+	\section{Analiza technologii i wymagań}
+	
+	\subsection{Wymagania funkcjonalne i niefunkcjonalne systemu}
+	
+	Wymagania funkcjonalne systemu powiadomień projektu bApka wynikają bezpośrednio ze specyfikacji całego ekosystemu oraz ról występujących w systemie. Właściwe ich sformułowanie jest kluczowe dla określenia zakresu implementacji w projekcie oraz umożliwia późniejszą weryfikację kompletności rozwiązań. 
+	
+	W systemie zidentyfikowano pięciu głównych aktorów:
+	
+	\begin{itemize}
+		\item \textbf{Podopieczny} – użytkownik korzystający z aplikacji mobilnej lub dedykowanego urządzenia.
+		\item \textbf{Podopieczny hybrydowy} – użytkownik korzystający z aplikacji mobilnej, który samodzielnie zarządza swoim harmonogramem, w ten sposób łączy role podopiecznego i opiekuna.
+		\item \textbf{Opiekun} – użytkownik korzystający z aplikacji mobilnej, który monitoruje stan podopiecznego.
+		\item \textbf{System} – warstwa serwerowa odpowiedzialna za przetwarzanie zdarzeń, logowanie historii i dystrybucję powiadomień.
+		\item \textbf{Urządzenie IoT} – fizyczny moduł komunikujący się przez sieć Wi-Fi z serwerem oparty na mikrokontrolerze ESP32~\cite{esp32}.
+	\end{itemize}
+	
+	Wymagania funkcjonalne systemu powiadomień i łączności z urządzeniem IoT:
+	
+	\begin{enumerate}
+		\item \textbf{(Konfiguracja i zgody)} System przy pierwszym uruchomieniu aplikacji wymusza udzielenie zgody na otrzymywanie powiadomień oraz umożliwia personalizację sygnałów dźwiękowych.
+		\item \textbf{(Przypomnienie o lekach i aktywnościach)} System wysyła powiadomienia do aplikacji mobilnej oraz wyzwala sygnalizację dźwiękową i świetlną na urządzeniu w celu powiadomienia o porze przyjęcia leku lub wykonania pomiaru.
+		\item \textbf{(Automatyczne alerty o niskim stanie apteczki)} System na podstawie zadeklarowanej przez opiekuna liczby tabletek monitoruje ich ilość i powiadamia o zbliżającym się braku. 
+		\item \textbf{(Powiadomienia o pominiętej dawce)} System wysyła powiadomienie do opiekuna w przypadku pominięcia dawki w wyznaczonym czasie. 
+		\item \textbf{(Wyzwalanie SOS)} Podopieczny ma możliwość natychmiastowego wysłania alarmu SOS z poziomu zarówno aplikacji, jak i urządzenia IoT.
+		\item \textbf{(Natychmiastowe otrzymanie alarmu)} System po odebraniu alarmu SOS przekazuje powiadomienie o najwyższym priorytecie do opiekuna, wybudza ekran jego telefonu i wyświetla pełnoekranowy komunikat. 
+		\item \textbf{(Potwierdzenie odebrania alarmu)} Opiekun ma możliwość potwierdzenia otrzymania alarmu SOS. Informacja ta zostaje zapisana w historii systemu.
+		\item \textbf{(Monitorowanie dostępności urządzenia)} System regularnie monitoruje status połączenia z urządzeniem IoT i w przypadku wykrycia braku połączenia wysyła powiadomienie do opiekuna. 
+	\end{enumerate}
+	
+	Wymagania niefunkcjonalne systemu powiadomień i łączności z urządzeniem IoT:
+	
+	\begin{enumerate}
+		\item \textbf{(Czas reakcji i niskie opóźnienie)} Całkowity czas od wysłania alarmu SOS do wyświetlenia komunikatu pełnoekranowego na ekranie opiekuna nie może przekroczyć 5 sekund w warunkach dostępu do sieci.
+		\item \textbf{(Niezawodność i odporność na brak sieci)} Urządzenie IoT musi posiadać zdolność buforowania harmonogramu oraz zapisywania zdarzeń w pamięci podczas utraty sieci. Konieczne jest również automatyczne synchronizowanie informacji po odzyskaniu połączenia. 
+		\item \textbf{(Dostępność interfejsu)} Widok powiadomień musi być dostosowany do osób z ograniczoną sprawnością.
+		\item \textbf{(Bezpieczeństwo danych)} Komunikacja między aktorami musi odbywać się z wykorzystaniem szyfrowania, a sposób przechowywania danych musi być zgodny z rozporządzeniem RODO~\cite{rodo}.
+	\end{enumerate}
+	
+	\subsection{Ograniczenia systemu Android i wymagania bezpieczeństwa}
+	
+	Współczesne systemy mobilne nakładają szereg restrykcji na aplikacje działające w tle. Uzasadnione jest to oszczędzaniem energii i utrzymaniem wydajności urządzenia. W aplikacji bApka ograniczenia te stanowią wyzwanie, ponieważ powiadomienia o leku czy alert SOS muszą działać niezawodnie na różnych urządzeniach.
+	
+	Do najważniejszych ograniczeń systemu Android można zaliczyć następujące aspekty:
+	
+	\begin{itemize}
+		\item \textbf{Zarządzanie energią} – mechanizmy usypiające aplikacje przy dłużej wygaszonym ekranie. Blokują one procesy w tle i opóźniają dostarczanie powiadomień o niskim priorytecie~\cite{android-doze}.
+		\item \textbf{Nakładki producentów urządzeń mobilnych} – optymalizują zużycie energii, zabijając procesy w tle. 
+		\item \textbf{Kanały powiadomień} – od wersji Android 8.0 aplikacja musi kategoryzować powiadomienia za pomocą kanałów powiadomień, co pozwala na zarządzanie priorytetem i dźwiękiem. Od wersji Android 13 wymagane jest uzyskanie uprawnienia na wysyłanie powiadomień od użytkownika~\cite{android-perm,android-channels}.
+		\item \textbf{Restrykcje wyświetlania alertów na zablokowanym ekranie} – wybudzenie ekranu i wyświetlenie alertu pełnoekranowego wymaga uzyskania odpowiednich uprawnień~\cite{android-fsi}.
+	\end{itemize}
+	
+	Wymagania bezpieczeństwa aplikacji bApka to przede wszystkim ochrona danych i szyfrowanie:
+	
+	\begin{itemize}
+		\item \textbf{Dane powinny być przechowywane zgodnie z rozporządzeniem RODO} – należą one do danych o zdrowiu, co wymusza ich bezpieczne przechowywanie oraz kontrolę dostępu~\cite{rodo}.
+		\item \textbf{Przesyłanie danych musi zostać zabezpieczone przed przechwytywaniem} – komunikacja między urządzeniem IoT, backendem a aplikacją mobilną musi być zabezpieczona przed podsłuchem i modyfikacją danych. 
+		\item \textbf{Proces łączenia z urządzeniem IoT musi zapobiegać parowaniu przez osoby nieuprawnione} – konieczne jest wykorzystanie unikalnych identyfikatorów oraz tokenów uwierzytelniających, aby uniemożliwić przejęcie kontroli nad urządzeniem. 
+	\end{itemize}
+	
+	\subsection{Analiza technologii powiadomień mobilnych i komunikacji IoT}
+	
+	Na rynku powiadomień mobilnych wyróżniają się główne podejścia do dostarczania powiadomień:
+	
+	\begin{itemize}
+		\item \textbf{Utrzymywanie stałego połączenia po stronie klienta.} Aplikacja utrzymuje stałe połączenie z serwerem. Zapewnia niskie opóźnienia, jednak zużywa dużo energii, przez co komunikacja może zostać zerwana przez system. 
+		\item \textbf{Cykliczne odpytywanie serwera.} Aplikacja w regularnych odstępach czasu wysyła zapytania HTTP, sprawdzając pojawienie się nowych danych. Może zostać zablokowane przez system i zużywa dużo energii. 
+		\item \textbf{Systemowe usługi powiadomień.} To zoptymalizowane usługi oferowane przez producentów systemów operacyjnych, takie jak Firebase Cloud Messaging. Oferują mniejsze zużycie baterii oraz zasobów, a zarazem dostarczają komunikaty przy uśpionej aplikacji~\cite{fcm}.
+	\end{itemize}
+	
+	W aplikacji bApka zbudowanej w środowisku Expo (React Native) dla powiadomień mobilnych zastosowano rozwiązanie oparte na dwóch metodach dostarczania komunikatów.  
+	
+	Pierwszym z zaimplementowanych rozwiązań jest Expo Push Service, czyli wspomniane już rozwiązanie systemowej usługi push i jest ono wykorzystywane do obsługi standardowych powiadomień w aplikacji. Zostało ono wybrane ze względu na jego prostotę i spójność z ekosystemem Expo. Usługa ta korzysta ze zoptymalizowanego połączenia utrzymywanego przez sam system operacyjny. Dodatkowo push w przypadku przerwania połączenia kolejkuje powiadomienie i dostarcza je natychmiast po odzyskaniu komunikacji. Nie jest to jednak odpowiednie rozwiązanie dla priorytetowych powiadomień SOS~\cite{expo-push}.
+	
+	Ze względu na ograniczenia Expo Push Service, drugim kluczowym elementem systemu jest Firebase Cloud Messaging z biblioteką \texttt{@notifee/react-native}. Firebase Cloud Messaging (FCM) to oficjalna usługa chmurowa firmy Google. Wyróżniają się dwa główne typy ładunków przesyłanych przez FCM. Ładunek typu \emph{notification payload} obsługiwany jest automatycznie przez system operacyjny, bez potrzeby wybudzania procesu samej aplikacji. \emph{Data-only payload} wybudza aplikację w tle i zezwala na uruchomienie jej własnego kodu. To właśnie to drugie rozwiązanie używane jest do dostarczania alarmów SOS, które działają w innych warunkach niż te standardowe, takich jak praca przy zablokowanym ekranie czy wyświetlanie pełnoekranowe. W tym przypadku ładunek danych jest przekazywany bezpośrednio do kodu aplikacji. Poprzez wybór priorytetu \texttt{HIGH}, powiadomienie SOS zostaje dostarczone bez opóźnień. 
+	
+	Tabela~\ref{tabela:iot-tech} przedstawia główne podejścia łączności z urządzeniami IoT~\cite{fcm,notifee}.
+	
+	\begin{table}[h]
+		\caption{Porównanie technologii komunikacji dla urządzeń IoT}
+		\label{tabela:iot-tech}
+		\centering
+		\footnotesize
+		\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.5cm}XXXX}
+			\toprule
+			\textbf{Cecha} & \textbf{Wi-Fi + HTTPS} & \textbf{LTE-M/NB-IoT + HTTPS} & \textbf{MQTT}~\cite{mqtt} & \textbf{BLE} \\
+			\midrule
+			Połączenie & Bezpośrednie & Bezpośrednie & Pośrednie przez brokery & Lokalne, przez urządzenie mobilne \\
+			\midrule
+			Zasięg działania & Lokalny & Sieć komórkowa & Sieć Wi-Fi/LTE & Krótki \\
+			\midrule
+			Zużycie energii & Średnie & Niskie & Niskie & Bardzo niskie \\
+			\midrule
+			Opóźnienie & Niskie & Średnie & Bardzo niskie & Bardzo niskie \\
+			\midrule
+			Wymagania infrastruktury & Dostęp do Wi-Fi & Karta SIM oraz zasięg & Utrzymanie i konfiguracja brokera & Wymagane urządzenie mobilne w pobliżu \\
+			\midrule
+			Odporność na przerwanie & Wymagana implementacja kolejkowania po stronie urządzenia & Wymagana implementacja kolejkowania po stronie urządzenia & Wbudowane mechanizmy kolejkowania & Podatna na oddalanie się od urządzenia mobilnego \\
+			\bottomrule
+		\end{tabularx}
+	\end{table}
+	
+	Z kolei dla komunikacji z urządzeniem IoT wybrano zaprojektowanie interfejsu REST API, który przyjmuje sygnały z urządzenia sieciowego. Komunikacja z backendem została rozwiązana poprzez połączenie Wi-Fi. Urządzenie wysyła żądanie bezpośrednio do dedykowanego endpointu API. Zaletą tego rozwiązania jest brak zależności od bliskości telefonu podopiecznego. Wybór uzasadniony jest również prostą autoryzacją i działaniem na istniejącym API.
+	
+	\section{Projekt architektury komunikacji}
+	
+	\subsection{Komunikacja między urządzeniem IoT, backendem i aplikacją}
+	
+	Architektura aplikacji bApka opiera się na trzech niezależnych kanałach komunikacji. Centralnym pośrednikiem i punktem synchronizacji tych kanałów jest warstwa serwerowa. 
+	
+	Tabela~\ref{tabela:kanaly-komunikacji} przedstawia zestawienie trzech kanałów.
+	
+	\begin{table}[h]
+		\caption{Porównanie kanałów komunikacji w aplikacji bApka}
+		\label{tabela:kanaly-komunikacji}
+		\centering
+		\footnotesize
+		\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.3cm}XXX}
+			\toprule
+			\textbf{Kanał} & \textbf{Urządzenie IoT $\rightarrow$ Backend} & \textbf{Aplikacja mobilna $\leftrightarrow$ Backend} & \textbf{Backend $\rightarrow$ Aplikacja mobilna} \\
+			\midrule
+			Technologia & Protokół HTTPS & Protokół HTTPS & Powiadomienia push (Expo Push Service, FCM) \\
+			\midrule
+			Uwierzytelnienie & Nagłówek \texttt{Authorization: Bearer <deviceSecret>} & Token JWT użytkownika~\cite{jwt} & Token urządzenia \texttt{fcmToken}, \texttt{nativePushToken} \\
+			\midrule
+			Główne przeznaczenie & Odpytywanie o stan harmonogramu, rejestracja urządzenia, przesyłanie fizycznych interakcji z urządzenia & Zarządzanie harmonogramem, apteczką, rejestracja tokenów powiadomień push, wyzwalanie alarmu SOS z poziomu aplikacji mobilnej, potwierdzanie przyjęcia alarmu przez opiekuna & Powiadamianie o porze przyjęcia leku i powiadomienie opiekuna o alarmie SOS oraz pominiętej dawce \\
+			\bottomrule
+		\end{tabularx}
+	\end{table}
+	
+	Urządzenie IoT nie stanowi osobnego typu konta, tylko w bazie danych jest reprezentowane jako profil podopiecznego powiązanego z opiekunem. W ten sposób harmonogramy leków oraz alarmy SOS są obsługiwane przez tę samą logikę co w przypadku podopiecznego używającego aplikacji mobilnej. Ułatwiło to implementację kodu źródłowego dla urządzenia na późniejszym etapie prac niż tych nad aplikacją mobilną.
+	
+	\subsection{Parowanie urządzenia IoT z kontem i rejestracja tokenów powiadomień}
+	
+	\subsection{Projekt obsługi zdarzeń alarmowych i sytuacji awaryjnych}
+	
+	\section{Implementacja systemu powiadomień}
+	
+	\subsection{Integracja z urządzeniem IoT i obsługa zdarzeń}
+	
+	\subsection{Implementacja powiadomień zwykłych i przypomnień}
+	
+	\subsection{Implementacja pełnoekranowych alarmów SOS (Full-Screen Intent)}
+	
+	\subsection{Obsługa powiadomień w tle i na zablokowanym ekranie}
+	
+	\subsection{Integracja powiadomień z rolami opiekuna i podopiecznego}
+	
+	\section{Weryfikacja działania rozwiązania}
+	
+	\subsection{Weryfikacja poprawności obsługi zdarzeń alarmowych}
+	
+	\subsection{Weryfikacja zachowania aplikacji w różnych stanach Androida}
+	
+	\subsection{Ocena ograniczeń i niezawodności komunikacji z urządzeniem IoT}
+	
+	\section{Podsumowanie i wnioski}
+	
+	\begin{thebibliography}{11}
+		\bibitem{fcm} Dokumentacja Firebase Cloud Messaging, \url{https://firebase.google.com/docs/cloud-messaging}
+		\bibitem{expo-push} Dokumentacja Expo Push Notifications, \url{https://docs.expo.dev/push-notifications/overview/}
+		\bibitem{notifee} Dokumentacja biblioteki Notifee dla React Native, \url{https://notifee.app/react-native/docs/overview}
+		\bibitem{android-doze} Dokumentacja Android Developers -- Optimize for Doze and App Standby, \url{https://developer.android.com/training/monitoring-device-state/doze-standby}
+		\bibitem{android-perm} Dokumentacja Android Developers -- Notification runtime permission, \url{https://developer.android.com/develop/ui/compose/notifications/notification-permission}
+		\bibitem{android-channels} Dokumentacja Android Developers -- Create and manage notification channels, \url{https://developer.android.com/develop/ui/compose/notifications/channels}
+		\bibitem{android-fsi} Dokumentacja Android Developers -- Display time-sensitive notifications, \url{https://developer.android.com/develop/ui/views/notifications/time-sensitive}
+		\bibitem{rodo} Rozporządzenie Parlamentu Europejskiego i Rady (UE) 2016/679 z dnia 27 kwietnia 2016 r. w sprawie ochrony osób fizycznych w związku z przetwarzaniem danych osobowych i w sprawie swobodnego przepływu takich danych oraz uchylenia dyrektywy 95/46/WE (RODO), Dziennik Urzędowy Unii Europejskiej, L 119/1.
+		\bibitem{esp32} Dokumentacja ESP-IDF Programming Guide (ESP32), \url{https://docs.espressif.com/projects/esp-idf/en/stable/esp32/}
+		\bibitem{mqtt} Specyfikacja protokołu MQTT Version 5.0, OASIS Standard, \url{https://docs.oasis-open.org/mqtt/mqtt/v5.0/mqtt-v5.0.html}
+		\bibitem{jwt} M. Jones, J. Bradley, N. Sakimura, \emph{JSON Web Token (JWT)}, RFC 7519, \url{https://datatracker.ietf.org/doc/html/rfc7519}
+	\end{thebibliography}
+	
+\end{document}
