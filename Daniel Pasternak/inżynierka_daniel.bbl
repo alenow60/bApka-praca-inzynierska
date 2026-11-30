@@ -1,0 +1,92 @@
+\begin{thebibliography}{10}
+
+\bibitem{kaniuk_siła_pędu}
+Lech Kaniuk.
+\newblock {\em Siła Pędu}.
+\newblock OSMPower, 2018.
+
+\bibitem{istqb_glossary_testowanie}
+{ISTQB}.
+\newblock Istqb glossary -- hasło: testowanie.
+\newblock Oficjalny słownik terminów ISTQB.
+\newblock Wersja 3, dostęp: 14.11.2026.
+
+\bibitem{world_quality_report}
+{Capgemini and Sogeti and OpenText}.
+\newblock World quality report 2025: Adapting to emerging worlds.
+\newblock Technical report, Capgemini, Sogeti, 2025.
+
+\bibitem{kindredmind_caretech}
+{KindredMind Editorial Team}.
+\newblock What is caretech? care technology, roles and limits, 2026.
+\newblock Dostęp: 14.11.2026.
+
+\bibitem{bbc_horizon_scandal}
+{BBC News}.
+\newblock Post office horizon scandal: Why hundreds were wrongly prosecuted.
+\newblock BBC, 2025.
+\newblock Dostęp: 14.11.2026.
+
+\bibitem{Monolity_vs_mikroserwisy}
+{Medium}.
+\newblock Monolity vs. mikroserwisy — zalety i wady [porównanie].
+\newblock Medium, 2020.
+\newblock Dostęp: 14.11.2026.
+
+\bibitem{SQL_Injection}
+{Medium}.
+\newblock How prisma orm prevents sql injections: Aligning with owasp best
+  practices.
+\newblock Medium, 2025.
+\newblock Dostęp: 14.11.2026.
+
+\bibitem{Security_and_Trust_Render}
+{Render}.
+\newblock Security and trust.
+\newblock Render, 2026.
+\newblock Dostęp: 16.11.2026.
+
+\bibitem{Docker_a_testowanie}
+{Honorata Łyczak}.
+\newblock Jak docker może ułatwić życie testerowi?
+\newblock dlatesterow.pl, 2025.
+\newblock Dostęp: 16.11.2026.
+
+\bibitem{Piramida_testowa}
+{homeoffice}.
+\newblock Test piramid.
+\newblock engineering.homeoffice.gov.uk, 2025.
+\newblock Dostęp: 19.11.2026.
+
+\bibitem{IDOR}
+{Jakub Lipiński}.
+\newblock Test piramid.
+\newblock cyberwiedza.pl, 2024.
+\newblock Dostęp: 20.11.2026.
+
+\bibitem{Walidacja_a_Wefikacja}
+{Libertex}.
+\newblock Czy walidacja jest tym samym co weryfikacja?
+\newblock libertex.com, 2026.
+\newblock Dostęp: 21.11.2026.
+
+\bibitem{Idempotencja}
+{Co to jest idempotencja?}
+\newblock Co to jest idempotencja?
+\newblock https://startup-house.com, 2026.
+\newblock Dostęp: 22.11.2026.
+
+\bibitem{DTO}
+{Tomasz Kozon}.
+\newblock Dto - obiekt transferu danych jako nieodłączny element
+  programowania obiektowego.
+\newblock https://boringowl.io, 2023.
+\newblock Dostęp: 22.11.2026.
+
+\bibitem{Testy_komponentów}
+{Piotr Flis}.
+\newblock Cypress – testy komponentów.
+\newblock sii.pl, 2024.
+\newblock Dostęp: 22.11.2026.
+
+\end{thebibliography}
