@@ -35,43 +35,90 @@
 	
 	\section{Analiza technologii i wymagań}
 	
-	\subsection{Wymagania funkcjonalne i niefunkcjonalne systemu}
-	
-	Wymagania funkcjonalne systemu powiadomień projektu bApka wynikają bezpośrednio ze specyfikacji całego ekosystemu oraz ról występujących w systemie. Właściwe ich sformułowanie jest kluczowe dla określenia zakresu implementacji w projekcie oraz umożliwia późniejszą weryfikację kompletności rozwiązań. 
-	
-	W systemie zidentyfikowano pięciu głównych aktorów:
-	
-	\begin{itemize}
-		\item \textbf{Podopieczny} – użytkownik korzystający z aplikacji mobilnej lub dedykowanego urządzenia.
-		\item \textbf{Podopieczny hybrydowy} – użytkownik korzystający z aplikacji mobilnej, który samodzielnie zarządza swoim harmonogramem, w ten sposób łączy role podopiecznego i opiekuna.
-		\item \textbf{Opiekun} – użytkownik korzystający z aplikacji mobilnej, który monitoruje stan podopiecznego.
-		\item \textbf{System} – warstwa serwerowa odpowiedzialna za przetwarzanie zdarzeń, logowanie historii i dystrybucję powiadomień.
-		\item \textbf{Urządzenie IoT} – fizyczny moduł komunikujący się przez sieć Wi-Fi z serwerem oparty na mikrokontrolerze ESP32~\cite{esp32}.
-	\end{itemize}
-	
-	Wymagania funkcjonalne systemu powiadomień i łączności z urządzeniem IoT:
-	
+	\subsection{Wymagania systemu powiadomień}
+
+	Zadaniem systemu powiadomień w projekcie bApka jest dostarczenie informacji właściwej osobie we właściwym momencie.
+	Wymagania stawiane temu systemowi wynikają bezpośrednio ze specyfikacji całego ekosystemu oraz z ról użytkowników.
+	Ich właściwe sformułowanie pozwala określić zakres implementacji, a później zweryfikować kompletność rozwiązania.
+
+	W systemie powiadomień rola użytkownika decyduje przede wszystkim o tym, czy jest on nadawcą, czy odbiorcą danego komunikatu, oraz o tym, jakie komunikaty do niego trafiają.
+	\textbf{Podopieczny} to osoba objęta opieką, która przyjmuje leki i wykonuje pomiary.
+	Jest on odbiorcą przypomnień, a nadawcą staje się wtedy, gdy wzywa pomocy alarmem SOS.
+	\textbf{Opiekun} za pomocą aplikacji mobilnej monitoruje stan podopiecznego, dlatego to do niego trafiają powiadomienia o sytuacjach wymagających reakcji.
+	Szczególnym przypadkiem jest podopieczny, który samodzielnie zarządza swoim harmonogramem i łączy w ten sposób obie role.
+	% TODO: doprecyzować, które powiadomienia przeznaczone dla opiekuna trafiają do podopiecznego samodzielnie zarządzającego harmonogramem oraz dokąd trafia wywołany przez niego alarm SOS.
+
+	Niezależnie od roli komunikaty nie trafiają do odbiorcy bezpośrednio.
+	Pośredniczy w tym \textbf{warstwa serwerowa}, odpowiedzialna za przetwarzanie zdarzeń, zapisywanie ich historii i dystrybucję powiadomień.
+	Podopieczny może przy tym korzystać z aplikacji mobilnej lub z dedykowanego \textbf{urządzenia IoT}, czyli fizycznego modułu opartego na mikrokontrolerze ESP32~\cite{esp32}, który komunikuje się z serwerem przez sieć Wi-Fi.
+
+	Wymagania funkcjonalne określają, co system ma robić: przypominać o zaplanowanych czynnościach, ostrzegać o nieprawidłowościach oraz przekazywać alarm SOS.
+	Aby powiadomienia mogły być wyświetlane, przy pierwszym uruchomieniu aplikacja prosi użytkownika o zgodę na ich otrzymywanie oraz umożliwia personalizację sygnałów dźwiękowych.
+	Gdy nadchodzi pora przyjęcia leku lub wykonania pomiaru, system wysyła powiadomienie do aplikacji mobilnej oraz wyzwala sygnalizację dźwiękową i świetlną na urządzeniu IoT.
+	Ostrzeżenia dotyczą trzech sytuacji.
+	Na podstawie zadeklarowanej przez opiekuna liczby tabletek system monitoruje stan apteczki i powiadamia o zbliżającym się braku leku.
+	W przypadku pominięcia dawki w wyznaczonym czasie wysyła powiadomienie do opiekuna.
+	Regularnie sprawdza też status połączenia z urządzeniem IoT i po wykryciu braku połączenia również powiadamia opiekuna.
+	% TODO: doprecyzować, kto otrzymuje powiadomienie o zbliżającym się braku leku (opiekun, podopieczny czy obaj).
+
+	Najważniejszą funkcją z punktu widzenia bezpieczeństwa podopiecznego jest alarm SOS.
+	Można go wysłać natychmiast, zarówno z poziomu aplikacji mobilnej, jak i z urządzenia IoT.
+	System po odebraniu alarmu przekazuje do opiekuna powiadomienie o najwyższym priorytecie, wybudza ekran jego telefonu i wyświetla pełnoekranowy komunikat.
+	Opiekun może potwierdzić odebranie alarmu, a informacja ta zostaje zapisana w historii systemu.
+
+	Wymagania niefunkcjonalne określają natomiast, jak system ma działać.
+	Alarm SOS spełnia swoją funkcję tylko wtedy, gdy dociera niemal natychmiast, dlatego całkowity czas od jego wysłania do wyświetlenia komunikatu pełnoekranowego na telefonie opiekuna nie może przekroczyć 5 sekund w warunkach dostępu do sieci.
+	Urządzenie IoT musi z kolei działać także bez dostępu do sieci: buforować harmonogram oraz zapisywać zdarzenia w pamięci, a po odzyskaniu połączenia automatycznie synchronizować informacje z serwerem.
+	Ponieważ z aplikacji korzystają osoby starsze, widok powiadomień musi być dostosowany do osób z ograniczoną sprawnością.
+	System przetwarza ponadto dane o zdrowiu, dlatego komunikacja między urządzeniem IoT, serwerem i aplikacją mobilną musi odbywać się z wykorzystaniem szyfrowania, a sposób przechowywania danych musi być zgodny z RODO~\cite{rodo}.
+	% TODO: doprecyzować mierzalne kryteria dostępności (np. minimalny rozmiar czcionki i przycisków, kontrast), bo bez nich wymagania nie da się zweryfikować w podrozdziale o weryfikacji.
+
+	Podsumowując, system powiadomień musi spełniać następujące wymagania funkcjonalne:
+
 	\begin{enumerate}
-		\item \textbf{(Konfiguracja i zgody)} System przy pierwszym uruchomieniu aplikacji wymusza udzielenie zgody na otrzymywanie powiadomień oraz umożliwia personalizację sygnałów dźwiękowych.
-		\item \textbf{(Przypomnienie o lekach i aktywnościach)} System wysyła powiadomienia do aplikacji mobilnej oraz wyzwala sygnalizację dźwiękową i świetlną na urządzeniu w celu powiadomienia o porze przyjęcia leku lub wykonania pomiaru.
-		\item \textbf{(Automatyczne alerty o niskim stanie apteczki)} System na podstawie zadeklarowanej przez opiekuna liczby tabletek monitoruje ich ilość i powiadamia o zbliżającym się braku. 
-		\item \textbf{(Powiadomienia o pominiętej dawce)} System wysyła powiadomienie do opiekuna w przypadku pominięcia dawki w wyznaczonym czasie. 
-		\item \textbf{(Wyzwalanie SOS)} Podopieczny ma możliwość natychmiastowego wysłania alarmu SOS z poziomu zarówno aplikacji, jak i urządzenia IoT.
-		\item \textbf{(Natychmiastowe otrzymanie alarmu)} System po odebraniu alarmu SOS przekazuje powiadomienie o najwyższym priorytecie do opiekuna, wybudza ekran jego telefonu i wyświetla pełnoekranowy komunikat. 
-		\item \textbf{(Potwierdzenie odebrania alarmu)} Opiekun ma możliwość potwierdzenia otrzymania alarmu SOS. Informacja ta zostaje zapisana w historii systemu.
-		\item \textbf{(Monitorowanie dostępności urządzenia)} System regularnie monitoruje status połączenia z urządzeniem IoT i w przypadku wykrycia braku połączenia wysyła powiadomienie do opiekuna. 
+		\item uzyskanie zgody użytkownika na powiadomienia i personalizacja sygnałów dźwiękowych,
+		\item przypomnienie o porze przyjęcia leku lub wykonania pomiaru w aplikacji mobilnej i na urządzeniu IoT,
+		\item ostrzeżenie o zbliżającym się braku leku,
+		\item powiadomienie opiekuna o pominiętej dawce,
+		\item powiadomienie opiekuna o braku połączenia z urządzeniem IoT,
+		\item wysłanie alarmu SOS z aplikacji mobilnej lub z urządzenia IoT,
+		\item natychmiastowe przekazanie alarmu SOS opiekunowi w postaci komunikatu pełnoekranowego,
+		\item potwierdzenie odebrania alarmu przez opiekuna i zapisanie tego potwierdzenia w historii systemu.
 	\end{enumerate}
-	
-	Wymagania niefunkcjonalne systemu powiadomień i łączności z urządzeniem IoT:
-	
+
+	Wymagania niefunkcjonalne obejmują natomiast:
+
 	\begin{enumerate}
-		\item \textbf{(Czas reakcji i niskie opóźnienie)} Całkowity czas od wysłania alarmu SOS do wyświetlenia komunikatu pełnoekranowego na ekranie opiekuna nie może przekroczyć 5 sekund w warunkach dostępu do sieci.
-		\item \textbf{(Niezawodność i odporność na brak sieci)} Urządzenie IoT musi posiadać zdolność buforowania harmonogramu oraz zapisywania zdarzeń w pamięci podczas utraty sieci. Konieczne jest również automatyczne synchronizowanie informacji po odzyskaniu połączenia. 
-		\item \textbf{(Dostępność interfejsu)} Widok powiadomień musi być dostosowany do osób z ograniczoną sprawnością.
-		\item \textbf{(Bezpieczeństwo danych)} Komunikacja między aktorami musi odbywać się z wykorzystaniem szyfrowania, a sposób przechowywania danych musi być zgodny z rozporządzeniem RODO~\cite{rodo}.
+		\item czas dostarczenia alarmu SOS nieprzekraczający 5 sekund w warunkach dostępu do sieci,
+		\item odporność urządzenia IoT na utratę sieci,
+		\item dostosowanie widoku powiadomień do osób z ograniczoną sprawnością,
+		\item szyfrowanie komunikacji i przechowywanie danych zgodnie z RODO.
 	\end{enumerate}
-	
+
+	Nie wszystkie z tych wymagań są równie trudne do spełnienia.
+	O wyborze technologii i architekturze rozwiązania zdecydowały przede wszystkim dwa z nich: czas dostarczenia alarmu SOS oraz odporność urządzenia IoT na utratę sieci.
+	Pierwsze jest szczególnie wymagające, ponieważ alarm musi dotrzeć do opiekuna także wtedy, gdy aplikacja nie jest aktywna, a ekran telefonu jest zablokowany, czyli w warunkach, w których system Android najmocniej ogranicza działanie aplikacji.
+	Drugie wpływa na sposób komunikacji urządzenia z serwerem.
+	Oba zagadnienia omówiono w kolejnych podrozdziałach.
+
 	\subsection{Ograniczenia systemu Android i wymagania bezpieczeństwa}
+	{\color{blue}\small
+	\noindent\textbf{Uwagi do podrozdziału}
+	\begin{enumerate}
+		\item Podrozdział powinien rozwijać zakończenie 2.1.1, czyli pokazać, które wymagania są zagrożone przez które ograniczenia Androida.
+		Teraz ograniczenia są wyliczone osobno, bez odniesienia do wymagań.
+		Przykład: usypianie aplikacji i nakładki producentów zagrażają limitowi 5 sekund dla alarmu SOS, a restrykcje zablokowanego ekranu zagrażają komunikatowi pełnoekranowemu.
+		\item Na końcu potrzebny jest wniosek: jakie warunki musi spełnić technologia powiadomień, żeby mimo tych ograniczeń spełnić wymagania.
+		Taki wniosek będzie przejściem do analizy technologii w 2.1.3.
+		\item Wypunktowania zamienić na ciągły tekst, tak jak w 2.1.1.
+		Krótka lista może zostać na końcu jako podsumowanie.
+		\item Przy RODO wskazać, że chodzi o dane dotyczące zdrowia, i napisać, co z tego wynika dla samych powiadomień.
+		Na przykład: jaka treść może być widoczna na zablokowanym ekranie.
+		\item Język: ,,Uzasadnione jest to oszczędzaniem'' zamienić na ,,Wynika to z potrzeby oszczędzania''.
+		Sformułowanie ,,uprawnienia na wysyłanie powiadomień od użytkownika'' jest dwuznaczne.
+		Zamiast ,,rozporządzeniem RODO'' wystarczy ,,RODO''.
+		Ujednolicić nazwy z 2.1.1: ,,alarm SOS'' zamiast ,,alert SOS'' oraz jedno określenie serwera zamiast ,,backend'' i ,,warstwa serwerowa'' na zmianę.
+	\end{enumerate}}
 	
 	Współczesne systemy mobilne nakładają szereg restrykcji na aplikacje działające w tle. Uzasadnione jest to oszczędzaniem energii i utrzymaniem wydajności urządzenia. W aplikacji bApka ograniczenia te stanowią wyzwanie, ponieważ powiadomienia o leku czy alert SOS muszą działać niezawodnie na różnych urządzeniach.
 	
@@ -93,6 +140,10 @@
 	\end{itemize}
 	
 	\subsection{Analiza technologii powiadomień mobilnych i komunikacji IoT}
+	{\color{blue}\small\noindent\textbf{Uwaga:}
+	Podrozdział trzeba przepisać zgodnie z wcześniejszymi uwagami.
+	Warto zawsze zastanowić się, co dany rozdział lub podrozdział ma pokazywać.
+	\par}
 	
 	Na rynku powiadomień mobilnych wyróżniają się główne podejścia do dostarczania powiadomień:
 	
