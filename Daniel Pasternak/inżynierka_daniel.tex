@@ -1,0 +1,369 @@
+\documentclass[oneside,polski,logo]{amuthesis}
+\usepackage[utf8]{inputenc}
+\usepackage{authblk}
+\raggedbottom
+\usepackage{microtype}
+\usepackage{cite}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{amsmath, amsfonts, amssymb}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{xcolor}
+
+\hypersetup{
+	colorlinks=true,
+	linkcolor=black,
+	citecolor=black,
+	urlcolor=blue,
+	bookmarksopen=true
+}
+
+\usepackage{listings}
+
+
+\lstset{
+	basicstyle=\ttfamily\footnotesize,
+	tabsize=2,
+	columns=fullflexible,
+	keepspaces=true,
+	breaklines=true,
+	breakatwhitespace=false,
+	captionpos=b,
+	frame=single,
+	xleftmargin=2pt,
+	xrightmargin=2pt,
+	backgroundcolor=\color{gray!10},
+	keywordstyle=\color{blue},
+	commentstyle=\color{green!60!black},
+	stringstyle=\color{red}
+}
+
+	\firstAuthor{Daniel Pasternak}
+	\firstAlbum{492572}
+	\stsexFirstAuthor{M}
+	\titlePL{Projekt i realizacja procesu testowania systemu bApka}
+	\titleEN{Design and implementation of the bApka system testing process}
+	\type{inżynierska}
+	\field{informatyka}
+	\specialty{}
+	\supervisor{dr Wojciech Wawrzyniak}
+	\date{2026} 
+	\stread{TAK}
+	\stprotect{TAK}
+	\stdate{Poznań, \today{} r.}
+
+\begin{document}
+
+	
+	\tableofcontents
+	\newpage
+	
+	\addcontentsline{toc}{chapter}{1. Dział Dominiki}
+	\addcontentsline{toc}{chapter}{2. Dział Oli}
+	
+	\setcounter{chapter}{2}
+	
+	\chapter{Projekt i realizacja procesu testowania systemu bApka}
+	
+	\section{Wstęp}
+	\noindent\textit{,,Testowanie oprogramowania może wykazać obecność błędów, ale nigdy ich brak.''}
+	\begin{flushright}
+		--- Edsger W. Dijkstra
+	\end{flushright}
+	
+	Testowanie odgrywa kluczową rolę w każdym poważnym projekcie informatycznym. Od tego, czy aplikacja nie ma błędów, zależy reputacja twórców i firmy. Lech Kaniuk w książce ,,Siła Pędu'' opowiada, jak przez przeciążenie serwerów w aplikacji Pyszne.pl, firma PizzaPortal przejęła klientów konkurencji~\cite{kaniuk_siła_pędu}.
+	
+	Brak bezpiecznego, niezawodnego i stabilnego systemu może przyczynić się do strat wizerunkowych, finansowych, a nawet, w przypadku danych wrażliwych, problemów prawnych. Dlatego w procesie wytwarzania oprogramowania należy uwzględnić zróżnicowane rodzaje testów i wdrażać je na każdym etapie cyklu życia aplikacji.
+	
+	
+	Według definicji opracowanej przez ISTQB (wersja 3), testowanie to proces w cyklu życia oprogramowania, który ocenia jakość modułu lub systemu oraz powiązanych produktów pracy~\cite{istqb_glossary_testowanie}. Pokazuje to, że testowanie jest niezbędnym elementem w budowie produktu o wysokiej jakości. World Quality Report 2025 sugeruje, że rola testerów się zmienia i zyskuje na znaczeniu. Specjaliści ci przestają być wyłącznie twórcami i manualnymi wykonawcami testów, a stają się weryfikatorami, architektami oraz kontrolerami modeli AI w ramach tzw. inteligencji partnerskiej (Collaborative Intelligence)~\cite{world_quality_report}.
+	
+	\subsection{Rola i znaczenie testów oprogramowania w systemach klasy ,,Care-Tech''}
+	,,Care-Tech'' to pojęcie technologii wykorzystywanej do organizowania, świadczenia lub wspierania opieki. Może ona pomagać opiekunom rodzinnym, pracownikom odpłatnym, dostawcom usług oraz osobom otrzymującym wsparcie w zakresie komunikacji, planowania, prowadzenia dokumentacji i innych zadań~\cite{kindredmind_caretech}.
+	
+	 Projekt ,,bApka'' ma zapewnić bezpieczeństwo seniorom i spokój ich opiekunom, więc w pełni wpisuje się w powyższą definicję. Od tego, jak zostanie zaprojektowana aplikacja, może zależeć zdrowie, a nawet życie podopiecznych. Historia pokazuje, jak ryzykowne jest dopuszczenie do błędów w systemach o krytycznym znaczeniu dla użytkowników. System księgowy Horizon został opracowany przez japońską firmę Fujitsu. Błąd, który fałszywie generował finansowe niedobory w placówkach, przyczynił się do oskarżenia ponad 900 osób, a następnie (po wykryciu usterki w systemie) do przyznania niesłusznie oskarżonym odszkodowań w łącznej wysokości przekraczającej 1,23 miliarda funtów~\cite{bbc_horizon_scandal}.
+	 
+
+	\subsection{Zagrożenia wynikające z potencjalnych błędów i wad systemu}
+	Aplikacja do zdalnej opieki nad podopiecznymi ,,bApka'' powinna działać niezawodnie. W przypadku błędów w systemie może dojść do takich sytuacji jak:
+	\begin{itemize}
+		\item Wyciek tokenów sesyjnych skutkujący nieautoryzowanym dostępem do konta.
+		\item Wyciek danych wrażliwych z bazy, w tym nazw leków oraz harmonogramów pacjentów.
+		\item Brak powiadomienia seniora o nieprzyjętych lekach.
+		\item Brak reakcji aplikacji na wywołanie alarmu SOS.
+		\item Wyświetlenie błędnego dawkowania lub nieaktualnego harmonogramu leków.
+		
+	\end{itemize}
+	
+	Z powyższych powodów należy uwzględniać zarówno testy białoskrzynkowe, jak i czarnoskrzynkowe. Główna różnica między nimi polega na ich ukierunkowaniu i poziomie szczegółowości. Testy białoskrzynkowe są bardziej skoncentrowane na wewnętrznej strukturze i logice kodu źródłowego (obejmując testy jednostkowe i integracyjne), podczas gdy testy czarnoskrzynkowe na zewnętrznym zachowaniu i funkcjonalności, gdzie oprogramowanie jako całość jest testowane pod kątem zgodności ze specyfikacją wymagań.
+	
+
+
+
+	\newpage
+	\section{Architektura systemu i środowisko testowe}
+	Sposób testowania aplikacji zależy od jej architektury i sposobu wykonania, ponieważ dla różnych rozwiązań dostępne są odmienne wzorce technologie ich implementacji.
+	\subsection{Architektura systemu a bezpieczeństwo}
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.9\linewidth]{architektura_systemu}
+		\caption[Architektura systemu]{Architektura systemu bApka. Źródło: opracowanie własne.}
+		\label{fig:architekturasystemu}
+	\end{figure}
+	Warstwa serwerowa systemu została zrealizowana w postaci modularnego monolitu. Z mikroserwisów zrezygnowano, ponieważ w monolicie łatwiej wdrożyć bezpieczną architekturę i komunikację niż w systemie rozproszonym. Z wykorzystaniem frameworka NestJS udostępniono endpointy w architekturze REST API. W przypadku znacznego wzrostu liczby użytkowników warstwę serwerową można zmienić na mikroserwisy~\cite{Monolity_vs_mikroserwisy}.
+	
+	Backend integruje się z mikrokontrolerem ESP32 Wroom, realizuje zadania cykliczne przez Cron oraz wysyła powiadomienia przez Expo Push. Z uwagi na potrzebę bezzwłocznej reakcji aplikacji na system SOS wykorzystano do niego technologię Firebase Cloud Messaging (FCM).
+	
+	Za dane odpowiada relacyjna baza danych PostgreSQL 15, z którą komunikacja odbywa się wyłącznie za pośrednictwem narzędzia ORM Prisma. Zastosowanie tej technologii minimalizuje ryzyko wystąpienia podatności typu SQL Injection dzięki automatycznej parametryzacji zapytań oraz wymusza ścisłe typowanie struktur danych na poziomie kompilacji języka TypeScript~\cite{SQL_Injection}.
+	
+
+	Całość usług serwerowych jest hostowana w środowisku chmurowym Render, co zapewnia szyfrowanie komunikacji protokołem HTTPS. Bezpieczeństwo środowiska jest potwierdzone poprzez certyfikaty i zgodność z normami: ISO 27001, SOC 2 Type 2, GDPR-DPA, HIPAA~\cite{Security_and_Trust_Render}. Potrzeba zmiany środowiska nastąpi tylko w przypadku zbyt dużych kosztów serwera przy większej skali zapytań.
+	
+	
+	\subsection{Bezpieczeństwo danych medycznych i mechanizmy autoryzacji}
+	Ze względu na charakter systemu klasy ,,Care-Tech'', przetwarzane informacje, obejmujące dane uwierzytelniające użytkowników, wykazy przyjmowanych leków, dawkowanie, harmonogramy dnia, relacje między kontem opiekuna a konkretnym podopiecznym stanowią dane wrażliwe. Podlegają one szczególnej ochronie. Przy jednoczesnej potrzebie zapewnienia prostego i intuicyjnego mechanizmu uwierzytelniania zdecydowano się na:
+	\begin{itemize}
+	\item \textbf{logowanie za pośrednictwem konta Google} -- wykorzystujące zewnętrznego dostawcę tożsamości w standardzie Google OAuth,
+	\item \textbf{tradycyjne logowanie formularzem} -- oparte na weryfikacji adresu e-mail oraz hasła, które jest przesyłane szyfrowanym połączeniem HTTPS, a przed zapisem w bazie danych poddawane jest hashowaniu z użyciem algorytmu bcrypt.
+	\end{itemize}
+
+	Niezależnie od metody uwierzytelniania, po pomyślnej weryfikacji tożsamości serwer generuje token sesyjny JWT (JSON Web Token), który jest następnie dołączany przez aplikację w nagłówku HTTP \texttt{Authorization} przy każdym kolejnym żądaniu do REST API. Ten mechanizm zapewnia ciągłość sesji, która jest kluczowym elementem, zwłaszcza w przypadku korzystania z aplikacji przez osoby starsze.
+	
+	W projektowanym systemie ważna jest również kontrola dostępu oparta na rolach, rozróżniająca uprawnienia opiekuna oraz seniora. Niezbędne jest również zapewnienie bezpiecznej komunikacji między konkretnymi podopiecznymi a ich opiekunami.
+	NestJS Guard weryfikuje ważność JWT, a logika aplikacji dodatkowo sprawdza powiązanie opiekun–podopieczny w PostgreSQL.
+
+	
+	\subsection{Projekt środowiska i scenariuszy testowych}
+	Ze względu na potrzebę dokładnej weryfikacji aplikacji klasy ,,Care-Tech'', podzielono testowanie na poszczególne obszary badań:
+	\begin{itemize}
+		\item \textbf{testy funkcjonalne} -- weryfikacja poprawności działania kluczowych oraz niezbędnych funkcji aplikacji (zarządzanie lekami, alertami i harmonogramami), procesów uwierzytelniania oraz reguł kontroli dostępu i izolacji danych między rolami opiekuna i seniora,
+		\item \textbf{testy wydajnościowe i obciążeniowe} -- pomiar czasu oraz potencjalnych opóźnień komunikacji End-to-End oraz odpowiedzi interfejsu REST API. Odporność bazy danych PostgreSQL pod wpływem wielu równoczesnych żądań, weryfikacja niezawodności zadań cyklicznych Cron,
+
+		\item \textbf{automatyzacja procesu testowania w środowisku GitHub} --  ochrona gałęzi głównej ,,main'' przed wprowadzeniem przez programistów kodu powodującego błędy. Integracja z GitHub Actions.
+	\end{itemize}
+	Najważniejsze testy automatyczne zostały włączone podczas próby scalenia zmian z gałęzią główną, aby zabezpieczyć opublikowaną aplikację przed potencjalnym wprowadzaniem błędów.
+	
+	Aby uniknąć kosztów związanych z ograniczeniami zasobów serwera w Render, zdecydowano się na przeprowadzenie pomiarów w środowisku lokalnym odpowiadającym konfiguracji produkcyjnej, mając na uwadze, że hosting Render może mieć inne charakterystyki wydajnościowe. Środowisko testowe przygotowano lokalnie z wykorzystaniem Dockera oraz narzędzia docker-compose. Zdefiniowanie w pliku konfiguracyjnym odizolowanych kontenerów dla backendu oraz bazy danych PostgreSQL 15 pozwoli na wierne odwzorowanie technologii. Umożliwia również szybkie usuwanie zbędnych danych ze środowiska oraz zwiększa prawdopodobieństwo identycznego działania systemu po wdrożeniu go do środowiska produkcyjnego~\cite{Docker_a_testowanie}.
+	\section{Testy funkcjonalne}
+	\subsection{Dobre praktyki i strategia}
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.9\linewidth]{D:/app/test-pyramid}
+		\caption[Piramida testowa]{Opracowana przez homeoffice.gov.uk}
+		\label{fig:test-pyramid}
+	\end{figure}
+	Piramida testów inżynierii oprogramowania to strategiczny model, który kładzie nacisk na zoptymalizowane podejście do testowania na różnych poziomach~\cite{Piramida_testowa}. Każda warstwa symbolizuje inny rodzaj testów i sugeruje, w jakich obszarach powinno być ich najwięcej. Model ten stanowi jednak tylko punkt odniesienia, który należy dopasować do specyfiki oraz wymagań danego projektu.
+	
+	\begin{itemize}
+		\item Testy jednostkowe (niższego rzędu) -- powinny być szybkie do napisania i mają sprawdzać najmniejsze możliwe obszary aplikacji. Zapewniają programistom natychmiastową informację zwrotną o ewentualnych defektach w izolowanych fragmentach kodu.
+		\item Testy kontraktowe -- weryfikują, czy format danych jest przesyłany prawidłowo między danymi komponentami w aplikacji.
+		\item Testy komponentów -- sprawdzają, czy dany odizolowany moduł działa jako całość.  
+		\item testy integracji komponentów  -- pozwalają upewnić się, czy moduły wewnątrz jednej aplikacji poprawnie się ze sobą komunikują.
+		\item Testy integracyjne -- weryfikują współpracę z rzeczywistymi elementami infrastruktury zewnętrznej, takimi jak baza danych czy zewnętrzni dostawcy usług.
+		\item Testy End-to-End -- najdłuższe i najbardziej skomplikowane testy obejmujące pełne scenariusze poruszania się po aplikacji przez użytkownika.
+	\end{itemize}
+	
+\begin{table}[htbp]
+	\centering
+	\caption{Porównanie poziomów piramidy testów pod kątem izolacji warstw architektury aplikacji NestJS.}
+	\label{tab:piramida_testow_porownanie}
+	\renewcommand{\arraystretch}{1.3}
+	\begin{tabularx}{\textwidth}{X c c c}
+		\toprule
+		\textbf{Poziom testów} & \textbf{Kontroler} & \textbf{Serwis} & \textbf{Baza danych} \\
+		\midrule
+		\textbf{Jednostkowe} & Pominięty & Rzeczywisty & Atrapa (mock)\\
+		\addlinespace
+		\textbf{Kontraktowe} & Rzeczywisty & Atrapa (mock) & Pominięta\\
+		\addlinespace
+		\textbf{Komponentowe} & Rzeczywisty & Rzeczywisty & Atrapa (mock)\\
+		\addlinespace
+		\textbf{Integracyjne / E2E} & Rzeczywisty & Rzeczywisty & Rzeczywista\\
+		\bottomrule
+	\end{tabularx}
+\end{table}
+			
+	\subsection{Testy jednostkowe logiki biznesowej i reguł dostępu}
+	Ze względu na liczbę planowanych testów zdecydowano się na ich podział na kategorie i odrębne pliki źródłowe. 
+	
+	Testy jednostkowe izolują logikę od I/O; aktorzy i zasoby są reprezentowane identyfikatorami oraz stubami Prisma; weryfikacja na żywym PostgreSQL należy do warstwy testów integracyjnych / E2E. Zapewnia to większą prędkość oraz izoluje zewnętrzne przyczyny błędów w danym module. W tym celu powstał plik \texttt{prisma.mock.ts} odwzorujący fragment API klienta Prisma używany w backendzie.
+	
+	Lista wszystkich testów jednostkowych jest dostępna w załączniku: DODAJ ZAŁĄCZNIK
+	Część testów została oznaczona jako krytyczna, aby przy automatyzacji z Github Action nie dopuścić do ich publikacji.
+	 
+	\subsubsection{Reguły dostępu i ochrona przed IDOR}
+	IDOR, czyli Insecure Direct Object References, to rodzaj ataku, w którym atakujący wykorzystuje bezpośrednie odwołanie do obiektu, co może prowadzić do uzyskania dostępu do danych, gdzie nie powinien mieć uprawnień~\cite{IDOR}.
+		
+	Reguły zawarte w kategorii A służą weryfikacji, czy aplikacja poprawnie przydziela dostęp do danych konkretnym osobom. Są weryfikowane jako pierwsze, ponieważ IDOR jest jedną z najniebezpieczniejszych podatności dla bezpieczeństwa danych.
+	
+	Podczas pisania reguł uwzględniono inny dostęp do danych w przypadku seniorów z opiekunem oraz seniorów samodzielnych. Weryfikacja objęła zarówno dostęp do zasobów własnych, jak i zasobów innych użytkowników aplikacji.
+	Wszystkie testy z tej kategorii są zawarte w pliku \texttt{category-a-access-rules.spec.ts}.
+	
+	
+	W celu zilustrowania przyjętego podejścia na wyciągu~\ref{lst:test-access} przedstawiono przypadek testowy A-02 dla klasy \texttt{AccessControlService}:
+	
+	\noindent\begin{minipage}{\linewidth}
+	\begin{lstlisting}[caption={Implementacja A-02 weryfikującego reguły dostępu i ochronę przed podatnością IDOR. Źródło: opracowanie własne.}, label={lst:test-access}]
+describe('A-02 paired caretaker', () => {
+	it('allows caretaker with isPaired=true to access dependent data', async () => {
+		prisma.connection.findFirst.mockResolvedValue({ id: 'c1' });
+				
+		await expect(
+		access.assertCanAccessUser('care-1', 'dep-1')).resolves.toBeUndefined();
+				
+		expect(prisma.connection.findFirst).toHaveBeenCalledWith({
+			where: {
+				caretakerId: 'care-1',
+				dependentId: 'dep-1',
+				isPaired: true,
+			},
+			select: { id: true },
+		});
+	});
+});
+\end{lstlisting}
+\end{minipage}
+	
+	W przypadku A-02 zasymulowano istnienie relacji za pomocą \texttt{mockResolvedValue}, a następnie za pomocą asercji \texttt{toHaveBeenCalledWith} potwierdzono, że zapytanie do warstwy ORM wymusza warunek \texttt{isPaired: true} - zapobiega uzyskaniu dostępu na podstawie niezaakceptowanego zaproszenia.
+	
+	
+	\subsubsection{Tożsamość i ograniczenia mechanizmów uwierzytelniania}
+	Testy z kategorii B obejmują bezpieczeństwo logowania i rejestracji. Walidacja sprawdza, czy przesłane informacje są akceptowalne i dokładne, natomiast weryfikacja potwierdza tożsamość użytkownika na podstawie zwalidowanych dokumentów~\cite{Walidacja_a_Wefikacja}. Testy obejmują obydwa te zagadnienia.
+	
+	Walidacja dotyczy normalizacji adresu e-mail, odrzucania formatów
+	wrogich lub spoofujących takich jak znaki kontrolne, CRLF, homoglify Unicode
+	oraz granic długości hasła zgodnych z ograniczeniami bcrypt.
+	
+	Kategoria obejmuje analizę poprawności hasła, rejestrację z ochroną przed duplikatem konta, a także logowanie Google
+	przy braku lub niezweryfikowanym e-mailu.
+	
+	Dodatkowo badane jest ograniczenie częstości żądań auth (rate limiting)
+	oraz fail-fast konfiguracji \texttt{JWT\_SECRET}.
+	
+	\subsubsection{Harmonogramy oraz okno czasowe dawek}
+	Testy kategorii C weryfikują niezbędne funkcjonalności aplikacji, które zapewniają prawidłowe przyjmowanie leków przez seniora. Część przypadków dotyczy mechaniki prostego dodawania leków do kalendarza zależnie od metody \texttt{ONCE}, \texttt{REGULAR} i \texttt{TEMPORARY}. Sprawdzono również zgodność logiki backend z interfejsem wyświetlanym przez seniora.
+	
+	Druga grupa testów weryfikuje metodę \texttt{SchedulesService.markDose}
+	w izolacji od PostgreSQL i kanałów push. Analizowana jest reakcja aplikacji, gdy status dawki seniora zmieni się na \texttt{TAKEN}, \texttt{LATE} lub \texttt{MISSED}. 
+	\subsubsection{Zapas leków w apteczce}
+	Zakładka ,,Apteczka'' służy do informowania opiekuna i seniora, jeśli dany lek się kończy. Często leki specjalistyczne nie pojawiają się w każdej aptece, więc potrzebna jest szybsza świadomość o kończącym się zapasie. W ramach kategorii D sprawdzono, czy system poprawnie odejmuje i dodaje leki z apteczki oraz czy wyświetla komunikaty o kończącym się zapasie.
+	
+	Test D-04 sprawdza też idempotentność. Idempotencja oznacza własność operacji lub funkcji, której wielokrotne zastosowanie daje ten sam wynik co jednorazowe wykonanie. Oznacza to, że powtórzenie działania nie wywołuje żadnych dodatkowych efektów poza początkowym wykonaniem. W aplikacji testy weryfikują, czy po dwukrotnym kliknięciu przycisku z przyjętą dawką, lek nie zostanie odjęty 2 razy~\cite{Idempotencja}.
+	
+	Ponadto zweryfikowano poprawność obliczania zapasu leków oraz datę końca opakowania.
+	\subsubsection{Parowanie nowych użytkowników}
+	Sześciocyfrowy kod PIN służy jako podstawa do połączenia konta seniora z opiekunem. Potrzeba testów w tym obszarze jest uzasadniona, bo zapobiega nieprawidłowym powiązaniom użytkowników w bazie danych. W kategorii E upewniono się, że kod weryfikacyjny może utworzyć tylko senior niezależny oraz sprawdzono reakcję systemu na próbę łączenia użytkowników poprzez wygasły kod.
+	\subsubsection{Powiadomienia i Cron}
+	W ramach kategorii F zweryfikowano działanie modułu powiadomień \texttt{NotificationsService}, generatorów treści komunikatów w języku polskim i angielskim oraz zadań cyklicznych uruchamianych w tle \texttt{CronService}. Sprawdzana jest mechanika działania tokenów FCM w Firebase oraz harmonogramowanie wyzwoleń w module Cron.
+	\subsubsection{React Native i nawigacja}
+	W kategorii G rozdzielono warstwę React Native / Expo od backendu, aby sprawdzić nawigację warstwy klienta. Zweryfikowano, czy nawigacja trafia na właściwy ekran oraz czy niesparowanemu seniorowi zależnemu wyświetla się ekran \texttt{/enter-pin} potrzebny do sparowania go z opiekunem. 
+	\subsubsection{Interakcje seniora}
+	Kategoria H sprawdza reakcję aplikacji na interakcje seniora w głównym panelu Dashboard. Senior musi potwierdzać nastrój i SOS dopiero po świadomym wyborze (zatwierdzeniu w oknie ,,open confirm''). Sprawdzono co się dzieje, gdy senior próbuje potwierdzić przyjęcie leku o złej porze.
+	\subsection{Testy kontraktowe interfejsu REST API i walidacji danych}
+	Testy kontraktowe pozwalają zweryfikować wyłącznie wymianę danych na granicy interfejsu API pomiędzy aplikacją mobilną a serwerem. W szczególności:
+	\begin{itemize}
+		\item Kody odpowiedzi HTTP
+		\item Odrzucanie niepoprawnych obiektów DTO na wejściu
+		\item Spójność struktury i typów zwracanych ładunków JSON
+	\end{itemize}
+	
+	\begin{table}[H]
+		\centering
+		\caption[Kody odpowiedzi HTTP weryfikowane w testach kontraktowych]{Najważniejsze kody odpowiedzi HTTP użyte w testach. Źródło: opracowanie własne.}
+		\label{tab:contract-http-codes}
+		\small
+		\renewcommand{\arraystretch}{1.3}
+		\begin{tabular}{@{}c l p{10cm}@{}}
+			\toprule
+			\textbf{Kod} & \textbf{Znaczenie} & \textbf{Przykład zastosowania w systemie ,,bApka''} \\
+			\midrule
+			\texttt{200} & \textit{OK} & Poprawne potwierdzenie przyjęcia dawki leku (\texttt{markDose}). \\
+			\texttt{201} & \textit{Created} & Pomyślne utworzenie nowego zasobu: rejestracja konta, dodanie harmonogramu lub pozycji w magazynie leków. \\
+			\texttt{400} & \textit{Bad Request} & Niepoprawne ciało żądania, błąd walidacji obiektu DTO lub naruszenie reguły biznesowej serwisu. \\
+			\texttt{401} & \textit{Unauthorized} & Brak nagłówka \texttt{Authorization} lub przesłanie nieprawidłowego bądź wygasłego tokenu JWT. \\
+			\bottomrule
+		\end{tabular}
+	\end{table}
+	
+	DTO, skrót od Data Transfer Object, odnosi się do obiektów transferu danych, które są nieodłącznym elementem programowania obiektowego. To koncepcja szeroko stosowana w architekturze oprogramowania, nie tylko ze względu na jej zdolność do poprawy czytelności i utrzymania kodu, ale także dla zwiększenia wydajności. DTO jest specjalnym rodzajem obiektu, mającym za zadanie przenieść dane między procesami, modułami czy różnymi warstwami aplikacji - bez jakiejkolwiek logiki biznesowej. Ideą ich istnienia jest umożliwienie prostego przekazywania danych w ramach systemu, zdecydowanie ułatwiając procesy związane z komunikacją i manipulacją danymi~\cite{DTO}.
+	
+	15 testów kontraktowych zdecydowano się podzielić na 3 grupy:
+	
+	\begin{itemize}
+		\item \textbf{Uwierzytelnianie i autoryzacja (R-01 -- R-05):} Walidacja danych wejściowych przy logowaniu i rejestracji. Odrzucenie niepoprawnych formatów zapytań.
+		\item \textbf{Harmonogramy i rejestracja dawek (R-06 -- R-10):} Kontrola formatu godziny podczas tworzenia harmonogramu, walidacja dozwolonych statusów przyjęcia dawki  oraz weryfikacja kształtu zwracanych obiektów JSON dla scenariuszy pozytywnych.
+		\item \textbf{Zarządzanie apteczką i profilem użytkownika (R-11 -- R-15):} Odrzucanie brakujących nazw lub ujemnych wartości zapasu leków przy dodawaniu pozycji do apteczki, potwierdzenie struktury utworzonego zasobu oraz walidacja aktualizacji danych użytkownika.
+	\end{itemize}
+	
+	\subsection{Testy komponentowe}
+	W kontekście aplikacji serwerowej komponent stanowi pojedynczy moduł NestJS, w którym warstwa HTTP oraz serwis współpracują ze sobą jako spójna całość w izolacji od bazy danych.
+	
+	Zaletą  jest to, że są one realizowane w zbliżonym środowisku izolowanym co testy jednostkowe. To pozwala w szybki sposób wykryć ewentualne nieprawidłowości, co skutkuje wczesną i stosunkowo niedrogą naprawą~\cite{Testy_komponentów}.
+	
+	W aplikacji testy K-01 -- K-08 weryfikują, czy izolowane moduły backendu NestJS (warstwa HTTP + rzeczywisty serwis) poprawnie odpowiadają za generowanie i użycie PIN-u parującego, rejestrację konta, utworzenie harmonogramu oraz wysyłkę SOS.
+	\subsection{Testy integracji komponentów}
+	Aplikacja posiada 6 testów integracyjnych komponentów (CI-01 -- CI-06). Sprawdzono jak komponenty (między innymi te, które zostały przetestowane w poprzednim dziale) ze sobą współpracują. Przykładowo w teście CI-01 połączono testy (K-03 i K-04).
+	
+	K-03 odpowiada za generowanie PIN-u, a K-04 za sparowanie użytkowników. W rzeczywistości jednak to jeden proces biznesowy. Senior może się sparować tylko kodem, który wcześniej utworzył opiekun. CI-01 łączy te kroki w jedną sekwencję na wspólnym stanie mock Prisma, dzięki czemu weryfikowano przepływ danych między nimi.
+	
+	
+	\subsection{Testy integracyjne z bazą danych PostgreSQL}
+	Testy integracyjne korzystają z systemu zarządzania bazą PostgreSQL, jednak nie funkcjonują na bazie produkcyjnej czy deweloperskiej z prawdziwymi danymi użytkowników. Uruchamiana jest osobna, izolowana instancja bazy w kontenerze Docker na porcie 5434, przeznaczona wyłącznie na potrzeby testów.
+	
+	Usługi Expo Push i Firebase zostały jednak zastąpione atrapami usług zewnętrznych w celu uniknięcia niepotrzebnych kosztów.
+	\subsection{Testy kompleksowe (E2E)}
+	W ramach dwóch scenariuszy (E-01 oraz E-02) zweryfikowano realistyczne ścieżki korzystania z aplikacji. Podobnie jak w testach integracyjnych wykorzystano z prawdziwą bazę postgreSQL i zmockowano usługi push oraz cron.
+	
+	\subsubsection{Scenariusz E-01}
+	Scenariusz pozytywny, gdzie wszystko zostało zrobione zgodnie z regułami
+	\begin{enumerate}
+	\item Zakładamy konta opiekuna i seniora.
+	\item Opiekun generuje 6-cyfrowy PIN.
+	\item Senior wpisuje ten PIN i konta się łączą ze sobą.
+	\item Opiekun dodaje leki do apteczki.
+	\item Opiekun ustawia dawkę leku w harmonogramie.
+	\item Na liście harmonogramów widać ten wpis.
+	\item Senior potwierdza przyjęcie dawki (system zapisuje TAKEN albo LATE, zależnie od czasu).
+	\item Senior wysyła SOS.
+	\item Opiekun otwiera listę SOS seniora.
+	\end{enumerate}
+	\subsubsection{Scenariusz E-02}
+	Scenariusz z negatywną ścieżką, gdzie użytkownik próbuje zrobić coś niedozwolonego.
+	\begin{enumerate}
+		\item Zakładamy konto opiekuna i konto seniora — bez sparowania PIN-em.
+		\item Obcy opiekun próbuje dodać seniorowi wpis w harmonogramie.
+		\item System odmawia (brak uprawnień) — nie można zarządzać cudzym seniorem bez pairingu. Oczekujemy błędu 403
+		
+	\end{enumerate}
+	\section{Testy wydajnościowe i obciążeniowe}
+	
+	\subsection{Testy obciążeniowe interfejsu API i zapytań bazodanowych}
+	
+	\subsection{Badanie niezawodności zadań cyklicznych (NestJS Cron)}
+	
+	\subsection{Pomiar opóźnień krytycznych (SOS)}
+
+	\section{Automatyzacja procesu testowania w środowisku GitHub}
+	
+	\subsection{Architektura potoku ciągłej integracji (GitHub Actions)}
+	
+	\subsection{Konfiguracja izolowanego środowiska bazodanowego w potoku CI}
+	
+	\subsection{Kontrola pokrycia kodu (Code Coverage) i ochrona gałęzi głównej}
+
+	\section{Podsumowanie i analiza wyników badań}
+	
+	\subsection{Zestawienie zbiorcze wyników i wykrytych defektów}
+	
+	\subsection{Ocena spełnienia wymagań i kierunki dalszego rozwoju}
+	
+	
+
+
+
+
+
+\bibliographystyle{unsrt}
+\bibliography{bibliografia}
+\end{document}
