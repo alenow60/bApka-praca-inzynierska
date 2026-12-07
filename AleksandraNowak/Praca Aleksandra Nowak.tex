@@ -164,9 +164,60 @@
 	
 	Urządzenie IoT nie stanowi osobnego typu konta, tylko w bazie danych jest reprezentowane jako profil podopiecznego powiązanego z opiekunem. W ten sposób harmonogramy leków oraz alarmy SOS są obsługiwane przez tę samą logikę co w przypadku podopiecznego używającego aplikacji mobilnej. Ułatwiło to implementację kodu źródłowego dla urządzenia na późniejszym etapie prac niż tych nad aplikacją mobilną.
 	
+	W kanale komunikacji urządzenia IoT zastosowano mechanizm systematycznego odpytywania zamiast stałego połączenia. Urządzenie co 10 sekund wysyła żądanie GET iot/device/me/state, na podstawie którego serwer stwierdza czy w najbliższym czasie wystąpiła pominięta dawka leku. Jeśli dawka oczekuje na przyjęcie serwer aktywuje sygnalizację dźwiękową i świetlną  i aktualizuje znacznik ostatniej aktywności. 
+	
+	Zdarzenia fizyczne na urządzeniu inicjowane są za pomocą POST wraz z unikalnym identyfikatorem co zabezpiecza przed ich zduplikowaniem. 
+	Po stronie serwera powiadomienia generowane są w dwóch trybach. Przypomnienia o lekach, informacja o pominiętej dawce oraz niskim stanie apteczki wyzwalane są przez cykliczne zadanie harmonogramu co minutę i wysyłane przy użyciu Expo Push Service. Alarmy SOS przetwarzane są synchronicznie, w chwili odebrania POST serwer natychmiast wysyła powiadomienie wysokiego priorytetu bezpośrednio przez FCM. 
+	
+	
+	
+	
 	\subsection{Parowanie urządzenia IoT z kontem i rejestracja tokenów powiadomień}
 	
+	Proces parowania urządzenia IoT został zaprojektowany, by zapewnić bezpieczeństwo przy jednoczesnej prostocie działania. 
+	
+	Krok 1: Uwierzytelniony opiekun wysyła żądanie utworzenia nowego urządzenia. Następnie serwer generuje unikalny publiczny identyfikator urządzenia oraz jednorazowy, 8-znakowy kod, którego skrót SHA-256 jest aktywny przez 15 minut. Jednocześnie w systemie tworzony jest profil podopiecznego, powiązany z kontem opiekuna. 
+	
+	Krok 2: Nowe urządzenie ESP32 uruchamia własny punkt dostępowy Wi-Fi oraz lokalny portal konfiguracyjny pod adresem IP 192.168.4.1. Użytkownik łączy się z Wi-Fi urządzenia i uzupełnia dane na temat sieci, na której docelowo będzie operować urządzenie, na przykład domowej. Dane te zapisywane są w nieulotnej pamięci mikrokontrolera. 
+	
+	Krok 3: Po połączeniu z siecią docelową urządzenie wysyła żądanie rejestracji. Backend weryfikuje poprawność oraz ważność tego żądania i unieważnia kod jednorazowy. Następnie generuje długoterminowy 32-bajtowy klucz urządzenia i zapisuje w bazie jego skrót SHA-256, w odpowiedzi HTTP zwracając klucz jawny. Urządzenie zapisuje 32-bajtowy klucz w swojej pamięci i od tego momentu autoryzuje nim każde kolejne żądanie. 
+	
+	Podczas pierwszego uruchomienia aplikacji pobierane są dwa niezależne tokeny powiadomień:
+	
+	\begin{itemize}
+	\item \texttt{getExpoPushTokenAsync()} -- pobiera identyfikator dla usługi Expo Push Service.
+	\item \texttt{getDevicePushTokenAsync()} -- pobiera natywny token usługi Firebase Cloud Messaging dla systemu Android.
+	\end{itemize}
+	
+	
+	
+	Przed przypisaniem tokenów do zalogowanego konta serwer usuwa te same wartości tokenów z innych rekordów w bazie, aby zapobiec duplikacji tokenów przy zmianie konta na danym urządzenia. Podczas wylogowania oba tokeny są czyszczone w bazie. 
+	
+	Opiekun posiada zapisane w bazie tokeny powiadomień i jest powiązany relacją z kontem podopiecznego, do którego jest przypisane urządzenie IoT. Dzięki temu urządzenie IoT nie odbiera powiadomień push, tylko wysyła zdarzenia do Backendu.
+	
+	
+	
 	\subsection{Projekt obsługi zdarzeń alarmowych i sytuacji awaryjnych}
+	
+	 Backed aplikacji bApka rozróżnia 2 typy zdarzeń alarmowych. 
+	Zdarzenia standardowe to przypomnienia o aktywnościach, powiadomienia o pominiętej dawce, alerty o niskim stanie apteczki. Powiadomienia te są obsługiwane poprzez cykliczne odpytywanie serwera i dostarczane za pośrednictwem Expo Push Service.
+	Natomiast zdarzenia alarmowe to alarm SOS wyzwalany przez podopiecznego poprzez urządzenie IoT lub aplikację mobilną i są one obsługiwane synchronicznie w celu zachowania najwyższego priorytetu. 
+	
+	Obsługa alarmów SOS w aplikacji bApka:
+	1.	niezależnie od źródła zgłoszenia Backend zapisuje zdarzenie w historii i odnajduje wszystkich opiekunów powiązanych z danym podopiecznym
+	2.	Poprzez FCM serwer wysyła komunikat wysokiego priorytetu w formie ładunku danych, dzięki czemu system Android przekazuje wspomniany ładunek bezpośrednio do kodu aplikacji działającej w tle. 
+	3.	Aplikacja opiekuna za pomocą biblioteki @notifee/reat-native wyświetla powiadomienie a w przypadku gdy ekran jest zablokowany wybudza go. W trakcie alarmu zostaje uruchomiony sygnał dźwiękowy oraz wibracje. Opiekun ma możliwość potwierdzenia odebrania alarmu. 
+	
+	Odporność na sytuacje awaryjne to kluczowe wyzwanie architektury alarmów SOS. W aplikacji bApka zastosowano cztery główne mechanizmy zabezpieczeń.
+	- lokalne buforowanie i unikalny identyfikator
+	Każde zdarzenie otrzymuje unikalny identyfikator clientEventId. W przypadku utraty połączenia Wi-Fi urządzenie zapisuje zdarzenie w lokalnej kolejce w pamięci nieulotnej i ponawia wysyłkę po odzyskaniu łączności. 
+	- użycie Expo Push Service w przypadku niepowodzenia przez FCM
+	Jeśli wysyłka alarmu SOS nie powiedzie się przez FCM, podejmowania jest próba wysłania go poprzez Expo Push Service z najwyższym priorytetem.
+	- automatyczne czyszczenie nieaktualnych tokenów
+	Gdy serwer FCM zwróci błąd wygasłego lub nierozpoznanego tokenu Backend usuwa go z bazy danych.
+	- Monitorowanie dostępności sprzętu
+	Każde cykliczne odpytanie serwera analizuje czy urządzanie pozostaje połączone z siecią, w przypadku wykrycia utraty łączności wysyła powiadomienie do opiekuna.
+	
 	
 	\section{Implementacja systemu powiadomień}
 	

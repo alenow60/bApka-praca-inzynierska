@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.11.29)  29 NOV 2026 23:18
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.11.29)  4 DEC 2026 11:22
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1145,120 +1145,122 @@ Underfull \hbox (badness 1701) in paragraph at lines 162--162
 \T1/pplx/m/n/9 (+20) bil-nej, po-twier-dza-nie
  []
 
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                \kern 2.73749pt
-(hyperref)                removed on input line 167.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                \kern 2.73749pt
-(hyperref)                removed on input line 169.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                \kern 3.5pt
-(hyperref)                removed on input line 171.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                \kern 2.73749pt
-(hyperref)                removed on input line 173.
-
 [10]
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 (hyperref)                \kern 2.73749pt
 (hyperref)                removed on input line 175.
 
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                \kern 2.73749pt
-(hyperref)                removed on input line 177.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                \kern 2.73749pt
-(hyperref)                removed on input line 179.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                \kern 2.73749pt
-(hyperref)                removed on input line 181.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                \kern 3.5pt
-(hyperref)                removed on input line 183.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                \kern 2.73749pt
-(hyperref)                removed on input line 185.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                \kern 2.73749pt
-(hyperref)                removed on input line 187.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                \kern 2.73749pt
-(hyperref)                removed on input line 189.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                \kern 3.5pt
-(hyperref)                removed on input line 191.
-
 [11]
-LaTeX Font Info:    Font shape `T1/SourceCodePro-TLF/regular/n' aliased to
-(Font)              `T1/SourceCodePro-TLF/m/n' on input line 194.
-LaTeX Font Info:    Font shape `T1/SourceCodePro-TLF/m/n' will be
-(Font)              scaled to size 9.29993pt on input line 194.
 
-Underfull \hbox (badness 10000) in paragraph at lines 195--196
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                \kern 2.73749pt
+(hyperref)                removed on input line 200.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                \kern 3.5pt
+(hyperref)                removed on input line 222.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                \kern 2.73749pt
+(hyperref)                removed on input line 224.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                \kern 2.73749pt
+(hyperref)                removed on input line 226.
+
+[12]
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                \kern 2.73749pt
+(hyperref)                removed on input line 228.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                \kern 2.73749pt
+(hyperref)                removed on input line 230.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                \kern 2.73749pt
+(hyperref)                removed on input line 232.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                \kern 3.5pt
+(hyperref)                removed on input line 234.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                \kern 2.73749pt
+(hyperref)                removed on input line 236.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                \kern 2.73749pt
+(hyperref)                removed on input line 238.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                \kern 2.73749pt
+(hyperref)                removed on input line 240.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                \kern 3.5pt
+(hyperref)                removed on input line 242.
+
+[13]
+LaTeX Font Info:    Font shape `T1/SourceCodePro-TLF/regular/n' aliased to
+(Font)              `T1/SourceCodePro-TLF/m/n' on input line 245.
+LaTeX Font Info:    Font shape `T1/SourceCodePro-TLF/m/n' will be
+(Font)              scaled to size 9.29993pt on input line 245.
+
+Underfull \hbox (badness 10000) in paragraph at lines 246--247
 []\T1/pplx/m/n/10 (+20) Dokumentacja Expo Push No-ti-fi-ca-tions, []$\T1/Source
 CodePro-TLF/m/n/10 https : / / docs . expo . dev /
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 197--198
+Underfull \hbox (badness 10000) in paragraph at lines 248--249
 []$\T1/SourceCodePro-TLF/m/n/10 https : / / developer . android . com / trainin
 g / monitoring-[]device-[]state /
  []
 
 
-Underfull \hbox (badness 5862) in paragraph at lines 198--199
+Underfull \hbox (badness 5862) in paragraph at lines 249--250
 []\T1/pplx/m/n/10 (+20) Dokumentacja An-dro-id De-ve-lo-pers -- No-ti-fi-ca-tio
 n run-ti-me per-mis-sion,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 198--199
+Underfull \hbox (badness 10000) in paragraph at lines 249--250
 []$\T1/SourceCodePro-TLF/m/n/10 https : / / developer . android . com / develop
  / ui / compose / notifications /
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 199--200
+Underfull \hbox (badness 10000) in paragraph at lines 250--251
 []$\T1/SourceCodePro-TLF/m/n/10 https : / / developer . android . com / develop
  / ui / compose / notifications /
  []
 
 
-Underfull \hbox (badness 1983) in paragraph at lines 200--201
+Underfull \hbox (badness 1983) in paragraph at lines 251--252
 []\T1/pplx/m/n/10 (+20) Dokumentacja An-dro-id De-ve-lo-pers -- Di-splay time-s
 ensitive no-ti-fi-ca-tions,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 200--201
+Underfull \hbox (badness 10000) in paragraph at lines 251--252
 []$\T1/SourceCodePro-TLF/m/n/10 https : / / developer . android . com / develop
  / ui / views / notifications /
  []
 
-[12
+[14
 
 ] (Praca Aleksandra Nowak.aux)
  ***********
@@ -1270,13 +1272,13 @@ d.
 (rerunfilecheck)             Checksum: 4FA6E25DD94C13BAACCCB93C63140DC7;7618.
  ) 
 Here is how much of TeX's memory you used:
- 18630 strings out of 467871
- 295703 string characters out of 5418375
+ 18640 strings out of 467871
+ 295783 string characters out of 5418375
  742348 words of memory out of 5000000
  46710 multiletter control sequences out of 15000+600000
- 703425 words of font info for 423 fonts, out of 8000000 for 9000
+ 703871 words of font info for 429 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 90i,12n,131p,1076b,559s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 90i,13n,131p,1076b,559s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <C:/Users/nowak/AppData/Local/Programs/MiKTeX/fonts/type1/adobe/sourcecodepro
 /SourceCodePro-Regular.pfb><C:/Users/nowak/AppData/Local/Programs/MiKTeX/fonts/
 type1/public/amsfonts/cm/cmsy10.pfb><C:/Users/nowak/AppData/Local/Programs/MiKT
@@ -1284,9 +1286,9 @@ eX/fonts/type1/public/fpl/fplrc8a.pfb><C:/Users/nowak/AppData/Local/Programs/Mi
 KTeX/fonts/type1/urw/palatino/uplb8a.pfb><C:/Users/nowak/AppData/Local/Programs
 /MiKTeX/fonts/type1/urw/palatino/uplr8a.pfb><C:/Users/nowak/AppData/Local/Progr
 ams/MiKTeX/fonts/type1/urw/palatino/uplri8a.pfb>
-Output written on "Praca Aleksandra Nowak.pdf" (12 pages, 192534 bytes).
+Output written on "Praca Aleksandra Nowak.pdf" (14 pages, 200556 bytes).
 PDF statistics:
- 282 PDF objects out of 1000 (max. 8388607)
- 63 named destinations out of 1000 (max. 500000)
+ 291 PDF objects out of 1000 (max. 8388607)
+ 65 named destinations out of 1000 (max. 500000)
  98993 words of extra memory for PDF output out of 106986 (max. 10000000)
 
