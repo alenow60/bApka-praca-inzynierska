@@ -1,3 +1,5 @@
+% Opcja potrzebna tylko dla uwag promotora na marginesie (\uwaga); po przyjęciu poprawek tę linię należy usunąć.
+\PassOptionsToClass{withmarginpar}{mwbk}
 \documentclass[oneside,polski,logo]{amuthesis}
 
 \usepackage[utf8]{inputenc}
@@ -23,8 +25,8 @@
 %\fourthAlbum{456123}
 %\stsexFourthAuthor{F}
 
-\titlePL{Projekt, implementacja i ocena użyteczności interfejsu aplikacji mobilnej bApka dla seniorów}
-\titleEN{Design, Implementation, and Usability Evaluation of a Mobile Application Interface for Older Adults}
+\titlePL{Bapka -- system wspierający opiekę nad seniorami}
+\titleEN{Bapka -- a system to support the care of older adults}
 
 \type{inżynierska}
 \faculty{WMiI}
@@ -49,6 +51,15 @@
 
 \usepackage{float}
 \usepackage{xurl}
+% --- Oznaczenia poprawek promotora: \usun{...} = tekst usunięty, \dodaj{...} = tekst dodany.
+% --- \uwaga{...} = uwaga promotora na marginesie, przy zdaniu, którego dotyczy.
+% --- Po przyjęciu poprawek te definicje i oznaczenia w tekście należy usunąć.
+\usepackage[normalem]{ulem}
+\newcommand{\usun}[1]{{\color{red}\sout{#1}}}
+\newcommand{\dodaj}[1]{{\color{blue}#1}}
+\newcounter{uwaga}
+\setlength{\marginparwidth}{3cm}
+\newcommand{\uwaga}[1]{\refstepcounter{uwaga}{\color{blue}\textsuperscript{\textbf{U\theuwaga}}}\marginpar{\raggedright\scriptsize\color{blue}\textbf{U\theuwaga.} #1}}
 
 % ======================================================== %
 % Zasadnicza część dokumentu                               %
@@ -88,44 +99,102 @@ Jak zaprojektować interfejs aplikacji mobilnej uwzględniający ograniczenia i 
 % Właściwa część pracy                                     %
 % ======================================================== %
 
-\chapter{Analiza potrzeb i wymagań użytkowników}
+\chapter{Projekt, implementacja i ocena użyteczności interfejsu aplikacji mobilnej dla seniorów}
+{\color{blue}\small
+\noindent\textbf{Wprowadzone poprawki}
+\begin{enumerate}
+  \item \textbf{Cały rozdział.} Dwa dotychczasowe rozdziały połączono w jeden, bo we wspólnej pracy ta część jest rozdziałem 1. Rozdział ma tytuł podany we wniosku, a w preambule wpisano tytuł wspólnej pracy.
+  \item \textbf{1.1.1.} Numery źródeł wpisane ręcznie zastąpiono poleceniem \texttt{\textbackslash cite}, bo tak należy odwoływać się do źródeł w LaTeX-u. Odwołania przeniesiono przed kropkę kończącą zdanie. Gdy źródło dotyczy konkretnej informacji w zdaniu, odwołanie stawia się przed kropką tego zdania. Gdy dotyczy całego akapitu, można je postawić na końcu akapitu, po kropce.
+\end{enumerate}
+\noindent\textbf{Uwagi dodatkowe do poprawienia}
 
-\section{Bariery technologiczne i potrzeby seniorów}
+\noindent Uwagi szczegółowe są na marginesie przy miejscach, których dotyczą.
+\begin{enumerate}
+  \item \textbf{Cały rozdział.} Podobnie jak w pozostałych częściach pracy trzeba używać jednej nazwy roli. Teraz ta sama osoba jest nazywana ,,pacjent'', ,,podopieczny'' i ,,senior''. Jedną konkretną nazwę trzeba ustalić z całą grupą.
+\end{enumerate}}
 
-Współczesny świat przenosi coraz więcej codziennych czynności do przestrzeni cyfrowej, jednak tempo tej transformacji nie dla wszystkich grup społecznych jest jednakowe. Zjawisko wykluczenia cyfrowego (określanego również mianem e-wykluczenia) oznacza brak lub istotne ograniczenie możliwości korzystania z nowoczesnych technologii informacyjno-komunikacyjnych. W literaturze przedmiotu analizuje się je na trzech poziomach: jako barierę materialnego dostępu do sprzętu i sieci (I stopień), deficyt umiejętności (II stopień) oraz brak motywacji do sięgania po nowe narzędzia (III stopień). W przypadku osób starszych - należących do grup najrzadziej korzystających z internetu - o cyfrowym dystansie decydują przede wszystkim tzw. czynniki miękkie. Nie chodzi wyłącznie o brak kompetencji technicznych czy nieodczuwanie potrzeby korzystania ze smartfona, lecz także o barierę psychologiczną: lęk przed popełnieniem nieodwracalnego błędu i poczucie zagubienia w złożonym środowisku cyfrowym. [1]
+\section{Analiza potrzeb i wymagań użytkowników}
+\subsection{Bariery technologiczne i potrzeby seniorów}\label{sec:bariery-potrzeby}
+Współczesny świat przenosi coraz więcej codziennych czynności do przestrzeni cyfrowej, jednak tempo tej transformacji nie dla wszystkich grup społecznych jest jednakowe.
+Zjawisko wykluczenia cyfrowego (określanego również mianem e-wykluczenia) oznacza brak lub istotne ograniczenie możliwości korzystania z nowoczesnych technologii informacyjno-komunikacyjnych.
+W literaturze przedmiotu analizuje się je na trzech poziomach: jako barierę materialnego dostępu do sprzętu i sieci (I stopień), deficyt umiejętności (II stopień) oraz brak motywacji do sięgania po nowe narzędzia (III stopień).
+W przypadku osób starszych - należących do grup najrzadziej korzystających z internetu - o cyfrowym dystansie decydują przede wszystkim tzw. czynniki miękkie.
+Nie chodzi wyłącznie o brak kompetencji technicznych czy nieodczuwanie potrzeby korzystania ze smartfona, lecz także o barierę psychologiczną: lęk przed popełnieniem nieodwracalnego błędu i poczucie zagubienia w złożonym środowisku cyfrowym\dodaj{~\cite{wykluczenie2020}}. \usun{[1]}
 
-Ignorowanie tej bariery staje się dziś niemożliwe ze względu na głębokie przemiany demograficzne. Z danych Głównego Urzędu Statystycznego (stan na 30 czerwca 2026 r.) wyłania się obraz szybko starzejącego się społeczeństwa: w Polsce utrzymuje się trwały ubytek naturalny, odsetek dzieci i młodzieży spadł do 17,4\%, natomiast liczba osób w wieku poprodukcyjnym osiągnęła poziom 9 mln, co oznacza, że niemal co czwarty mieszkaniec kraju jest już seniorem. [2] Tak liczna i stale rosnąca grupa odbiorców sprawia, że projektowanie czytelnych, empatycznych i dostosowanych do ograniczeń wieku podeszłego interfejsów przestaje być niszową specjalizacją, a staje się jednym z kluczowych wyzwań współczesnej inżynierii oprogramowania.
+Ignorowanie tej bariery staje się dziś niemożliwe ze względu na głębokie przemiany demograficzne.
+Z danych Głównego Urzędu Statystycznego (stan na 30 czerwca 2026 r.) wyłania się obraz szybko starzejącego się społeczeństwa: w Polsce utrzymuje się trwały ubytek naturalny, odsetek dzieci i młodzieży spadł do 17,4\%, natomiast liczba osób w wieku poprodukcyjnym osiągnęła poziom 9 mln, co oznacza, że niemal co czwarty mieszkaniec kraju jest już seniorem\dodaj{~\cite{gus2026}}. \usun{[2]}
+Tak liczna i stale rosnąca grupa odbiorców sprawia, że projektowanie czytelnych, empatycznych i dostosowanych do ograniczeń wieku podeszłego interfejsów przestaje być niszową specjalizacją, a staje się jednym z kluczowych wyzwań współczesnej inżynierii oprogramowania.
 
-Wraz z wiekiem rośnie nie tylko dystans technologiczny, ale i wielochorobowość, która bezpośrednio prowadzi do polipragmazji - rutynowego przyjmowania co najmniej pięciu leków jednocześnie. W Polsce zjawisko to dotyczy ok. 34\% osób w wieku 65+ (badanie SHARE), a dane NFZ za 2018 r. pokazują, że w ciągu pół roku recepty na minimum pięć substancji czynnych zrealizowało aż 2,9 mln seniorów, czyli niemal połowa tej grupy wiekowej - w tym ponad 554 tys. w formie przewlekłej. Zarządzanie tak złożonym harmonogramem obciąża pamięć i sprzyja zjawisku non-adherence (nieprzestrzeganiu zaleceń lekarskich). Każdy kolejny przepisany lek zwiększa to ryzyko o 16\%, prowadząc do pomijania dawek czy błędów w dawkowaniu, co w skali Europy przekłada się na miliony możliwych do uniknięcia hospitalizacji rocznie. [3]
+Wraz z wiekiem rośnie nie tylko dystans technologiczny, ale i wielochorobowość, która bezpośrednio prowadzi do polipragmazji - rutynowego przyjmowania co najmniej pięciu leków jednocześnie.
+W Polsce zjawisko to dotyczy ok. 34\% osób w wieku 65+ (badanie SHARE), a dane NFZ za 2018 r. pokazują, że w ciągu pół roku recepty na minimum pięć substancji czynnych zrealizowało aż 2,9 mln seniorów, czyli niemal połowa tej grupy wiekowej - w tym ponad 554 tys. w formie przewlekłej.
+Zarządzanie tak złożonym harmonogramem obciąża pamięć i sprzyja zjawisku non-adherence (nieprzestrzeganiu zaleceń lekarskich).
+Każdy kolejny przepisany lek zwiększa to ryzyko o 16\%, prowadząc do pomijania dawek czy błędów w dawkowaniu, co w skali Europy przekłada się na miliony możliwych do uniknięcia hospitalizacji rocznie\dodaj{~\cite{nfz2020}}. \usun{[3]}
 
-Paradoksalnie, dostępne na rynku narzędzia cyfrowe rzadko realnie wspierają seniorów w codziennej farmakoterapii, ponieważ projektowane są zazwyczaj z myślą o młodszym, biegłym technologicznie odbiorcy. Rozbudowane aplikacje medyczne przytłaczają drobną typografią, niskim kontrastem, nadmiarem bodźców oraz wielopoziomową nawigacją. Tymczasem badania nad sprawnością psychomotoryczną w cyklu życia dowodzą, że wraz z wiekiem wyraźnie spada precyzja małej motoryki i szybkość ruchów dłoni, a ich wykonywanie przestaje być w pełni automatyczne i wymaga znacznie większego zaangażowania procesów poznawczych oraz kontroli wzrokowej. W zderzeniu z postępującym po 50. roku życia pogorszeniem ostrości wzroku i słabszą pamięcią operacyjną, gęsto rozmieszczone, drobne elementy interfejsu generują u seniorów wysokie obciążenie poznawcze, prowadzą do częstych pomyłek przy obsłudze ekranów dotykowych i zniechęcają do korzystania z aplikacji. [4] Z kolei najprostsza alternatywa, czyli standardowy budzik w telefonie, oferuje wyłącznie abstrakcyjny sygnał dźwiękowy pozbawiony kontekstu terapeutycznego - senior może odruchowo wyciszyć alarm, by po kilku minutach nie mieć pewności, czy faktycznie zażył tabletkę. Co istotne, klasyczne rozwiązania izolują też samego pacjenta, nie dając jego bliskim lub opiekunom żadnego wglądu w to, czy terapia przebiega bezpiecznie.
+Paradoksalnie, dostępne na rynku narzędzia cyfrowe rzadko realnie wspierają seniorów w codziennej farmakoterapii, ponieważ projektowane są zazwyczaj z myślą o młodszym, biegłym technologicznie odbiorcy.
+Rozbudowane aplikacje medyczne przytłaczają drobną typografią, niskim kontrastem, nadmiarem bodźców oraz wielopoziomową nawigacją.
+Tymczasem badania nad sprawnością psychomotoryczną w cyklu życia dowodzą, że wraz z wiekiem wyraźnie spada precyzja małej motoryki i szybkość ruchów dłoni, a ich wykonywanie przestaje być w pełni automatyczne i wymaga znacznie większego zaangażowania procesów poznawczych oraz kontroli wzrokowej.
+W zderzeniu z postępującym po 50. roku życia pogorszeniem ostrości wzroku i słabszą pamięcią operacyjną, gęsto rozmieszczone, drobne elementy interfejsu generują u seniorów wysokie obciążenie poznawcze, prowadzą do częstych pomyłek przy obsłudze ekranów dotykowych i zniechęcają do korzystania z aplikacji\dodaj{~\cite{liutsko2014}}. \usun{[4]}
+Z kolei najprostsza alternatywa, czyli standardowy budzik w telefonie, oferuje wyłącznie abstrakcyjny sygnał dźwiękowy pozbawiony kontekstu terapeutycznego - senior może odruchowo wyciszyć alarm, by po kilku minutach nie mieć pewności, czy faktycznie zażył tabletkę.
+Co istotne, klasyczne rozwiązania izolują też samego pacjenta, nie dając jego bliskim lub opiekunom żadnego wglądu w to, czy terapia przebiega bezpiecznie.
 
-Odpowiedzią na te wyzwania jest ekosystem „bApka”, zaprojektowany tak, aby dopasować formę interakcji do zróżnicowanych kompetencji cyfrowych i możliwości percepcyjnych użytkowników. Z myślą o seniorach aktywnych cyfrowo opracowano moduł mobilny o maksymalnie uproszczonym interfejsie graficznym (UI), wyróżniającym się wysokim kontrastem, powiększonymi elementami sterującymi, czytelnymi instrukcjami dawkowania oraz stale dostępnym przyciskiem SOS. Całość spina panel opiekuna, który dzięki dwustronnej synchronizacji w czasie rzeczywistym pozwala zdalnie konfigurować harmonogram, śledzić historię przyjętych dawek i natychmiast reagować na alerty o pominięciu leku. W dalszej części niniejszej pracy uwaga zostanie skupiona na projektowaniu, implementacji oraz weryfikacji użyteczności warstwy mobilnej tego rozwiązania.
+\dodaj{Podsumowując, interfejs aplikacji przeznaczonej dla seniora musi odpowiadać na następujące potrzeby:}
+{\color{blue}\setlength{\leftmargini}{2.2\parindent}% wcięcie tylko tej listy
+\begin{enumerate}
+  \item czytelność treści mimo pogorszonego wzroku,
+  \item łatwość trafienia w elementy sterujące mimo obniżonej precyzji ruchów,
+  \item prosty układ ekranu i krótka nawigacja, które nie obciążają pamięci,
+  \item ochrona przed skutkami pomyłki, zmniejszająca lęk przed błędem,
+  \item przypomnienie informujące, który lek i w jakiej dawce należy przyjąć, oraz odnotowanie przyjęcia dawki,
+  \item wgląd opiekuna w przebieg terapii.
+\end{enumerate}}
 
-\section{Standardy WCAG, kontrast, kolorystyka i czytelność komunikatów}
+Odpowiedzią na te \usun{wyzwania} \dodaj{potrzeby} jest ekosystem „bApka”, zaprojektowany tak, aby dopasować formę interakcji do zróżnicowanych kompetencji cyfrowych i możliwości percepcyjnych użytkowników.
+Z myślą o seniorach aktywnych cyfrowo opracowano moduł mobilny o maksymalnie uproszczonym interfejsie graficznym (UI), wyróżniającym się wysokim kontrastem, powiększonymi elementami sterującymi, czytelnymi instrukcjami dawkowania oraz stale dostępnym przyciskiem SOS.\uwaga{A seniorzy mniej sprawni cyfrowo? Poprzednie zdanie zapowiada różne formy interakcji, więc warto dodać zdanie o urządzeniu IoT z rozdziału 2.}
+Całość spina panel opiekuna, który dzięki dwustronnej synchronizacji w czasie rzeczywistym pozwala zdalnie konfigurować harmonogram, śledzić historię przyjętych dawek i natychmiast reagować na alerty o pominięciu leku.\uwaga{Czy panel opiekuna jest częścią tej samej aplikacji mobilnej? Z tego akapitu wynika, że nie, a w 1.2 jest projektowany razem z widokiem podopiecznego.}
+W dalszej części niniejszej pracy uwaga zostanie skupiona na projektowaniu, implementacji oraz weryfikacji użyteczności warstwy mobilnej tego rozwiązania.
+\dodaj{Punktem wyjścia są standardy dostępności, które wymienionym potrzebom nadają mierzalną postać i które omówiono w kolejnym podrozdziale.}
 
-Projektowanie interfejsów przyjaznych osobom starszym wymaga oparcia się na sprawdzonych normach dostępności, wśród których kluczową rolę odgrywa opracowany przez konsorcjum W3C standard WCAG (Web Content Accessibility Guidelines) [5]. Wytyczne te porządkują wymagania wokół czterech filarów - postrzegalności, funkcjonalności, zrozumiałości oraz solidności - i definiują trzy poziomy zgodności (A, AA, AAA). Polskie regulacje w obszarze dostępności cyfrowej uznają poziom AA za podstawowy standard odniesienia. Aby ograniczyć bariery typowe dla starszych użytkowników - przede wszystkim pogorszenie widzenia i sprawności motorycznej - wymagania te uzupełniono o wybrane praktyki zbliżone do kryteriów poziomu AAA oraz wskazówek mobilnych W3C [6]. W panelu osoby starszej szczególny nacisk położono na duże pola i kafle dotykowe, uproszczony układ ekranu oraz opcjonalne tryby wyświetlania: podwyższony kontrast i wariant przyjazny osobom z zaburzeniami widzenia barw, konfigurowane w ustawieniach dostępności.
+\subsection{Standardy WCAG, kontrast, kolorystyka i czytelność komunikatów}\label{sec:standardy-wcag}
+Projektowanie interfejsów przyjaznych osobom starszym wymaga oparcia się na sprawdzonych normach dostępności, wśród których kluczową rolę odgrywa opracowany przez konsorcjum W3C standard WCAG (Web Content Accessibility Guidelines) \usun{[5]}\dodaj{\cite{wcag21}}.
+Wytyczne te porządkują wymagania wokół czterech \usun{filarów} \dodaj{zasad} - postrzegalności, funkcjonalności, zrozumiałości oraz solidności - i definiują trzy poziomy zgodności (A, AA, AAA).
+Polskie regulacje w obszarze dostępności cyfrowej uznają poziom AA za podstawowy standard odniesienia.\uwaga{Potrzebne źródło, na przykład ustawa z 4 kwietnia 2019 r. o dostępności cyfrowej stron internetowych i aplikacji mobilnych podmiotów publicznych.}
+Aby ograniczyć bariery typowe dla starszych użytkowników - przede wszystkim pogorszenie widzenia i sprawności motorycznej - wymagania te uzupełniono \dodaj{w projekcie bApka} o wybrane praktyki zbliżone do kryteriów poziomu AAA oraz \usun{wskazówek mobilnych W3C} \dodaj{wytycznych W3C dla urządzeń mobilnych} \usun{[6]}\dodaj{\cite{w3cmobile}}.
+W \usun{panelu osoby starszej} \dodaj{widoku podopiecznego} szczególny nacisk położono na duże pola i kafle dotykowe, uproszczony układ ekranu oraz opcjonalne tryby wyświetlania: podwyższony kontrast i wariant przyjazny osobom z zaburzeniami widzenia barw, konfigurowane w ustawieniach dostępności.
 
-Wytyczne WCAG 2.1 wymagają, aby na poziomie AA współczynnik kontrastu wynosił co najmniej 4,5:1 dla tekstu zwykłego oraz 3:1 dla tekstu dużego i elementów nietekstowych (takich jak ikony czy obramowania komponentów), natomiast na poziomie AAA próg ten rośnie do 7:1. W przypadku urządzeń mobilnych zachowanie wysokiego kontrastu nabiera szczególnego znaczenia ze względu na korzystanie z ekranów w zmiennym oświetleniu i narażenie na odblaski słoneczne. W aplikacjach dla seniorów kluczowe jest także uwzględnienie fizjologicznego obniżenia wrażliwości na kontrast oraz trudności z odróżnianiem barw, dlatego zaleca się stosowanie wyraźnego podziału między tekstem a tłem oraz opcjonalnych trybów podwyższonego kontrastu. Ponadto, zgodnie z kryterium 4.1, kolor nie może być jedynym nośnikiem informacji - komunikaty o stanie (np. o przyjęciu lub pominięciu leku) wymagają wsparcia ikonami oraz czytelnymi etykietami tekstowymi.
+Wytyczne WCAG 2.1 wymagają, aby na poziomie AA współczynnik kontrastu wynosił co najmniej 4,5:1 dla tekstu zwykłego oraz 3:1 dla tekstu dużego i elementów nietekstowych (takich jak ikony czy obramowania komponentów), natomiast na poziomie AAA próg ten rośnie do 7:1.
+W przypadku urządzeń mobilnych zachowanie wysokiego kontrastu nabiera szczególnego znaczenia ze względu na korzystanie z ekranów w zmiennym oświetleniu i narażenie na odblaski słoneczne.
+W aplikacjach dla seniorów kluczowe jest także uwzględnienie fizjologicznego obniżenia wrażliwości na kontrast oraz trudności z odróżnianiem barw, dlatego zaleca się stosowanie wyraźnego podziału między tekstem a tłem oraz opcjonalnych trybów podwyższonego kontrastu.
+Ponadto, zgodnie z kryterium \usun{4.1}\dodaj{1.4.1}, kolor nie może być jedynym nośnikiem informacji - komunikaty o stanie (np. o przyjęciu lub pominięciu leku) wymagają wsparcia ikonami oraz czytelnymi etykietami tekstowymi.\uwaga{Zasadę o kolorze podaje kryterium 1.4.1 ,,Użycie koloru''. Numer 4.1 ma wytyczna ,,Kompatybilność'', a jej kryterium 4.1.3 ,,Komunikaty o stanie'' dotyczy technologii wspomagających, nie koloru.}
 
-W projektowaniu interfejsów mobilnych dla osób starszych równie istotna jak kolorystyka jest czytelna typografia oraz ergonomia elementów interaktywnych. Zaleca się stosowanie standardowych, systemowych krojów bezszeryfowych o wyraźnym zróżnicowaniu kształtów znaków oraz silne eksponowanie wartości liczbowych, co minimalizuje ryzyko pomyłek np. przy odczytywaniu dawek leków. W obszarze obsługi dotykowej kryterium 2.5.5 (poziom AAA) wyznacza minimalny rozmiar celu dotykowego na poziomie 44×44 pikseli CSS, natomiast wytyczne W3C dla urządzeń przenośnych rekomendują obszar o wymiarach co najmniej 9×9 mm wraz z bezpiecznymi odstępami. W interfejsach dedykowanych seniorom warto znacząco przekraczać te wartości, stosując rozbudowane pola akcji oraz powiększone kontrolki, co skutecznie niweluje skutki obniżonej precyzji manualnej.
+W projektowaniu interfejsów mobilnych dla osób starszych równie istotna jak kolorystyka jest czytelna typografia oraz ergonomia elementów interaktywnych.
+Zaleca się stosowanie standardowych, systemowych krojów bezszeryfowych o wyraźnym zróżnicowaniu kształtów znaków oraz silne eksponowanie wartości liczbowych, co minimalizuje ryzyko pomyłek np. przy odczytywaniu dawek leków.
+W obszarze obsługi dotykowej kryterium 2.5.5 (poziom AAA) wyznacza minimalny rozmiar celu dotykowego na poziomie 44×44 pikseli CSS, natomiast wytyczne W3C dla urządzeń \usun{przenośnych} \dodaj{mobilnych} rekomendują obszar o wymiarach co najmniej 9×9 mm wraz z bezpiecznymi odstępami.
+W interfejsach dedykowanych seniorom warto znacząco przekraczać te wartości, stosując rozbudowane pola akcji oraz powiększone kontrolki, co skutecznie niweluje skutki obniżonej precyzji manualnej.
 
-Trzecia zasada standardu WCAG 2.1, czyli zrozumiałość, wymaga stosowania jednoznacznych etykiet i instrukcji oraz wdrażania mechanizmów zapobiegających błędom użytkownika i ułatwiających ich korektę. Wytyczne W3C dla urządzeń mobilnych podkreślają dodatkowo konieczność zachowania spójności nawigacji, wyraźnego oznaczania elementów interaktywnych oraz formułowania krótkich, przewidywalnych komunikatów. W projektowaniu dla seniorów przekłada się to na stosowanie prostego, pozbawionego żargonu technicznego języka oraz zabezpieczanie kluczowych operacji przed przypadkowym zatwierdzeniem, co ogranicza obciążenie poznawcze i wzmacnia poczucie kontroli nad interfejsem.
+Trzecia zasada standardu WCAG 2.1, czyli zrozumiałość, wymaga stosowania jednoznacznych etykiet i instrukcji oraz wdrażania mechanizmów zapobiegających błędom użytkownika i ułatwiających ich korektę.
+Wytyczne W3C dla urządzeń mobilnych podkreślają dodatkowo konieczność zachowania spójności nawigacji, wyraźnego oznaczania elementów interaktywnych oraz formułowania krótkich, przewidywalnych komunikatów.
+W projektowaniu dla seniorów przekłada się to na stosowanie prostego, pozbawionego żargonu technicznego języka oraz zabezpieczanie kluczowych operacji przed przypadkowym zatwierdzeniem, co ogranicza obciążenie poznawcze i wzmacnia poczucie kontroli nad interfejsem.
 
+\dodaj{Podsumowując, omówione wymagania odpowiadają potrzebom wskazanym w podrozdziale~\ref{sec:bariery-potrzeby}.}
+\dodaj{Czytelność treści zapewniają kontrast co najmniej na poziomie AA, czytelna typografia oraz zasada, że kolor nie jest jedynym nośnikiem informacji.}
+\dodaj{Łatwość trafienia w elementy sterujące wynika z minimalnego rozmiaru pól dotykowych i odstępów między nimi.}\uwaga{Jakie wartości przyjęto w projekcie: kontrast 4,5:1 czy 7:1 i jaki najmniejszy rozmiar pola dotykowego? Warto je tu podać.}
+\dodaj{Prostemu układowi ekranu i ochronie przed skutkami pomyłki służą spójna nawigacja, jednoznaczne etykiety, krótkie komunikaty oraz zabezpieczenie kluczowych operacji przed przypadkowym zatwierdzeniem.}
+\dodaj{Dwie pozostałe potrzeby, czyli przypomnienie o leku i wgląd opiekuna, dotyczą funkcji aplikacji, a nie dostępności.}
+\dodaj{Te wymagania są punktem odniesienia dla projektu interfejsu przedstawionego w podrozdziale~\ref{sec:projekt-interfejsu}.}
 
-\chapter{Projekt interfejsu aplikacji}
-
-\section{Założenia projektowe i koncepcja architektury informacji}
-
+\section{Projekt interfejsu aplikacji}\label{sec:projekt-interfejsu}
+\subsection{Założenia projektowe i koncepcja architektury informacji}\label{sec:zalozenia-projektowe}
 Na samym początku prac nad projektem bApka przyjęto ogólne założenie, że aplikacja ma wspierać dwa różne typy użytkowników:
 \begin{itemize}
   \item Podopiecznego (np. seniora), który wykonuje proste, powtarzalne działania związane z bezpieczeństwem i codzienną terapią,
   \item Opiekuna, który planuje, monitoruje i analizuje przebieg opieki.
 \end{itemize}
 
-Już na poziomie koncepcji uznano, że obie grupy mają inne potrzeby i inny sposób korzystania z narzędzia, dlatego interfejs nie powinien stanowić jednego wspólnego panelu dla wszystkich funkcji. Podstawą projektu stało się wyraźne rozdzielenie ścieżki wykonawczej od ścieżki zarządczej.
+Już na poziomie koncepcji uznano, że obie grupy mają inne potrzeby i inny sposób korzystania z narzędzia, dlatego interfejs nie powinien stanowić jednego wspólnego panelu dla wszystkich funkcji. Podstawą projektu stało się wyraźne rozdzielenie ścieżki wykonawczej \dodaj{podopiecznego} od ścieżki zarządczej \dodaj{opiekuna}.
+\dodaj{Ścieżka wykonawcza to czynności, które podopieczny wykonuje na co dzień, na przykład potwierdzenie przyjęcia leku, a ścieżka zarządcza to planowanie i kontrolowanie opieki przez opiekuna.}
 
-Wstępnie założono także, że po zalogowaniu użytkownik wybiera swoją rolę, a w przypadku seniora przewidziano dodatkowy podział na wariant współpracy z opiekunem albo wariant samodzielny. Takie podejście pozwalało na budowę osobnych ścieżek korzystania z aplikacji bez mieszania codziennych czynności z zadaniami administracyjnymi.
+
+Wstępnie założono także, że po zalogowaniu użytkownik wybiera swoją rolę, a w przypadku seniora przewidziano dodatkowy podział na wariant współpracy z opiekunem albo wariant samodzielny.\uwaga{Co dalej z wariantem samodzielnym? W 1.2.3 plan układa wyłącznie opiekun, a warunkiem jest powiązanie kont.} Takie podejście pozwalało na budowę osobnych ścieżek korzystania z aplikacji bez mieszania codziennych czynności z zadaniami administracyjnymi.
 
 W koncepcji widoku podopiecznego priorytetem były prostota, czytelność i bezpieczeństwo obsługi. Ekran główny zaprojektowano tak, aby koncentrował się na kilku kluczowych czynnościach dziennych, takich jak potwierdzenie wykonania zadania, szybki podgląd planu dnia, łatwo dostępna funkcja alarmowa oraz ocena samopoczucia. Celem takiego układu było ograniczenie liczby decyzji podejmowanych jednocześnie i skupienie uwagi użytkownika na tym, co najważniejsze w danym momencie.
 
@@ -133,15 +202,14 @@ Dla opiekuna zaplanowano bardziej informacyjny i kontrolny model pracy. Punktem 
 
 Kluczowym elementem relacji opiekun-podopieczny było bezpieczne powiązanie kont. Założono, że zapewni ono opiekunowi wgląd w dane wyłącznie przypisanego podopiecznego oraz uporządkuje wymianę informacji między stronami.
 
-Drugim filarem koncepcji była płytka nawigacja, zakładająca minimalną liczbę poziomów i możliwie krótkie przejścia między najważniejszymi funkcjami. Przewodziano, że użytkownik dotrze do kluczowych działań szybko i przewidywalnie, bez konieczności przeszukiwania rozbudowanych menu. Dotyczyło to zarówno codziennych czynności podopiecznego, jak i zadań planistycznych opiekuna.
+Drugim filarem koncepcji była płytka nawigacja, zakładająca minimalną liczbę poziomów i możliwie krótkie przejścia między najważniejszymi funkcjami. Przewidziano, że użytkownik dotrze do kluczowych działań szybko i przewidywalnie, bez konieczności przeszukiwania rozbudowanych menu. Dotyczyło to zarówno codziennych czynności podopiecznego, jak i zadań planistycznych opiekuna.
 
-Od początku uwzględniano też podstawowe wymagania dostępności i bezpieczeństwa użytkowania takie jak duże pola dotykowe, wyraźne odstępy między elementami, czytelną hierarchię informacji, ograniczenie ukrytych gestów oraz potwierdzanie działań krytycznych. Funkcje związane z bezpieczeństwem zaplanowano jako stale widoczne i łatwe do uruchomienia, zwłaszcza w sytuacjach stresowych.
+Od początku uwzględniano też podstawowe wymagania dostępności i bezpieczeństwa użytkowania \dodaj{(zob. podrozdział~\ref{sec:standardy-wcag})}, takie jak duże pola dotykowe, wyraźne odstępy między elementami, czytelną hierarchię informacji, ograniczenie ukrytych gestów oraz potwierdzanie działań krytycznych. Funkcje związane z bezpieczeństwem zaplanowano jako stale widoczne i łatwe do uruchomienia, zwłaszcza w sytuacjach stresowych.
 
 Taki zestaw założeń stanowił fundament dalszych prac projektowych - określał role i scenariusze przewidziane w aplikacji, najważniejsze funkcje oraz sposób, w jaki interfejs powinien wspierać użytkownika w codziennym korzystaniu.
 
-\section{Opracowanie makiet i komponentów wizualnych}
-
-Założenia opisane w podrozdziale 2.1 zostały przełożone na warstwę wizualną w procesie projektowania makiet (ang. frames). Celem tego etapu było nie tylko przygotowanie wyglądu ekranów, ale przede wszystkim sprawdzenie, jak przyjęty podział ról (rys.~\ref{wybor-roli}), płytka nawigacja i zasady bezpieczeństwa obsługi mogą wyglądać w konkretnych układach interfejsu. Makiety opracowane w Figma pełniły rolę środowiska testowania decyzji projektowych przed implementacją: pozwalały ocenić hierarchię informacji, czytelność elementów oraz osiągalność kluczowych funkcji.
+\subsection{Opracowanie makiet i komponentów wizualnych}
+Założenia opisane w podrozdziale \usun{2.1} \dodaj{\ref{sec:zalozenia-projektowe}} zostały przełożone na warstwę wizualną w procesie projektowania makiet (ang. frames). Celem tego etapu było nie tylko przygotowanie wyglądu ekranów, ale przede wszystkim sprawdzenie, jak przyjęty podział ról (rys.~\ref{wybor-roli}), płytka nawigacja i zasady bezpieczeństwa obsługi mogą wyglądać w konkretnych układach interfejsu. Makiety opracowane w Figma pełniły rolę środowiska testowania decyzji projektowych przed implementacją: pozwalały ocenić hierarchię informacji, czytelność elementów oraz osiągalność kluczowych funkcji.
 
 \begin{figure}[H]
   \centering
@@ -152,7 +220,7 @@ Założenia opisane w podrozdziale 2.1 zostały przełożone na warstwę wizualn
 
 Mimo utrzymania jednolitej estetyki dla wszystkich ścieżek użytkownika, na etapie makiet celowo zróżnicowano hierarchię informacji oraz gęstość treści. W interfejsie podopiecznego wyeksponowano kluczowe zadania bieżące, natomiast w widoku opiekuna skupiono się na elementach przeglądowych i porównawczych. Pozwoliło to zachować spójność wizualną całej aplikacji przy jednoczesnej klarowności dla obu grup odbiorców.
 
-W warstwie wizualnej przyjęto spokojną paletę barw opartą na jasnych tłach oraz granatowo‑niebieskich kolorach podstawowych, uzupełnioną kolorem akcentowym dla elementów wymagających uwagi. Takie rozwiązanie zwiększało czytelność i pomagało odróżniać elementy interaktywne od informacyjnych. Jednocześnie przyjęto zasadę, że kolor nie może być jedynym nośnikiem stanu - komunikaty i statusy wzmocniono tekstem, ikoną lub położeniem elementu na ekranie. Typografię również dostosowano do roli użytkownika: w makietach podopiecznego dominowały większe nagłówki i etykiety przycisków, natiomiast w widoku opiekuna zastosowano bardziej informacyjną skalę tekstu, umożliwiającą prezentację większej liczby danych bez utraty porządku.
+W warstwie wizualnej przyjęto spokojną paletę barw opartą na jasnych tłach oraz granatowo‑niebieskich kolorach podstawowych, uzupełnioną kolorem akcentowym dla elementów wymagających uwagi. Takie rozwiązanie zwiększało czytelność i pomagało odróżniać elementy interaktywne od informacyjnych. Jednocześnie przyjęto zasadę, że kolor nie może być jedynym nośnikiem stanu - komunikaty i statusy wzmocniono tekstem, ikoną lub położeniem elementu na ekranie. Typografię również dostosowano do roli użytkownika: w makietach podopiecznego dominowały większe nagłówki i etykiety przycisków, natomiast w widoku opiekuna zastosowano bardziej informacyjną skalę tekstu, umożliwiającą prezentację większej liczby danych bez utraty porządku.
 
 Najważniejsze decyzje wizualne dobrze widać na makiecie ekranu głównego podopiecznego (rys.~\ref{widok-seniora}). Centralne miejsce zajmował bardzo duży przycisk potwierdzenia przyjęcia leku, a wokół niego rozmieszczono ocenę samopoczucia, prosty podgląd dzisiejszego harmonogramu oraz stale widoczną funkcję SOS. Duży obszar dotykowy oraz wyraźne odstępy między elementami zaprojektowano tak, aby zmniejszać ryzyko przypadkowej aktywacji i ułatwiać obsługę przy obniżonej precyzji motorycznej. W makietach konsekwentnie utrzymano też zasadę widocznych przycisków zamiast ukrytych gestów.
 
@@ -163,7 +231,7 @@ Najważniejsze decyzje wizualne dobrze widać na makiecie ekranu głównego podo
   \label{widok-seniora}
 \end{figure}
 
-Funkcja SOS została zaprojektowana jako stale dostępny element bezpieczeństwa, wyróżniony kontrastową barwą i odseparowanym położeniem w prawym dolnym rogu ekranu (rys.~\ref{widok-seniora}). Zgodnie z założeniami z podrozdziału 2.1 potraktowano ją jako funkcję krytyczną, która powinna pozostać łatwo osiągalna również w sytuacji stresu.
+Funkcja SOS została zaprojektowana jako stale dostępny element bezpieczeństwa, wyróżniony kontrastową barwą i odseparowanym położeniem w prawym dolnym rogu ekranu (rys.~\ref{widok-seniora}). Zgodnie z założeniami z podrozdziału \usun{2.1} \dodaj{\ref{sec:zalozenia-projektowe}} potraktowano ją jako funkcję krytyczną, która powinna pozostać łatwo osiągalna również w sytuacji stresu.\uwaga{Dodać krótką informację, co dzieje się po naciśnięciu SOS.}
 
 Po stronie opiekuna układ makiet przyjął bardziej kontrolny charakter. Ekran główny prezentował listę podopiecznych wraz z ich podstawowym statusem (rys.~\ref{panel-opiekuna}), skąd przewidziano przejście do profilu konkretnej osoby (rys.~\ref{profil-podopiecznego}). W profilu zebrano elementy planowania i monitorowania: następną aktywność, harmonogram dnia, listę aktywności medycznych oraz widoki kalendarza i zapasu leków. Relację opiekun-podopieczny porządkowało parowanie kont kodem PIN, przedstawione na osobnych makietach po obu stronach procesu (rys.~\ref{parowanie-pin}).
 
@@ -184,6 +252,8 @@ Po stronie opiekuna układ makiet przyjął bardziej kontrolny charakter. Ekran 
   \end{minipage}
 \end{figure}
 
+% Uwaga promotora do rysunku (na marginesie, bez znacznika w tekście):
+\refstepcounter{uwaga}\marginpar{\raggedright\scriptsize\color{blue}\textbf{U\theuwaga.} Rysunki~\ref{parowanie-pin} i~\ref{aktywnosci-kalendarz}: makiety są sklejone bez odstępu i widać krawędzie po przycięciu. Lepiej ustawić je obok siebie z odstępem, oznaczyć (a), (b) i opisać każdą w podpisie.}
 \begin{figure}[H]
   \centering
   \includegraphics[width=3cm]{zdjęcia/Dodawanie podopiecznego.png}
@@ -199,25 +269,24 @@ Dla opiekuna przewidziano także krótkie, sekwencyjne ekrany dodawania aktywno�
   \includegraphics[width=3cm]{zdjęcia/Dodanie aktywności.png}
   \includegraphics[width=3cm]{zdjęcia/Dodanie do kalendarza.png}
   \includegraphics[width=3cm]{zdjęcia/Harmonogram.png}
-  \caption{Makieta dodawania aktywności/wpisu do kalendarza}
+  \caption{Makieta dodawania aktywności/wpisu do kalendarza.}
   \label{aktywnosci-kalendarz}
 \end{figure}
 
-Podsumowując, etap opracowania makiet stanowił bezpośrednie rozwinięcie architektury informacji opisanej w podrozdziale 2.1. Praca na makietach w narzędziu Figma pozwoliła uporządkować hierarchię treści, sposób prezentowania funkcji bezpieczeństwa oraz różnice między widokiem podopiecznego a widokiem opiekuna jeszcze przed implementacją. W rezultacie powstała spójna baza projektowa, łącząca wymagania funkcjonalne, użytecznościowe i dostępnościowe w jednym systemie interfejsu. Szczegółowe dopracowanie wybranych rozwiązań oraz różnice względem pierwotnych makiet uwzględniono na etapie wdrożenia aplikacji.
+Podsumowując, etap opracowania makiet stanowił bezpośrednie rozwinięcie architektury informacji opisanej w podrozdziale \usun{2.1} \dodaj{\ref{sec:zalozenia-projektowe}}. Praca na makietach w narzędziu Figma pozwoliła uporządkować hierarchię treści, sposób prezentowania funkcji bezpieczeństwa oraz różnice między widokiem podopiecznego a widokiem opiekuna jeszcze przed implementacją. W rezultacie powstała spójna baza projektowa, łącząca wymagania funkcjonalne, użytecznościowe i dostępnościowe w jednym systemie interfejsu. Szczegółowe dopracowanie wybranych rozwiązań oraz różnice względem pierwotnych makiet uwzględniono na etapie wdrożenia aplikacji.
 
-\section{Projekt interakcji dla kluczowych funkcjonalności}
-
+\subsection{Projekt interakcji dla kluczowych funkcjonalności}
 Po ustaleniu architektury informacji oraz opracowaniu makiet wizualnych kolejnym krokiem było doprecyzowanie projektu interakcji dla trzech kluczowych obszarów aplikacji: zarządzania lekami i terapiami, korzystania z kalendarza oraz przeglądu statystyk. Celem tego etapu było określenie kolejności działań użytkownika, zakresu informacji przekazywanych na każdym kroku oraz różnic w przebiegu tych funkcji po stronie podopiecznego i opiekuna. Punktem odniesienia pozostały makiety omówione w poprzednim podrozdziale.
 
-Wspólnym założeniem dla wszystkich trzech obszarów było utrzymanie podziału ról przyjętego wcześniej - już na etapie wyboru ścieżki użytkownika (rys.~\ref{wybor-roli}) aplikacja rozdzielała model pracy na wariant wykonawczy i zarządczy.
+Wspólnym założeniem dla wszystkich trzech obszarów było utrzymanie podziału ról przyjętego wcześniej - już na etapie wyboru \usun{ścieżki użytkownika} \dodaj{roli} (rys.~\ref{wybor-roli}) aplikacja rozdzielała \usun{model pracy na wariant wykonawczy i zarządczy} \dodaj{ścieżkę wykonawczą podopiecznego i ścieżkę zarządczą opiekuna}.
 
 W obszarze leków i terapii zaprojektowano prostą pętlę działania, której warunkiem było wcześniejsze powiązanie kont opiekuna i podopiecznego kodem PIN (rys.~\ref{parowanie-pin}). Po stronie opiekuna punktem wejścia była lista sparowanych wcześniej podopiecznych (rys.~\ref{panel-opiekuna}), a następnie profil wybranej osoby (rys.~\ref{profil-podopiecznego}), z którego zaplanowano przejście do planowania aktywności. Interakcja prowadziła od dodania nowej aktywności, przez przypisanie jej do kalendarza, aż do podglądu planu w harmonogramie (rys.~\ref{aktywnosci-kalendarz}).
 
-Po stronie podopiecznego interakcję sprowadzono do szybkiego potwierdzenia zadania bezpośrednio z ekranu głównego (rys.~\ref{widok-seniora}). Senior nie tworzy własnego planu leczenia, lecz zatwierdza zaplanowaną czynność jednym dotknięciem, po czym aplikacja wyświetla jasny komunikat o jej odnotowaniu.
+Po stronie podopiecznego interakcję sprowadzono do szybkiego potwierdzenia zadania bezpośrednio z ekranu głównego (rys.~\ref{widok-seniora}). Senior nie tworzy własnego planu leczenia, lecz zatwierdza zaplanowaną czynność jednym dotknięciem, po czym aplikacja wyświetla jasny komunikat o jej odnotowaniu.\uwaga{Skąd senior wie, że nadeszła pora na lek, i co się dzieje, gdy nie potwierdzi? Czy pomyłkowe potwierdzenie można cofnąć? Potrzeby ,,przypomnienie'' i ,,ochrona przed pomyłką'' z 1.1.1 nie mają tu odpowiednika.}
 
-Kalendarz i harmonogram potraktowano jako narzędzie porządkujące działania w czasie. Dla opiekuna stanowiły one przestrzeń do przeglądania planu dnia oraz dodawania kolejnych wpisów w krótkiej sekwencji: wybór aktywności, ustalenie godziny i dawki oraz kontrola planu w harmonogramie (rys.~\ref{aktywnosci-kalendarz}). Dla podopiecznego kalendarz zaprojektowano jako prosty podgląd zaplanowanych zadań na dany dzień, bez rozbudowanych opcji edycji. Ta sama funkcja wspierała więc dwa różne cele: organizację opieki po stronie opiekuna oraz codzienną orientację w zadaniach po stronie seniora.
+Kalendarz i harmonogram potraktowano jako narzędzie porządkujące działania w czasie.\uwaga{Czym różni się kalendarz od harmonogramu? W 1.2.2 to dwa osobne widoki, tutaj jedna funkcja.} Dla opiekuna stanowiły one przestrzeń do przeglądania planu dnia oraz dodawania kolejnych wpisów w krótkiej sekwencji: wybór aktywności, ustalenie godziny i dawki oraz kontrola planu w harmonogramie (rys.~\ref{aktywnosci-kalendarz}). Dla podopiecznego kalendarz zaprojektowano jako prosty podgląd zaplanowanych zadań na dany dzień, bez rozbudowanych opcji edycji. Ta sama funkcja wspierała więc dwa różne cele: organizację opieki po stronie opiekuna oraz codzienną orientację w zadaniach po stronie seniora.
 
-Obszar statystyk i podsumowań zaprojektowano z myślą o kontroli i ocenie przebiegu terapii. Na makietach nie rozwinięto go tak szczegółowo jak ścieżki leków i kalendarza, jednak w profilu podopiecznego oraz w nawigacji opiekuna przewidziano miejsce na szybki przegląd sytuacji (rys.~\ref{profil-podopiecznego}). Interakcja w tym obszarze miała umożliwiać sprawdzenie regularności realizacji planu oraz ogólnego stanu podopiecznego, bez konieczności ręcznego przeglądania pojedynczych dni, dzięki czemu widok otrzymał charakter informacyjny, a nie wykonawczy.
+Obszar statystyk i podsumowań zaprojektowano z myślą o kontroli i ocenie przebiegu terapii. Na makietach nie rozwinięto go tak szczegółowo jak \usun{ścieżki} \dodaj{obszary} leków i kalendarza, jednak w profilu podopiecznego oraz w nawigacji opiekuna przewidziano miejsce na szybki przegląd sytuacji (rys.~\ref{profil-podopiecznego}). Interakcja w tym obszarze miała umożliwiać sprawdzenie regularności realizacji planu oraz ogólnego stanu podopiecznego, bez konieczności ręcznego przeglądania pojedynczych dni, dzięki czemu widok otrzymał charakter informacyjny, a nie wykonawczy.
 
 Projekt interakcji dla opisanych funkcji tworzył spójną pętlę opieki: opiekun układa plan w oparciu o leki i kalendarz, podopieczny wykonuje bieżące zadania, a następnie opiekun może ocenić przebieg procesu na podstawie podsumowań. Takie podejście było zgodne z wcześniejszymi założeniami i jednocześnie stanowiło punkt wyjścia do dalszego dopracowania wybranych rozwiązań na etapie wdrożenia aplikacji.
 
