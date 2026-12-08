@@ -2,6 +2,8 @@
 % Przeczytaj plik amuthesis-doc.pdf, aby poznać opcje      %
 % klasy `amuthesis`                                        %
 % ======================================================== %
+% Opcja potrzebna tylko dla uwag promotora na marginesie (\uwaga); po przyjęciu poprawek tę linię należy usunąć.
+\PassOptionsToClass{withmarginpar}{mwbk}
 \documentclass[oneside,polski,logo]{amuthesis}
 
 % Zdefiniuj kodowanie pliku źródłowego (domyślnie utf8)
@@ -33,8 +35,8 @@
 %\stsexFourthAuthor{F}
 
 % --- Tytuł pracy (w języku polskim i angielskim)
-\titlePL{Projekt, implementacja i ocena użyteczności interfejsu aplikacji mobilnej bApka dla seniorów}
-\titleEN{Proces kompilacji, wdrożenia, dystrybucji i aktualizacji aplikacji bApka}
+\titlePL{Bapka -- system wspierający opiekę nad seniorami}
+\titleEN{Bapka -- a system to support the care of older adults}
 % --- Typ pracy (inżynierska, licencjacka, magisterska)
 \type{inżynierska}
 
@@ -61,6 +63,19 @@
 % ======================================================== %
 
 \usepackage{lipsum}
+% --- Oznaczenia poprawek promotora: \usun{...} = tekst usunięty, \dodaj{...} = tekst dodany.
+% --- \uwaga{...} = uwaga promotora na marginesie, przy zdaniu, którego dotyczy.
+% --- Po przyjęciu poprawek te definicje i oznaczenia w tekście należy usunąć.
+\usepackage[normalem]{ulem}
+\newcommand{\usun}[1]{{\color{red}\sout{#1}}}
+\newcommand{\dodaj}[1]{{\color{blue}#1}}
+\newcounter{uwaga}
+\setlength{\marginparwidth}{3cm}
+\newcommand{\uwaga}[1]{\refstepcounter{uwaga}{\color{blue}\textsuperscript{\textbf{U\theuwaga}}}\marginpar{\raggedright\scriptsize\color{blue}\textbf{U\theuwaga.} #1}}
+
+% Nazwy plików i poleceń zapisane przez \texttt nie są dzielone między wiersze i wychodziły poza margines.
+% \emergencystretch pozwala LaTeX-owi w takich akapitach mocniej rozciągnąć odstępy. Ta linia zostaje na stałe.
+\emergencystretch=3em
 
 % ======================================================== %
 % Zasadnicza część dokumentu                               %
@@ -88,9 +103,26 @@ powtarzalność wydań i automatyczne aktualizowanie na urządzeniu?
 % ======================================================== %
 % Właściwa część pracy                                     %
 % ======================================================== %
-\chapter{[Tytuł pierwszego rozdziału]}
-\chapter{[Tytuł drugiego rozdziału]}
-\chapter{Proces kompilacji, wdrożenia, dystrybucji i aktualizacji aplikacji bApka}
+% Rozdziały 1--3 piszą pozostałe osoby; tytuły i kolejność według wniosku.
+\chapter{Projekt, implementacja i ocena użyteczności interfejsu aplikacji mobilnej dla seniorów}
+\chapter{Projekt i implementacja systemu powiadomień oraz integracji z urządzeniem IoT}
+\chapter{Projekt i realizacja procesu testowania systemu}
+\chapter{Proces kompilacji, wdrożenia, dystrybucji i aktualizacji aplikacji mobilnej}
+{\color{blue}\small
+\noindent\textbf{Wprowadzone poprawki}
+\begin{enumerate}
+    \item \textbf{Preambuła.} Dodano \texttt{\textbackslash emergencystretch}, bo wiersze z~nazwami plików zapisanymi przez \texttt{\textbackslash texttt} wychodziły poza margines.
+    \item \textbf{Cały rozdział.} Rozdziały ustawiono w~kolejności z~wniosku i~nadano im tytuły z~wniosku, dlatego ten rozdział ma teraz numer 4. Numery podrozdziałów we wstępie poprawiono.
+    \item \textbf{4.1.1.} Dopisano zdanie otwierające, w~zdaniu przed listą ścieżek wydań wskazano, według czego są uporządkowane, a~na końcu dopisano, co ścieżki wydań dają projektowi bApka, i~przejście do 4.1.2.
+\end{enumerate}
+\noindent\textbf{Uwagi dodatkowe do poprawienia}
+
+\noindent Uwagi szczegółowe są na marginesie przy miejscach, których dotyczą.
+\begin{enumerate}
+    \item \textbf{Cały rozdział.} Osoba objęta opieką jest nazywana raz ,,senior'', raz ,,podopieczny''. Nazwy ról trzeba uzgodnić z~całą grupą, tak aby we~wszystkich rozdziałach pracy te same osoby były nazywane tak samo.
+    \item \textbf{Cały rozdział.} Zakres rozdziału obejmuje także aktualizację oprogramowania urządzenia IoT. Problem inżynierski i~wstęp mówią tylko o~aplikacji Android, więc trzeba je uzupełnić albo wyjaśnić ograniczenie zakresu.
+    \item \textbf{Cały rozdział.} Nie ma żadnego odwołania do literatury ani bibliografii. Każde twierdzenie o~wymaganiach Google Play, formatach paczek i~narzędziach Expo musi mieć źródło.
+\end{enumerate}}
 
 \section*{Wstęp}
 \addcontentsline{toc}{section}{Wstęp}
@@ -99,19 +131,25 @@ Współczesne systemy mobilne, szczególnie te wspierające codzienną opiekę z
 
 Głównym problemem inżynierskim podjętym w~niniejszym rozdziale jest zaprojektowanie oraz automatyzacja kompletnego cyklu życia wydania aplikacji dla systemu Android: od kompilacji kodu źródłowego i~zarządzania konfiguracjami środowiskowymi, przez bezpieczne podpisywanie pakietów i~ich publikację w~sklepie Google Play, aż po mechanizmy automatycznych aktualizacji na urządzeniu docelowym. Ręczne wykonywanie tych operacji jest podatne na błędy ludzkie, niesie ryzyko wycieku kluczy kryptograficznych oraz wydłuża czas reakcji na wykryte usterki. Celem zrealizowanych prac było zatem zbudowanie powtarzalnego, bezpiecznego procesu typu CI/CD oraz wdrożenie dwutorowej strategii aktualizacji, łączącej aktualizacje natywne z~aktualizacjami typu OTA (Over-The-Air).
 
-W~dalszej części rozdziału przedstawiono analizę uwarunkowań ekosystemu Android i~wymogów platformy Google Play (podrozdział~3.1), projekt architektury budowania i~separacji środowisk w~oparciu o~React Native oraz Expo (podrozdział~3.2), a~także praktyczną implementację potoku wdrożeniowego i~ścieżek dystrybucji (podrozdział~3.3). Następnie omówiono mechanizmy automatycznego pobierania, weryfikacji i~stosowania aktualizacji w~aplikacji wraz z~obsługą sytuacji awaryjnych (podrozdział~3.4). Rozdział zamyka weryfikacja eksperymentalna obejmująca pomiary czasowe oraz testy niezawodności na fizycznych urządzeniach (podrozdział~3.5), po której sformułowano wnioski końcowe (podrozdział~3.6).
+W~dalszej części rozdziału przedstawiono analizę uwarunkowań ekosystemu Android i~wymogów platformy Google Play (podrozdział~\ref{sec:analiza-publikacji}), projekt architektury budowania i~separacji środowisk w~oparciu o~React Native oraz Expo (podrozdział~\ref{sec:projekt-budowania}), a~także praktyczną implementację potoku wdrożeniowego i~ścieżek dystrybucji (podrozdział~4.3). Następnie omówiono mechanizmy automatycznego pobierania, weryfikacji i~stosowania aktualizacji w~aplikacji wraz z~obsługą sytuacji awaryjnych (podrozdział~4.4). Rozdział zamyka weryfikacja eksperymentalna obejmująca pomiary czasowe oraz testy niezawodności na fizycznych urządzeniach (podrozdział~4.5), po której sformułowano wnioski końcowe (podrozdział~4.6).
 
-\section{Analiza procesu publikacji aplikacji Android}
+\section{Analiza procesu publikacji aplikacji Android}\label{sec:analiza-publikacji}
 
 Proces dostarczenia aplikacji mobilnej na platformę Android wykracza daleko poza samą kompilację kodu źródłowego. Obejmuje on dostosowanie artefaktów instalacyjnych do zróżnicowanej architektury sprzętowej urządzeń docelowych, spełnienie rygorystycznych wymogów bezpieczeństwa narzucanych przez dystrybutora oraz przejście wieloetapowej weryfikacji formalno-technicznej.
 
 \subsection{Specyfika ekosystemu Android i dystrybucji aplikacji}
+\dodaj{O sposobie dostarczania aplikacji na platformę Android decydują trzy cechy tego ekosystemu: fragmentacja urządzeń, format publikowanej paczki oraz model stopniowego udostępniania wydań w~sklepie Google Play.}
 
-Ekosystem systemu Android charakteryzuje się wysokim stopniem fragmentacji -- zarówno pod względem wersji samego systemu operacyjnego, jak i~parametrów sprzętowych urządzeń (architektura procesorów, różne gęstości ekranów oraz nakładki producentów). Z~perspektywy inżynierii wydań oznacza to konieczność przygotowania paczki instalacyjnej w~taki sposób, aby zachowywała kompatybilność wsteczną, a~jednocześnie nie obciążała pamięci urządzeń zbędnymi zasobami przeznaczonymi dla innych konfiguracji sprzętowych.
+Ekosystem systemu Android charakteryzuje się wysokim stopniem fragmentacji -- zarówno pod względem wersji samego systemu operacyjnego, jak i~parametrów sprzętowych urządzeń (architektura procesorów, różne gęstości ekranów oraz nakładki producentów).
+Z~perspektywy inżynierii wydań oznacza to konieczność przygotowania paczki instalacyjnej w~taki sposób, aby zachowywała kompatybilność wsteczną, a~jednocześnie nie obciążała pamięci urządzeń zbędnymi zasobami przeznaczonymi dla innych konfiguracji sprzętowych.
 
-Historycznie podstawowym formatem dystrybucji oprogramowania w~systemie Android był pakiet APK (Android Package), zawierający kompletny skompilowany kod (pliki DEX), zasoby, biblioteki natywne oraz plik manifestu (\texttt{AndroidManifest.xml}). Wraz ze wzrostem złożoności aplikacji podejście to stało się nieefektywne, ponieważ każdy użytkownik pobierał zasoby dla wszystkich obsługiwanych architektur i~języków. Odpowiedzią na ten problem jest format AAB (Android App Bundle), stanowiący obecnie obowiązkowy standard publikacji nowych aplikacji w~sklepie Google Play. Plik AAB jest formatem publikacyjnym, z~którego infrastruktura Google Play Dynamic Delivery generuje zoptymalizowane, podpisane pakiety APK dopasowane ściśle do konkretnego urządzenia pobierającego aplikację.
+Historycznie podstawowym formatem dystrybucji oprogramowania w~systemie Android był pakiet APK (Android Package), zawierający kompletny skompilowany kod (pliki DEX), zasoby, biblioteki natywne oraz plik manifestu (\texttt{AndroidManifest.xml}).
+Wraz ze wzrostem złożoności aplikacji podejście to stało się nieefektywne, ponieważ każdy użytkownik pobierał zasoby dla wszystkich obsługiwanych architektur i~języków.
+Odpowiedzią na ten problem jest format AAB (Android App Bundle), stanowiący obecnie obowiązkowy standard publikacji nowych aplikacji w~sklepie Google Play.
+Plik AAB jest formatem publikacyjnym, z~którego infrastruktura Google Play Dynamic Delivery generuje zoptymalizowane, podpisane pakiety APK dopasowane ściśle do konkretnego urządzenia pobierającego aplikację.
+% TODO: dodać źródła (dokumentacja systemu Android i Google Play); w całym rozdziale nie ma obecnie żadnego odwołania do literatury.
 
-Model dystrybucji w~ramach Google Play Console opiera się na ustrukturyzowanych ścieżkach wydań, umożliwiających kontrolowane rozszerzanie grona odbiorców:
+Model dystrybucji w~ramach Google Play Console opiera się na ustrukturyzowanych ścieżkach wydań, umożliwiających kontrolowane rozszerzanie grona odbiorców\dodaj{, od zespołu projektowego do wszystkich użytkowników}:
 \begin{itemize}
     \item \textbf{Testy wewnętrzne} -- natychmiastowa dystrybucja do wąskiej grupy programistów i~testerów z~pominięciem pełnej weryfikacji sklepu, wykorzystywana do szybkiej walidacji kompilacji.
     \item \textbf{Testy zamknięte} -- środowisko przedprodukcyjne udostępniane wybranym grupom użytkowników (np. na podstawie listy adresów e-mail), podlegające standardowej procedurze weryfikacji polityk Google Play.
@@ -119,10 +157,12 @@ Model dystrybucji w~ramach Google Play Console opiera się na ustrukturyzowanych
     \item \textbf{Wersja produkcyjna} -- docelowy kanał dystrybucji, wspierający dodatkowo mechanizm stopniowego wdrażania, pozwalający udostępnić nową wersję np. 10\% lub 25\% użytkowników w~celu wczesnego wykrycia regresji przed objęciem aktualizacją całej populacji.
 \end{itemize}
 
-W~kontekście aplikacji bApka specyfika ta nabiera szczególnego znaczenia. Docelową grupą użytkowników są osoby starsze oraz ich opiekunowie, co wymusza maksymalne uproszczenie obsługi oraz zagwarantowanie niezawodnego działania powiadomień i~przypomnień o~lekach na różnych modelach smartfonów, często wyposażonych w~agresywne mechanizmy oszczędzania energii przez producentów.
+W~kontekście aplikacji bApka specyfika ta nabiera szczególnego znaczenia.
+Docelową grupą użytkowników są osoby starsze oraz ich opiekunowie, co wymusza maksymalne uproszczenie obsługi oraz zagwarantowanie niezawodnego działania powiadomień i~przypomnień o~lekach na różnych modelach smartfonów, często wyposażonych w~agresywne mechanizmy oszczędzania energii przez producentów.
+\dodaj{Ścieżki testowe pozwalają sprawdzić nowe wydanie na takich urządzeniach, zanim trafi ono do podopiecznych, a~stopniowe wdrażanie ogranicza liczbę osób dotkniętych ewentualnym błędem.}\uwaga{Z~których ścieżek wydań faktycznie korzysta projekt bApka?}
+\dodaj{Skorzystanie ze ścieżek wydań wymaga jednak spełnienia warunków stawianych przez Google Play, które omówiono w~kolejnym podrozdziale.}
 
 \subsection{Uwarunkowania formalne i techniczne publikacji}
-
 Opublikowanie aplikacji w~oficjalnym repozytorium Google Play wymaga spełnienia szeregu kryteriów technicznych oraz regulaminowych, weryfikowanych zarówno automatycznie podczas przesyłania paczki AAB, jak i~manualnie przez zespół recenzentów Google.
 
 Pod względem technicznym kluczowym wymogiem jest kryptograficzne podpisywanie kodu oraz zachowanie zgodności z~aktualnym poziomem interfejsu programistycznego, narzucanym corocznie przez Google w~celu wymuszenia stosowania najnowszych mechanizmów prywatności i~bezpieczeństwa systemu Android. W~nowoczesnym modelu publikacji stosuje się usługę Play App Signing, która rozdziela klucz przesyłania, używany przez zespół deweloperski do autoryzacji przesyłanych paczek AAB, od klucza podpisywania aplikacji, przechowywanego w~bezpiecznej infrastrukturze Google i~służącego do finalnego podpisywania plików APK trafiających na urządzenia użytkowników. Takie rozdzielenie minimalizuje skutki ewentualnej kompromitacji lokalnego klucza deweloperskiego, umożliwiając jego unieważnienie i~wymianę bez utraty ciągłości aktualizacji aplikacji w~sklepie.
@@ -131,12 +171,13 @@ Równie istotne są uwarunkowania formalne i~polityki bezpieczeństwa, które be
 \begin{enumerate}
     \item \textbf{Deklaracja uprawnień wrażliwych} -- aplikacje wykorzystujące uprawnienia o~wysokim wpływie na działanie urządzenia muszą uzasadnić ich użycie. W~przypadku bApka dotyczy to w~szczególności uprawnienia \texttt{USE\_FULL\_SCREEN\_INTENT}, niezbędnego do wyświetlania pełnoekranowych alarmów SOS nawet przy zablokowanym ekranie telefonu. Wymaga ono udokumentowania, że podstawowa funkcjonalność aplikacji opiera się na krytycznych czasowo powiadomieniach i~alarmach.
     \item \textbf{Dobór kategorii sklepu i~polityka aplikacji zdrowotnych} -- pierwotna próba publikacji w~kategorii Health \& Fitness napotkała istotne blokady formalne podczas weryfikacji. Restrykcyjna polityka Google w~tym obszarze wymaga rozbudowanej dokumentacji regulacyjnej i~naraża oprogramowanie na wielokrotne odrzucenia z~powodu domniemania świadczenia usług medycznych. W~rezultacie podjęto pragmatyczną decyzję o~zmianie klasyfikacji aplikacji na kategorię Tools, pozycjonując system jako narzędzie organizacyjne wspierające codzienny harmonogram i~komunikację na linii opiekun--senior. Niezależnie od zmiany kategorii, w~sekcji bezpieczeństwa danych zachowano pełną transparentność dotyczącą przetwarzanych informacji oraz zamieszczono zastrzeżenie, że aplikacja pełni wyłącznie funkcję pomocniczą i~nie zastępuje profesjonalnej porady lekarskiej.
-    \item \textbf{Weryfikacja konta deweloperskiego oraz wymóg testów zamkniętych} -- zgodnie z~aktualnymi wymogami Google Play, konta indywidualne założone po listopadzie 2023 roku podlegają obowiązkowi przeprowadzenia co najmniej 14-dniowych testów zamkniętych z~udziałem minimum 12 aktywnych testerów przed uzyskaniem dostępu do kanału produkcyjnego. Alternatywą jest rejestracja konta organizacji (wymagająca weryfikacji numeru D-U-N-S), co zwalnia z~tego ograniczenia, lecz wiąże się z~koniecznością formalnej weryfikacji podmiotu prawnego.
+    \item \textbf{Weryfikacja konta deweloperskiego oraz wymóg testów zamkniętych} -- zgodnie z~aktualnymi wymogami Google Play, konta indywidualne założone po listopadzie 2023 roku podlegają obowiązkowi przeprowadzenia co najmniej 14-dniowych testów zamkniętych z~udziałem minimum 12 aktywnych testerów przed uzyskaniem dostępu do kanału produkcyjnego. Alternatywą jest rejestracja konta organizacji (wymagająca weryfikacji numeru D-U-N-S), co zwalnia z~tego ograniczenia, lecz wiąże się z~koniecznością formalnej weryfikacji podmiotu prawnego.\uwaga{Którą drogę wybrano w~projekcie: konto indywidualne z~testami zamkniętymi czy konto organizacji?}
     \item \textbf{Przygotowanie środowiska dla recenzentów} -- w~przypadku aplikacji wymagających uwierzytelniania lub współpracy z~zewnętrznym urządzeniem sprzętowym, proces recenzji wymaga dostarczenia aktywnych danych testowych (w~przypadku bApka -- dedykowanych kont dla roli opiekuna oraz seniora) wraz z~instrukcją umożliwiającą weryfikację pełnej ścieżki użytkownika bez konieczności fizycznego dostępu do mikrokontrolera.
 \end{enumerate}
+\dodaj{Z~omówionych warunków wynikają wymagania wobec procesu budowania i~publikacji: paczka musi mieć format AAB i~podpis zgodny z~Play App Signing, a~nowe wydanie trafia najpierw na ścieżkę testową.}
+\dodaj{Projekt procesu, który spełnia te wymagania, przedstawiono w~podrozdziale~\ref{sec:projekt-budowania}.}
 
-\section{Projekt procesu budowania i zarządzania środowiskami}
-
+\section{Projekt procesu budowania i zarządzania środowiskami}\label{sec:projekt-budowania}
 Powtarzalność kompilacji oraz ścisła izolacja środowisk uruchomieniowych stanowią fundament bezpiecznego dostarczania oprogramowania mobilnego. W~przypadku aplikacji bApka, której cykl życia obejmuje równoległy rozwój warstwy klienckiej, usług serwerowych oraz oprogramowania mikrokontrolera ESP32, brak sformalizowanego procesu budowania prowadziłby do niespójności zależności natywnych oraz ryzyka omyłkowego skierowania ruchu testowego na infrastrukturę produkcyjną.
 
 \subsection{Architektura procesu kompilacji React Native i Expo}
@@ -145,35 +186,37 @@ Warstwa mobilna systemu została zbudowana w~oparciu o~framework React Native or
 
 W~rezultacie w~projekcie zastosowano podejście CNG (Continuous Native Generation), realizowane za pomocą mechanizmu \texttt{expo prebuild}. Polega ono na dynamicznym generowaniu katalogów projektu natywnego (\texttt{android/}) na podstawie deklaratywnej konfiguracji zawartej w~pliku \texttt{app.config.ts} (określającej m.in. identyfikator pakietu \texttt{com.bapka.app}, uprawnienia systemowe oraz parametry wtyczek natywnych) podczas każdego procesu kompilacji. Pozwala to utrzymać projekt w~czystej postaci kodu TypeScript/React w~repozytorium, przy jednoczesnym zachowaniu pełnej kontroli nad warstwą natywną Androida.
 
-Proces budowania podzielono na dwie niezależne warstwy:
+Proces budowania podzielono na dwie niezależne warstwy\uwaga{Co daje ten podział? Jeśli to dzięki niemu kod JS można aktualizować bez nowej kompilacji natywnej (podrozdział 4.4), warto to tu napisać.}:
 \begin{enumerate}
     \item \textbf{Warstwa natywna (EAS Build)} -- kompilacja kodu Java/Kotlin, natywnych zależności C++ oraz zasobów systemowych odbywa się w~izolowanym środowisku chmurowym Expo Application Services (EAS). Eliminuje to problemy wynikające z~różnic w~lokalnych środowiskach programistów (wersje JDK, Android SDK, Gradle).
     \item \textbf{Warstwa logiki aplikacji (Metro Bundler)} -- kod JavaScript/TypeScript jest transpilowany i~łączony w~paczkę przez bundler Metro. W~trakcie lokalnego wytwarzania oprogramowania kod ten jest serwowany dynamicznie z~wykorzystaniem mechanizmu Fast Refresh, natomiast w~kompilacjach samodzielnych jest osadzany bezpośrednio w~wynikowym artefakcie.
 \end{enumerate}
 
-W pliku konfiguracyjnym \texttt{eas.json} zdefiniowano trzy odseparowane profile budowania, uruchamiane za pomocą dedykowanych skryptów automatyzujących proces kompilacji dla poszczególnych etapów wytwarzania oprogramowania, co przedstawiono w~tabeli~\ref{tab:profile-eas}:
+W pliku konfiguracyjnym \texttt{eas.json} zdefiniowano trzy odseparowane profile budowania, uruchamiane za pomocą dedykowanych skryptów\uwaga{Jakich skryptów? Warto podać przykładowe polecenie.} automatyzujących proces kompilacji dla poszczególnych etapów wytwarzania oprogramowania, co przedstawiono w~tabeli~\ref{tab:profile-eas}\usun{:}\dodaj{.}
 
 \begin{table}[htbp]
 \caption{Profile budowania zdefiniowane w pliku \texttt{eas.json}}
 \label{tab:profile-eas}
 \centering
 \small
-\begin{tabularx}{\textwidth}{l l X}
+% Kolumna z formatem jest wąska, żeby opis miał więcej miejsca; opcje profili przeniesiono do opisu.
+\begin{tabularx}{\textwidth}{l >{\raggedright\arraybackslash}p{1.7cm} X}
 \toprule
 \textbf{Profil EAS} & \textbf{Format artefaktu} & \textbf{Przeznaczenie i charakterystyka kompilacji} \\
 \midrule
-\texttt{development} & APK (\texttt{developmentClient: true}) & Specjalizowany klient deweloperski (\texttt{expo-dev-client}) zawierający wszystkie natywne moduły projektu, łączący się przez sieć lokalną z~bundlerem Metro w~celu szybkiego debugowania. \\
+\texttt{development} & APK & Specjalizowany klient deweloperski (\texttt{expo-dev-client}) zawierający wszystkie natywne moduły projektu, łączący się przez sieć lokalną z~bundlerem Metro w~celu szybkiego debugowania. \dodaj{Opcja profilu: \texttt{developmentClient: true}.} \\
 \addlinespace
-\texttt{preview} & APK (\texttt{distribution: "internal"}) & Samodzielna paczka instalacyjna z~wbudowanym kodem JS, przeznaczona do bezpośredniej instalacji na urządzeniach fizycznych zespołu i~testerów z~pominięciem sklepu Google Play. \\
+\texttt{preview} & APK & Samodzielna paczka instalacyjna z~wbudowanym kodem JS, przeznaczona do bezpośredniej instalacji na urządzeniach fizycznych zespołu i~testerów z~pominięciem sklepu Google Play. \dodaj{Opcja profilu: \texttt{distribution: "internal"}.} \\
 \addlinespace
-\texttt{production} & AAB (\texttt{autoIncrement: true}) & Zoptymalizowany pakiet Android App Bundle przygotowany do publikacji w~Google Play Console i~automatycznego przesłania za pomocą narzędzia \texttt{eas submit}. \\
+\texttt{production} & AAB & Zoptymalizowany pakiet Android App Bundle przygotowany do publikacji w~Google Play Console i~automatycznego przesłania za pomocą narzędzia \texttt{eas submit}. \dodaj{Opcja profilu: \texttt{autoIncrement: true}.} \\
 \bottomrule
-\end{tabularx}
+\end{tabularx}%
+% Uwaga promotora obok tabeli (w otoczeniu table nie działa \marginpar, stąd \rlap); do usunięcia razem z pozostałymi uwagami.
+\refstepcounter{uwaga}\rlap{\hspace{\marginparsep}\parbox{\marginparwidth}{\raggedright\scriptsize\color{blue}\textbf{U\theuwaga.} Z~kolumny ,,Format artefaktu'' usunięto opcje profili i~przeniesiono je do opisu, bo kolumna zajmowała za dużo miejsca. Usunięto też \texttt{\textbackslash newpage} za tabelą, bo zostawiało pół pustej strony.}}
 \end{table}
-\newpage
 \subsection{Separacja konfiguracji środowisk i zarządzanie wersjami}
 
-Architektura wdrożeniowa aplikacji bApka zakłada pełną separację konfiguracji pomiędzy środowiskiem lokalnym, przedprodukcyjnym oraz produkcyjnym -- zarówno po stronie aplikacji mobilnej, jak i~części serwerowej (backend w~NestJS uruchamiany lokalnie w~kontenerach Docker oraz w~środowisku chmurowym Render).
+Architektura wdrożeniowa aplikacji bApka zakłada pełną separację konfiguracji pomiędzy środowiskiem lokalnym, przedprodukcyjnym oraz produkcyjnym -- zarówno po stronie aplikacji mobilnej, jak i~części serwerowej (backend w~NestJS uruchamiany lokalnie w~kontenerach Docker oraz w~środowisku chmurowym Render).\uwaga{Jak trzy środowiska mają się do trzech profili z~tabeli~\ref{tab:profile-eas}? Wymieniono tylko dwa backendy, lokalny i~Render: z~którym łączy się profil \texttt{preview}?}
 
 Kluczowym elementem projektowym jest rozgraniczenie parametrów konfiguracyjnych od danych poufnych:
 \begin{itemize}
@@ -181,7 +224,7 @@ Kluczowym elementem projektowym jest rozgraniczenie parametrów konfiguracyjnych
     \item \textbf{Izolacja danych poufnych} -- klucze podpisujące aplikację, tokeny autoryzacyjne konta usługi Google Play, hasła do bazy danych PostgreSQL oraz klucze prywatne JWT są całkowicie wykluczone z~kontroli wersji Git (\texttt{.gitignore}). Po stronie backendu są one wstrzykiwane bezpośrednio przez panel środowiska Render, natomiast w~procesie budowania mobilnego zarządzane przez usługę EAS Secrets.
 \end{itemize}
 
-Ścisła izolacja środowisk okazała się krytyczna również w~kontekście integracji sprzętowej z~modułem ESP32. W~trakcie testów zaobserwowano ryzyko wystąpienia błędu zanieczyszczenia międzyśrodowiskowego (cross-environment contamination) w~sytuacji, gdy token sesyjny opiekuna wygenerowany przez instancję produkcyjną backendu na platformie Render był wykorzystywany podczas procedury parowania (claim) urządzenia fizycznego skonfigurowanego do komunikacji z~lokalnym serwerem deweloperskim w~sieci LAN. Brak spójności między bazami danych obu środowisk skutkował odrzuceniem żądania autoryzacji urządzenia. Wprowadzenie wyraźnego rozdziału profili oraz dedykowanych punktów końcowych dla każdego etapu wytwarzania wyeliminowało tego typu konflikty.
+Ścisła izolacja środowisk okazała się krytyczna również w~kontekście integracji sprzętowej z~modułem ESP32. W~trakcie testów zaobserwowano ryzyko wystąpienia błędu zanieczyszczenia międzyśrodowiskowego (cross-environment contamination) w~sytuacji, gdy token sesyjny opiekuna wygenerowany przez instancję produkcyjną backendu na platformie Render był wykorzystywany podczas procedury parowania (claim) urządzenia fizycznego skonfigurowanego do komunikacji z~lokalnym serwerem deweloperskim w~sieci LAN. Brak spójności między bazami danych obu środowisk skutkował odrzuceniem żądania autoryzacji urządzenia. Wprowadzenie wyraźnego rozdziału profili oraz dedykowanych punktów końcowych dla każdego etapu wytwarzania wyeliminowało tego typu konflikty.\uwaga{Jak dokładnie? Skąd urządzenie wie, z~którym środowiskiem się łączy, i~co zapobiega sparowaniu aplikacji produkcyjnej z~urządzeniem testowym?}
 
 W~zakresie wersjonowania zastosowano dwupoziomowy model identyfikacji wydań:
 \begin{enumerate}
@@ -202,7 +245,7 @@ Zastosowanie Play App Signing wymusiło odpowiednie skonfigurowanie mechanizmu u
 \end{itemize}
 Aby zapewnić poprawne działanie logowania kontem Google zarówno podczas testów lokalnych, jak i~po instalacji ze sklepu, w~konsoli Google Cloud oraz Firebase zarejestrowano odciski palca SHA-1 obu certyfikatów.
 
-Automatyzację samego procesu przekazywania paczki do sklepu zrealizowano z~wykorzystaniem dedykowanego konta usługi Google Cloud (Google Play Service Account), skonfigurowanego zgodnie z~zasadą najmniejszych uprawnień (Least Privilege). Plik klucza JSON tego konta pozwala narzędziu \texttt{eas submit} na bezobsługowe przesłanie zbudowanego pliku AAB bezpośrednio do Google Play Console (domyślnie na ścieżkę testów wewnętrznych \texttt{internal} w~statusie wersji roboczej \texttt{draft}).
+Automatyzację samego procesu przekazywania paczki do sklepu zrealizowano z~wykorzystaniem dedykowanego konta usługi Google Cloud (Google Play Service Account), skonfigurowanego zgodnie z~zasadą najmniejszych uprawnień (Least Privilege).\uwaga{Jakie uprawnienia dostało to konto?} Plik klucza JSON tego konta pozwala narzędziu \texttt{eas submit} na bezobsługowe przesłanie zbudowanego pliku AAB bezpośrednio do Google Play Console (domyślnie na ścieżkę testów wewnętrznych \texttt{internal} w~statusie wersji roboczej \texttt{draft}).
 
 W~przyjętej architekturze wydań wyraźnie rozdzielono również zakres danych osadzanych w~binarnym artefakcie AAB od metadanych zarządzanych bezpośrednio w~Google Play Console:
 \begin{itemize}
@@ -211,8 +254,9 @@ W~przyjętej architekturze wydań wyraźnie rozdzielono również zakres danych 
 \end{itemize}
 Takie rozgraniczenie pozwala na aktualizowanie materiałów informacyjnych czy deklaracji formalnych w~sklepie bez konieczności ponownego budowania i~podpisywania kodu samej aplikacji.
 
-% ... koniec treści Rozdziału 3 ...
+\dodaj{Podsumowując, proces budowania aplikacji bApka opiera się na trzech profilach EAS, konfiguracji rozdzielonej między środowiska oraz kluczach przechowywanych poza repozytorium.}
+\dodaj{Implementację potoku wdrożeniowego, który korzysta z~tego projektu, przedstawiono w~podrozdziale~4.3.}
 
-\chapter{[Tytuł czwartego rozdziału]}
+% ... koniec treści Rozdziału 4 ...
 
 \end{document}

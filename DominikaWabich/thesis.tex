@@ -209,7 +209,7 @@ Od początku uwzględniano też podstawowe wymagania dostępności i bezpieczeń
 Taki zestaw założeń stanowił fundament dalszych prac projektowych - określał role i scenariusze przewidziane w aplikacji, najważniejsze funkcje oraz sposób, w jaki interfejs powinien wspierać użytkownika w codziennym korzystaniu.
 
 \subsection{Opracowanie makiet i komponentów wizualnych}
-Założenia opisane w podrozdziale \usun{2.1} \dodaj{\ref{sec:zalozenia-projektowe}} zostały przełożone na warstwę wizualną w procesie projektowania makiet (ang. frames). Celem tego etapu było nie tylko przygotowanie wyglądu ekranów, ale przede wszystkim sprawdzenie, jak przyjęty podział ról (rys.~\ref{wybor-roli}), płytka nawigacja i zasady bezpieczeństwa obsługi mogą wyglądać w konkretnych układach interfejsu. Makiety opracowane w Figma pełniły rolę środowiska testowania decyzji projektowych przed implementacją: pozwalały ocenić hierarchię informacji, czytelność elementów oraz osiągalność kluczowych funkcji.
+Założenia opisane w podrozdziale \ref{sec:zalozenia-projektowe} zostały przełożone na warstwę wizualną w procesie projektowania makiet (ang. frames). Celem tego etapu było nie tylko przygotowanie wyglądu ekranów, ale przede wszystkim sprawdzenie, jak przyjęty podział ról (rys.~\ref{wybor-roli}), płytka nawigacja i zasady bezpieczeństwa obsługi mogą wyglądać w konkretnych układach interfejsu. Makiety opracowane w Figma pełniły rolę środowiska testowania decyzji projektowych przed implementacją: pozwalały ocenić hierarchię informacji, czytelność elementów oraz osiągalność kluczowych funkcji.
 
 \begin{figure}[H]
   \centering
@@ -231,7 +231,7 @@ Najważniejsze decyzje wizualne dobrze widać na makiecie ekranu głównego podo
   \label{widok-seniora}
 \end{figure}
 
-Funkcja SOS została zaprojektowana jako stale dostępny element bezpieczeństwa, wyróżniony kontrastową barwą i odseparowanym położeniem w prawym dolnym rogu ekranu (rys.~\ref{widok-seniora}). Zgodnie z założeniami z podrozdziału \usun{2.1} \dodaj{\ref{sec:zalozenia-projektowe}} potraktowano ją jako funkcję krytyczną, która powinna pozostać łatwo osiągalna również w sytuacji stresu.\uwaga{Dodać krótką informację, co dzieje się po naciśnięciu SOS.}
+Funkcja SOS została zaprojektowana jako stale dostępny element bezpieczeństwa, wyróżniony kontrastową barwą i odseparowanym położeniem w prawym dolnym rogu ekranu (rys.~\ref{widok-seniora}). Zgodnie z założeniami z podrozdziału \ref{sec:zalozenia-projektowe} potraktowano ją jako funkcję krytyczną, która powinna pozostać łatwo osiągalna również w sytuacji stresu.\uwaga{Dodać krótką informację, co dzieje się po naciśnięciu SOS.}
 
 Po stronie opiekuna układ makiet przyjął bardziej kontrolny charakter. Ekran główny prezentował listę podopiecznych wraz z ich podstawowym statusem (rys.~\ref{panel-opiekuna}), skąd przewidziano przejście do profilu konkretnej osoby (rys.~\ref{profil-podopiecznego}). W profilu zebrano elementy planowania i monitorowania: następną aktywność, harmonogram dnia, listę aktywności medycznych oraz widoki kalendarza i zapasu leków. Relację opiekun-podopieczny porządkowało parowanie kont kodem PIN, przedstawione na osobnych makietach po obu stronach procesu (rys.~\ref{parowanie-pin}).
 
@@ -273,7 +273,7 @@ Dla opiekuna przewidziano także krótkie, sekwencyjne ekrany dodawania aktywno�
   \label{aktywnosci-kalendarz}
 \end{figure}
 
-Podsumowując, etap opracowania makiet stanowił bezpośrednie rozwinięcie architektury informacji opisanej w podrozdziale \usun{2.1} \dodaj{\ref{sec:zalozenia-projektowe}}. Praca na makietach w narzędziu Figma pozwoliła uporządkować hierarchię treści, sposób prezentowania funkcji bezpieczeństwa oraz różnice między widokiem podopiecznego a widokiem opiekuna jeszcze przed implementacją. W rezultacie powstała spójna baza projektowa, łącząca wymagania funkcjonalne, użytecznościowe i dostępnościowe w jednym systemie interfejsu. Szczegółowe dopracowanie wybranych rozwiązań oraz różnice względem pierwotnych makiet uwzględniono na etapie wdrożenia aplikacji.
+Podsumowując, etap opracowania makiet stanowił bezpośrednie rozwinięcie architektury informacji opisanej w podrozdziale \ref{sec:zalozenia-projektowe}. Praca na makietach w narzędziu Figma pozwoliła uporządkować hierarchię treści, sposób prezentowania funkcji bezpieczeństwa oraz różnice między widokiem podopiecznego a widokiem opiekuna jeszcze przed implementacją. W rezultacie powstała spójna baza projektowa, łącząca wymagania funkcjonalne, użytecznościowe i dostępnościowe w jednym systemie interfejsu. Szczegółowe dopracowanie wybranych rozwiązań oraz różnice względem pierwotnych makiet uwzględniono na etapie wdrożenia aplikacji.
 
 \subsection{Projekt interakcji dla kluczowych funkcjonalności}
 Po ustaleniu architektury informacji oraz opracowaniu makiet wizualnych kolejnym krokiem było doprecyzowanie projektu interakcji dla trzech kluczowych obszarów aplikacji: zarządzania lekami i terapiami, korzystania z kalendarza oraz przeglądu statystyk. Celem tego etapu było określenie kolejności działań użytkownika, zakresu informacji przekazywanych na każdym kroku oraz różnic w przebiegu tych funkcji po stronie podopiecznego i opiekuna. Punktem odniesienia pozostały makiety omówione w poprzednim podrozdziale.
