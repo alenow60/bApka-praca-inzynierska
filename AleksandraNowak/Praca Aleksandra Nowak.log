@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.11.29)  4 DEC 2026 11:22
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.11.29)  11 DEC 2026 12:09
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -749,37 +749,366 @@ Package: inputenc 2024/02/08 v1.3d Input encoding file
 \inpenc@prehook=\toks41
 \inpenc@posthook=\toks42
 )
-(Praca Aleksandra Nowak.aux)
+(C:\Users\nowak\AppData\Local\Programs\MiKTeX\tex/latex/pgf/frontendlayer\tikz.
+sty
+(C:\Users\nowak\AppData\Local\Programs\MiKTeX\tex/latex/pgf/basiclayer\pgf.sty
+(C:\Users\nowak\AppData\Local\Programs\MiKTeX\tex/latex/pgf/utilities\pgfrcs.st
+y
+(C:\Users\nowak\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfutil
+-common.tex
+\pgfutil@everybye=\toks43
+\pgfutil@tempdima=\dimen264
+\pgfutil@tempdimb=\dimen265
+)
+(C:\Users\nowak\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfutil
+-latex.def
+\pgfutil@abb=\box65
+)
+(C:\Users\nowak\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfrcs.
+code.tex
+(C:\Users\nowak\AppData\Local\Programs\MiKTeX\tex/generic/pgf\pgf.revision.tex)
+Package: pgfrcs 2025-08-29 v3.1.11a (3.1.11a)
+))
+Package: pgf 2025-08-29 v3.1.11a (3.1.11a)
+
+(C:\Users\nowak\AppData\Local\Programs\MiKTeX\tex/latex/pgf/basiclayer\pgfcore.
+sty
+(C:\Users\nowak\AppData\Local\Programs\MiKTeX\tex/latex/pgf/systemlayer\pgfsys.
+sty
+(C:\Users\nowak\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgfsy
+s.code.tex
+Package: pgfsys 2025-08-29 v3.1.11a (3.1.11a)
+
+(C:\Users\nowak\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfkeys
+.code.tex
+\pgfkeys@pathtoks=\toks44
+\pgfkeys@temptoks=\toks45
+
+(C:\Users\nowak\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfkeys
+libraryfiltered.code.tex
+\pgfkeys@tmptoks=\toks46
+))
+\pgf@x=\dimen266
+\pgf@y=\dimen267
+\pgf@xa=\dimen268
+\pgf@ya=\dimen269
+\pgf@xb=\dimen270
+\pgf@yb=\dimen271
+\pgf@xc=\dimen272
+\pgf@yc=\dimen273
+\pgf@xd=\dimen274
+\pgf@yd=\dimen275
+\w@pgf@writea=\write3
+\r@pgf@reada=\read3
+\c@pgf@counta=\count340
+\c@pgf@countb=\count341
+\c@pgf@countc=\count342
+\c@pgf@countd=\count343
+\t@pgf@toka=\toks47
+\t@pgf@tokb=\toks48
+\t@pgf@tokc=\toks49
+\pgf@sys@id@count=\count344
+
+(C:\Users\nowak\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgf.c
+fg
+File: pgf.cfg 2025-08-29 v3.1.11a (3.1.11a)
+)
+Driver file for pgf: pgfsys-pdftex.def
+
+(C:\Users\nowak\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgfsy
+s-pdftex.def
+File: pgfsys-pdftex.def 2025-08-29 v3.1.11a (3.1.11a)
+
+(C:\Users\nowak\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgfsy
+s-common-pdf.def
+File: pgfsys-common-pdf.def 2025-08-29 v3.1.11a (3.1.11a)
+)))
+(C:\Users\nowak\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgfsy
+ssoftpath.code.tex
+File: pgfsyssoftpath.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfsyssoftpath@smallbuffer@items=\count345
+\pgfsyssoftpath@bigbuffer@items=\count346
+)
+(C:\Users\nowak\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgfsy
+sprotocol.code.tex
+File: pgfsysprotocol.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+))
+(C:\Users\nowak\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+e.code.tex
+Package: pgfcore 2025-08-29 v3.1.11a (3.1.11a)
+
+(C:\Users\nowak\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmath.code
+.tex
+(C:\Users\nowak\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathutil.
+code.tex)
+(C:\Users\nowak\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathparse
+r.code.tex
+\pgfmath@dimen=\dimen276
+\pgfmath@count=\count347
+\pgfmath@box=\box66
+\pgfmath@toks=\toks50
+\pgfmath@stack@operand=\toks51
+\pgfmath@stack@operation=\toks52
+)
+(C:\Users\nowak\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunct
+ions.code.tex)
+(C:\Users\nowak\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunct
+ions.basic.code.tex)
+(C:\Users\nowak\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunct
+ions.trigonometric.code.tex)
+(C:\Users\nowak\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunct
+ions.random.code.tex)
+(C:\Users\nowak\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunct
+ions.comparison.code.tex)
+(C:\Users\nowak\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunct
+ions.base.code.tex)
+(C:\Users\nowak\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunct
+ions.round.code.tex)
+(C:\Users\nowak\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunct
+ions.misc.code.tex)
+(C:\Users\nowak\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunct
+ions.integerarithmetics.code.tex)
+(C:\Users\nowak\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathcalc.
+code.tex)
+(C:\Users\nowak\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfloat
+.code.tex
+\c@pgfmathroundto@lastzeros=\count348
+))
+(C:\Users\nowak\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfint.code.
+tex)
+(C:\Users\nowak\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+epoints.code.tex
+File: pgfcorepoints.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@picminx=\dimen277
+\pgf@picmaxx=\dimen278
+\pgf@picminy=\dimen279
+\pgf@picmaxy=\dimen280
+\pgf@pathminx=\dimen281
+\pgf@pathmaxx=\dimen282
+\pgf@pathminy=\dimen283
+\pgf@pathmaxy=\dimen284
+\pgf@xx=\dimen285
+\pgf@xy=\dimen286
+\pgf@yx=\dimen287
+\pgf@yy=\dimen288
+\pgf@zx=\dimen289
+\pgf@zy=\dimen290
+)
+(C:\Users\nowak\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+epathconstruct.code.tex
+File: pgfcorepathconstruct.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@path@lastx=\dimen291
+\pgf@path@lasty=\dimen292
+)
+(C:\Users\nowak\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+epathusage.code.tex
+File: pgfcorepathusage.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@shorten@end@additional=\dimen293
+\pgf@shorten@start@additional=\dimen294
+)
+(C:\Users\nowak\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+escopes.code.tex
+File: pgfcorescopes.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfpic=\box67
+\pgf@hbox=\box68
+\pgf@layerbox@main=\box69
+\pgf@picture@serial@count=\count349
+)
+(C:\Users\nowak\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+egraphicstate.code.tex
+File: pgfcoregraphicstate.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgflinewidth=\dimen295
+)
+(C:\Users\nowak\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+etransformations.code.tex
+File: pgfcoretransformations.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@pt@x=\dimen296
+\pgf@pt@y=\dimen297
+\pgf@pt@temp=\dimen298
+)
+(C:\Users\nowak\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+equick.code.tex
+File: pgfcorequick.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)
+(C:\Users\nowak\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+eobjects.code.tex
+File: pgfcoreobjects.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)
+(C:\Users\nowak\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+epathprocessing.code.tex
+File: pgfcorepathprocessing.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)
+(C:\Users\nowak\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+earrows.code.tex
+File: pgfcorearrows.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfarrowsep=\dimen299
+)
+(C:\Users\nowak\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+eshade.code.tex
+File: pgfcoreshade.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@max=\dimen300
+\pgf@sys@shading@range@num=\count350
+\pgf@shadingcount=\count351
+)
+(C:\Users\nowak\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+eimage.code.tex
+File: pgfcoreimage.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)
+(C:\Users\nowak\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+eexternal.code.tex
+File: pgfcoreexternal.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfexternal@startupbox=\box70
+)
+(C:\Users\nowak\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+elayers.code.tex
+File: pgfcorelayers.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)
+(C:\Users\nowak\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+etransparency.code.tex
+File: pgfcoretransparency.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)
+(C:\Users\nowak\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+epatterns.code.tex
+File: pgfcorepatterns.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)
+(C:\Users\nowak\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+erdf.code.tex
+File: pgfcorerdf.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)))
+(C:\Users\nowak\AppData\Local\Programs\MiKTeX\tex/generic/pgf/modules\pgfmodule
+shapes.code.tex
+File: pgfmoduleshapes.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfnodeparttextbox=\box71
+)
+(C:\Users\nowak\AppData\Local\Programs\MiKTeX\tex/generic/pgf/modules\pgfmodule
+plot.code.tex
+File: pgfmoduleplot.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)
+(C:\Users\nowak\AppData\Local\Programs\MiKTeX\tex/latex/pgf/compatibility\pgfco
+mp-version-0-65.sty
+Package: pgfcomp-version-0-65 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@nodesepstart=\dimen301
+\pgf@nodesepend=\dimen302
+)
+(C:\Users\nowak\AppData\Local\Programs\MiKTeX\tex/latex/pgf/compatibility\pgfco
+mp-version-1-18.sty
+Package: pgfcomp-version-1-18 2025-08-29 v3.1.11a (3.1.11a)
+))
+(C:\Users\nowak\AppData\Local\Programs\MiKTeX\tex/latex/pgf/utilities\pgffor.st
+y
+(C:\Users\nowak\AppData\Local\Programs\MiKTeX\tex/latex/pgf/utilities\pgfkeys.s
+ty
+(C:\Users\nowak\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfkeys
+.code.tex))
+(C:\Users\nowak\AppData\Local\Programs\MiKTeX\tex/latex/pgf/math\pgfmath.sty
+(C:\Users\nowak\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmath.code
+.tex))
+(C:\Users\nowak\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgffor.
+code.tex
+Package: pgffor 2025-08-29 v3.1.11a (3.1.11a)
+\pgffor@iter=\dimen303
+\pgffor@skip=\dimen304
+\pgffor@stack=\toks53
+\pgffor@toks=\toks54
+))
+(C:\Users\nowak\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tik
+z\tikz.code.tex
+Package: tikz 2025-08-29 v3.1.11a (3.1.11a)
+
+(C:\Users\nowak\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries\pgflibr
+aryplothandlers.code.tex
+File: pgflibraryplothandlers.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@plot@mark@count=\count352
+\pgfplotmarksize=\dimen305
+)
+\tikz@lastx=\dimen306
+\tikz@lasty=\dimen307
+\tikz@lastxsaved=\dimen308
+\tikz@lastysaved=\dimen309
+\tikz@lastmovetox=\dimen310
+\tikz@lastmovetoy=\dimen311
+\tikzleveldistance=\dimen312
+\tikzsiblingdistance=\dimen313
+\tikz@figbox=\box72
+\tikz@figbox@bg=\box73
+\tikz@tempbox=\box74
+\tikz@tempbox@bg=\box75
+\tikztreelevel=\count353
+\tikznumberofchildren=\count354
+\tikznumberofcurrentchild=\count355
+\tikz@fig@count=\count356
+
+(C:\Users\nowak\AppData\Local\Programs\MiKTeX\tex/generic/pgf/modules\pgfmodule
+matrix.code.tex
+File: pgfmodulematrix.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfmatrixcurrentrow=\count357
+\pgfmatrixcurrentcolumn=\count358
+\pgf@matrix@numberofcolumns=\count359
+)
+\tikz@expandcount=\count360
+
+(C:\Users\nowak\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tik
+z/libraries\tikzlibrarytopaths.code.tex
+File: tikzlibrarytopaths.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)))
+(C:\Users\nowak\AppData\Local\Programs\MiKTeX\tex/latex/float\float.sty
+Package: float 2001/11/08 v1.3d Float enhancements (AL)
+\c@float@type=\count361
+\float@exts=\toks55
+\float@box=\box76
+\@float@everytoks=\toks56
+\@floatcapt=\box77
+)
+(C:\Users\nowak\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries\pgflibr
+aryarrows.meta.code.tex
+File: pgflibraryarrows.meta.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfarrowinset=\dimen314
+\pgfarrowlength=\dimen315
+\pgfarrowwidth=\dimen316
+\pgfarrowlinewidth=\dimen317
+)
+(C:\Users\nowak\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tik
+z/libraries\tikzlibrarypositioning.code.tex
+File: tikzlibrarypositioning.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)
+(C:\Users\nowak\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tik
+z/libraries\tikzlibraryshapes.geometric.code.tex
+File: tikzlibraryshapes.geometric.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+
+(C:\Users\nowak\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries/shapes\
+pgflibraryshapes.geometric.code.tex
+File: pgflibraryshapes.geometric.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)) (Praca Aleksandra Nowak.aux)
 \openout1 = `"Praca Aleksandra Nowak.aux"'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 16.
-LaTeX Font Info:    ... okay on input line 16.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 16.
-LaTeX Font Info:    ... okay on input line 16.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 16.
-LaTeX Font Info:    ... okay on input line 16.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 16.
-LaTeX Font Info:    ... okay on input line 16.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 16.
-LaTeX Font Info:    ... okay on input line 16.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 16.
-LaTeX Font Info:    ... okay on input line 16.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 16.
-LaTeX Font Info:    ... okay on input line 16.
-LaTeX Font Info:    Checking defaults for OT4/cmr/m/n on input line 16.
-LaTeX Font Info:    ... okay on input line 16.
-LaTeX Font Info:    Checking defaults for LY1/ptm/m/n on input line 16.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 19.
+LaTeX Font Info:    ... okay on input line 19.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 19.
+LaTeX Font Info:    ... okay on input line 19.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 19.
+LaTeX Font Info:    ... okay on input line 19.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 19.
+LaTeX Font Info:    ... okay on input line 19.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 19.
+LaTeX Font Info:    ... okay on input line 19.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 19.
+LaTeX Font Info:    ... okay on input line 19.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 19.
+LaTeX Font Info:    ... okay on input line 19.
+LaTeX Font Info:    Checking defaults for OT4/cmr/m/n on input line 19.
+LaTeX Font Info:    ... okay on input line 19.
+LaTeX Font Info:    Checking defaults for LY1/ptm/m/n on input line 19.
 LaTeX Font Info:    Trying to load font information for LY1+ptm on input line 1
-6.
+9.
 
 (C:\Users\nowak\AppData\Local\Programs\MiKTeX\tex/latex/ly1\ly1ptm.fd
 File: ly1ptm.fd 2001/02/01 font definitions for LY1/ptm using Berry names.
 )
-LaTeX Font Info:    ... okay on input line 16.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 16.
-LaTeX Font Info:    ... okay on input line 16.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 16.
-LaTeX Font Info:    ... okay on input line 16.
+LaTeX Font Info:    ... okay on input line 19.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 19.
+LaTeX Font Info:    ... okay on input line 19.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 19.
+LaTeX Font Info:    ... okay on input line 19.
 
 *geometry* driver: auto-detecting
 *geometry* detected driver: pdftex
@@ -815,52 +1144,44 @@ LaTeX Font Info:    ... okay on input line 16.
 * \@reversemarginfalse
 * (1in=72.27pt=25.4mm, 1cm=28.453pt)
 
-Package hyperref Info: Link coloring OFF on input line 16.
+Package hyperref Info: Link coloring OFF on input line 19.
 (Praca Aleksandra Nowak.out) (Praca Aleksandra Nowak.out)
-\@outlinefile=\write3
-\openout3 = `"Praca Aleksandra Nowak.out"'.
+\@outlinefile=\write4
+\openout4 = `"Praca Aleksandra Nowak.out"'.
 
 
 (C:\Users\nowak\AppData\Local\Programs\MiKTeX\tex/context/base/mkii\supp-pdf.mk
 ii
 [Loading MPS to PDF converter (version 2006.09.02).]
-\scratchcounter=\count340
-\scratchdimen=\dimen264
-\scratchbox=\box65
-\nofMPsegments=\count341
-\nofMParguments=\count342
-\everyMPshowfont=\toks43
-\MPscratchCnt=\count343
-\MPscratchDim=\dimen265
-\MPnumerator=\count344
-\makeMPintoPDFobject=\count345
-\everyMPtoPDFconversion=\toks44
+\scratchcounter=\count362
+\scratchdimen=\dimen318
+\scratchbox=\box78
+\nofMPsegments=\count363
+\nofMParguments=\count364
+\everyMPshowfont=\toks57
+\MPscratchCnt=\count365
+\MPscratchDim=\dimen319
+\MPnumerator=\count366
+\makeMPintoPDFobject=\count367
+\everyMPtoPDFconversion=\toks58
 )
 (C:\Users\nowak\AppData\Local\Programs\MiKTeX\tex/latex/epstopdf-pkg\epstopdf-b
 ase.sty
 Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
-
-(C:\Users\nowak\AppData\Local\Programs\MiKTeX\tex/latex/grfext\grfext.sty
-Package: grfext 2019/12/03 v1.3 Manage graphics extensions (HO)
-)
 Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 4
 85.
-Package grfext Info: Graphics extension search list:
-(grfext)             [.pdf,.png,.jpg,.mps,.jpeg,.jbig2,.jb2,.PDF,.PNG,.JPG,.JPE
-G,.JBIG2,.JB2,.eps]
-(grfext)             \AppendGraphicsExtensions on input line 504.
 
 (C:\Users\nowak\AppData\Local\Programs\MiKTeX\tex/latex/00miktex\epstopdf-sys.c
 fg
 File: epstopdf-sys.cfg 2021/03/18 v2.0 Configuration of epstopdf for MiKTeX
 ))
-LaTeX Info: Redefining \microtypecontext on input line 16.
-Package microtype Info: Applying patch `item' on input line 16.
-Package microtype Info: Applying patch `toc' on input line 16.
-Package microtype Info: Applying patch `eqnum' on input line 16.
-Package microtype Info: Applying patch `footnote' on input line 16.
-Package microtype Info: Applying patch `verbatim' on input line 16.
-LaTeX Info: Redefining \microtypesetup on input line 16.
+LaTeX Info: Redefining \microtypecontext on input line 19.
+Package microtype Info: Applying patch `item' on input line 19.
+Package microtype Info: Applying patch `toc' on input line 19.
+Package microtype Info: Applying patch `eqnum' on input line 19.
+Package microtype Info: Applying patch `footnote' on input line 19.
+Package microtype Info: Applying patch `verbatim' on input line 19.
+LaTeX Info: Redefining \microtypesetup on input line 19.
 Package microtype Info: Generating PDF output.
 Package microtype Info: Character protrusion enabled (level 2).
 Package microtype Info: Using default protrusion set `alltext'.
@@ -876,9 +1197,10 @@ Package microtype Info: No adjustment of character kerning.
 File: mt-ppl.cfg 2005/11/16 v1.6 microtype config. file: Palatino (RS)
 )
 Package caption Info: Begin \AtBeginDocument code.
+Package caption Info: float package is loaded.
 Package caption Info: listings package is loaded.
 Package caption Info: End \AtBeginDocument code.
-\c@lstlisting=\count346
+\c@lstlisting=\count368
 Package microtype Info: Character `029' is missing
 (microtype)             in font `T1/pplx/m/sc/10.95'.
 (microtype)             Ignoring protrusion settings for this character.
@@ -949,8 +1271,8 @@ LaTeX Font Info:    Font shape `U/msb/m/n' will be
 LaTeX Font Info:    Font shape `U/msb/m/n' will be
 (Font)              scaled to size 6.25204pt on input line 1.
 )
-\tf@toc=\write4
-\openout4 = `"Praca Aleksandra Nowak.toc"'.
+\tf@toc=\write5
+\openout5 = `"Praca Aleksandra Nowak.toc"'.
 
 
 [3
@@ -964,17 +1286,17 @@ Package microtype Info: Character `029' is missing
 ]
 
 Package hyperref Warning: The anchor of a bookmark and its parent's must not
-(hyperref)                be the same. Added a new anchor on input line 30.
+(hyperref)                be the same. Added a new anchor on input line 33.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 (hyperref)                \kern 3.5pt
-(hyperref)                removed on input line 36.
+(hyperref)                removed on input line 39.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 (hyperref)                \kern 2.73749pt
-(hyperref)                removed on input line 38.
+(hyperref)                removed on input line 41.
 
 [5
 
@@ -982,16 +1304,16 @@ Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 (hyperref)                \kern 2.73749pt
-(hyperref)                removed on input line 74.
+(hyperref)                removed on input line 104.
 
-[7]
+[7] [8]
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 (hyperref)                \kern 2.73749pt
-(hyperref)                removed on input line 95.
+(hyperref)                removed on input line 121.
 
 LaTeX Font Info:    Trying to load font information for T1+SourceCodePro-TLF on
- input line 109.
+ input line 129.
 
 (C:\Users\nowak\AppData\Local\Programs\MiKTeX\tex/latex/sourcecodepro\t1sourcec
 odepro-tlf.fd
@@ -999,149 +1321,155 @@ File: T1SourceCodePro-TLF.fd 2025/04/07 (autoinst) Font definitions for T1/Sour
 ceCodePro-TLF.
 )
 LaTeX Font Info:    Font shape `T1/SourceCodePro-TLF/regular/n' aliased to
-(Font)              `T1/SourceCodePro-TLF/m/n' on input line 109.
+(Font)              `T1/SourceCodePro-TLF/m/n' on input line 129.
 LaTeX Font Info:    Font shape `T1/SourceCodePro-TLF/m/n' will be
-(Font)              scaled to size 10.18341pt on input line 109.
+(Font)              scaled to size 10.18341pt on input line 129.
 Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `SourceCodePro-TLF' (encoding: T1).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
 
-Overfull \hbox (10.2993pt too wide) in paragraph at lines 109--110
+Overfull \hbox (10.2993pt too wide) in paragraph at lines 129--130
 \T1/pplx/m/n/10.95 (-20) tem sys-te-mu jest Fi-re-ba-se Clo-ud Mes-sa-ging z bi
 -blio-te-k¡ \T1/SourceCodePro-TLF/m/n/10.95 @notifee/react-native\T1/pplx/m/n/1
 0.95 (-20) .
  []
 
-[8{C:/Users/nowak/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/sourcecodepro/a
-_rzhnou.enc}]
-Underfull \hbox (badness 10000) in paragraph at lines 134--134
+
+Underfull \hbox (badness 10000) in paragraph at lines 155--155
 []|\T1/pplx/b/n/9 (+20) LTE-M/NB-IoT
  []
 
 
-Underfull \hbox (badness 5862) in paragraph at lines 134--134
+Underfull \hbox (badness 5862) in paragraph at lines 155--155
 []|\T1/pplx/m/n/9 (+20) Sie¢ ko-mór-ko-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 134--134
+Underfull \hbox (badness 10000) in paragraph at lines 155--155
 []|\T1/pplx/m/n/9 (+20) Dost¦p do
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 134--134
+Underfull \hbox (badness 10000) in paragraph at lines 155--155
 []|\T1/pplx/m/n/9 (+20) Utrzymanie i
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 134--134
+Underfull \hbox (badness 10000) in paragraph at lines 155--155
 \T1/pplx/m/n/9 (+20) kon-fi-gu-ra-cja
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 134--134
+Underfull \hbox (badness 10000) in paragraph at lines 155--155
 []|\T1/pplx/m/n/9 (+20) Wymagane
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 134--134
+Underfull \hbox (badness 10000) in paragraph at lines 155--155
 \T1/pplx/m/n/9 (+20) urz¡-dze-nie
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 134--134
+Underfull \hbox (badness 10000) in paragraph at lines 155--155
 \T1/pplx/m/n/9 (+20) mo-bil-ne w
  []
 
 
-Underfull \hbox (badness 6842) in paragraph at lines 134--134
+Underfull \hbox (badness 6842) in paragraph at lines 155--155
 \T1/pplx/m/n/9 (+20) lej-ko-wa-nia po
  []
 
 
-Underfull \hbox (badness 6842) in paragraph at lines 134--134
+Underfull \hbox (badness 6842) in paragraph at lines 155--155
 \T1/pplx/m/n/9 (+20) lej-ko-wa-nia po
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 134--134
+Underfull \hbox (badness 10000) in paragraph at lines 155--155
 []|\T1/pplx/m/n/9 (+20) Wbudowane
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 134--134
+Underfull \hbox (badness 10000) in paragraph at lines 155--155
 \T1/pplx/m/n/9 (+20) me-cha-ni-zmy
  []
 
+[9{C:/Users/nowak/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/sourcecodepro/a
+_rzhnou.enc}]
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 (hyperref)                \kern 3.5pt
-(hyperref)                removed on input line 139.
+(hyperref)                removed on input line 160.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 (hyperref)                \kern 2.73749pt
-(hyperref)                removed on input line 141.
+(hyperref)                removed on input line 162.
 
-[9]
-Underfull \hbox (badness 6461) in paragraph at lines 162--162
+
+Underfull \hbox (badness 6461) in paragraph at lines 183--183
 []|\T1/pplx/b/n/9 (+20) Urz¡dzenie IoT $\OMS/zplm/m/n/9 !$
  []
 
 
-Underfull \hbox (badness 1275) in paragraph at lines 162--162
+Underfull \hbox (badness 7576) in paragraph at lines 183--183
+[]|\T1/pplx/b/n/9 (+20) Warstwa ser-we-ro-wa
+ []
+
+
+Underfull \hbox (badness 1275) in paragraph at lines 183--183
 []|\T1/pplx/m/n/9 (+20) Powiadomienia push
  []
 
 
-Underfull \hbox (badness 3492) in paragraph at lines 162--162
+Underfull \hbox (badness 3492) in paragraph at lines 183--183
 \T1/pplx/m/n/9 (+20) (Expo Push Se-rvi-ce,
  []
 
 
-Overfull \hbox (1.88156pt too wide) in paragraph at lines 162--162
-[]|\T1/pplx/m/n/9 (-20) Uwierzytelnienie|  
+Overfull \hbox (56.58922pt too wide) in paragraph at lines 183--183
+[]|\T1/pplx/m/n/9 (-20) Uwierzytelnianie/adresowanie|  
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 162--162
+Underfull \hbox (badness 10000) in paragraph at lines 183--183
 []|\T1/pplx/m/n/9 (+20) Nagªówek
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 162--162
+Underfull \hbox (badness 10000) in paragraph at lines 183--183
 \T1/SourceCodePro-TLF/m/n/9 Authorization:
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 162--162
+Underfull \hbox (badness 10000) in paragraph at lines 183--183
 \T1/SourceCodePro-TLF/m/n/9 Bearer
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 162--162
+Underfull \hbox (badness 10000) in paragraph at lines 183--183
 []|\T1/pplx/m/n/9 (+20) Token urz¡-dze-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 162--162
+Underfull \hbox (badness 10000) in paragraph at lines 183--183
 \T1/pplx/m/n/9 (+20) nia \T1/SourceCodePro-TLF/m/n/9 fcmToken\T1/pplx/m/n/9 (+2
 0) ,
  []
 
 
-Underfull \hbox (badness 1400) in paragraph at lines 162--162
+Underfull \hbox (badness 1400) in paragraph at lines 183--183
 []|\T1/pplx/m/n/9 (+20) Odpytywanie o stan
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 162--162
+Underfull \hbox (badness 10000) in paragraph at lines 183--183
 \T1/pplx/m/n/9 (+20) har-mo-no-gra-mu,
  []
 
 
-Underfull \hbox (badness 1701) in paragraph at lines 162--162
+Underfull \hbox (badness 1701) in paragraph at lines 183--183
 \T1/pplx/m/n/9 (+20) bil-nej, po-twier-dza-nie
  []
 
@@ -1149,118 +1477,222 @@ Underfull \hbox (badness 1701) in paragraph at lines 162--162
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 (hyperref)                \kern 2.73749pt
-(hyperref)                removed on input line 175.
+(hyperref)                removed on input line 196.
 
 [11]
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 (hyperref)                \kern 2.73749pt
-(hyperref)                removed on input line 200.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                \kern 3.5pt
-(hyperref)                removed on input line 222.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                \kern 2.73749pt
-(hyperref)                removed on input line 224.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                \kern 2.73749pt
-(hyperref)                removed on input line 226.
+(hyperref)                removed on input line 221.
 
 [12]
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                \kern 2.73749pt
-(hyperref)                removed on input line 228.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                \kern 2.73749pt
-(hyperref)                removed on input line 230.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                \kern 2.73749pt
-(hyperref)                removed on input line 232.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 (hyperref)                \kern 3.5pt
-(hyperref)                removed on input line 234.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                \kern 2.73749pt
-(hyperref)                removed on input line 236.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                \kern 2.73749pt
-(hyperref)                removed on input line 238.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                \kern 2.73749pt
-(hyperref)                removed on input line 240.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                \kern 3.5pt
-(hyperref)                removed on input line 242.
+(hyperref)                removed on input line 245.
 
 [13]
-LaTeX Font Info:    Font shape `T1/SourceCodePro-TLF/regular/n' aliased to
-(Font)              `T1/SourceCodePro-TLF/m/n' on input line 245.
-LaTeX Font Info:    Font shape `T1/SourceCodePro-TLF/m/n' will be
-(Font)              scaled to size 9.29993pt on input line 245.
 
-Underfull \hbox (badness 10000) in paragraph at lines 246--247
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                \kern 2.73749pt
+(hyperref)                removed on input line 249.
+
+
+Overfull \hbox (7.71753pt too wide) in paragraph at lines 273--273
+[]|\T1/SourceCodePro-TLF/m/n/9 /iot/device/me/doses/ 
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 273--273
+[]|\T1/SourceCodePro-TLF/m/n/9 markDose(...,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 273--273
+\T1/SourceCodePro-TLF/m/n/9 DEVICE_ESP32)
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 273--273
+\T1/pplx/m/n/9 (+20) -- zmia-na sta-tu-su
+ []
+
+
+Underfull \hbox (badness 1565) in paragraph at lines 273--273
+\T1/pplx/m/n/9 (+20) daw-ki na \T1/SourceCodePro-TLF/m/n/9 TAKEN \T1/pplx/m/n/9
+ (+20) i
+ []
+
+
+Underfull \hbox (badness 3547) in paragraph at lines 273--273
+\T1/pplx/m/n/9 (+20) zmniej-sze-nie sta-nu
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 273--273
+[]|\T1/SourceCodePro-TLF/m/n/9 dose_taken
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 273--273
+\T1/pplx/m/n/9 (+20) do opie-ku-na,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 273--273
+\T1/pplx/m/n/9 (+20) opcjo-nal-nie
+ []
+
+
+Overfull \hbox (12.71933pt too wide) in paragraph at lines 273--273
+\T1/SourceCodePro-TLF/m/n/9 inventory_low/empty| 
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 273--273
+[]|\T1/SourceCodePro-TLF/m/n/9 mood_update \T1/pplx/m/n/9 (+20) do
+ []
+
+
+Overfull \hbox (13.74388pt too wide) in paragraph at lines 273--273
+[]|\T1/SourceCodePro-TLF/m/n/9 /iot/device/me/metrics|  
+ []
+
+
+Underfull \hbox (badness 5985) in paragraph at lines 273--273
+[]|\T1/pplx/m/n/9 (+20) Zapis po-mia-ru w
+ []
+
+
+Underfull \hbox (badness 1852) in paragraph at lines 273--273
+[]|\T1/SourceCodePro-TLF/m/n/9 metric_update \T1/pplx/m/n/9 (+20) do
+ []
+
+
+Underfull \hbox (badness 3568) in paragraph at lines 273--273
+\T1/SourceCodePro-TLF/m/n/9 DEVICE_ESP32) $\OMS/zplm/m/n/9 !$
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 273--273
+[]|\T1/pplx/m/n/9 (+20) Alarm SOS
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 273--273
+\T1/pplx/m/n/9 (+20) (FCM/Notifee
+ []
+
+
+Overfull \hbox (49.07521pt too wide) in paragraph at lines 301--302
+ [][] 
+ []
+
+[14]
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                \kern 2.73749pt
+(hyperref)                removed on input line 307.
+
+[15]
+Overfull \hbox (12.82384pt too wide) in paragraph at lines 365--365
+ \T1/SourceCodePro-TLF/m/n/9 medication_reminders_v1 
+ []
+
+
+Overfull \hbox (38.52475pt too wide) in paragraph at lines 372--373
+ [][] 
+ []
+
+[16]
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                \kern 2.73749pt
+(hyperref)                removed on input line 379.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                \kern 2.73749pt
+(hyperref)                removed on input line 381.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                \kern 2.73749pt
+(hyperref)                removed on input line 383.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                \kern 3.5pt
+(hyperref)                removed on input line 385.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                \kern 2.73749pt
+(hyperref)                removed on input line 387.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                \kern 2.73749pt
+(hyperref)                removed on input line 389.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                \kern 2.73749pt
+(hyperref)                removed on input line 391.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                \kern 3.5pt
+(hyperref)                removed on input line 393.
+
+[17]
+LaTeX Font Info:    Font shape `T1/SourceCodePro-TLF/regular/n' aliased to
+(Font)              `T1/SourceCodePro-TLF/m/n' on input line 396.
+LaTeX Font Info:    Font shape `T1/SourceCodePro-TLF/m/n' will be
+(Font)              scaled to size 9.29993pt on input line 396.
+
+Underfull \hbox (badness 10000) in paragraph at lines 397--398
 []\T1/pplx/m/n/10 (+20) Dokumentacja Expo Push No-ti-fi-ca-tions, []$\T1/Source
 CodePro-TLF/m/n/10 https : / / docs . expo . dev /
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 248--249
+Underfull \hbox (badness 10000) in paragraph at lines 399--400
 []$\T1/SourceCodePro-TLF/m/n/10 https : / / developer . android . com / trainin
 g / monitoring-[]device-[]state /
  []
 
 
-Underfull \hbox (badness 5862) in paragraph at lines 249--250
+Underfull \hbox (badness 5862) in paragraph at lines 400--401
 []\T1/pplx/m/n/10 (+20) Dokumentacja An-dro-id De-ve-lo-pers -- No-ti-fi-ca-tio
 n run-ti-me per-mis-sion,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 249--250
+Underfull \hbox (badness 10000) in paragraph at lines 400--401
 []$\T1/SourceCodePro-TLF/m/n/10 https : / / developer . android . com / develop
  / ui / compose / notifications /
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 250--251
+Underfull \hbox (badness 10000) in paragraph at lines 401--402
 []$\T1/SourceCodePro-TLF/m/n/10 https : / / developer . android . com / develop
  / ui / compose / notifications /
  []
 
 
-Underfull \hbox (badness 1983) in paragraph at lines 251--252
+Underfull \hbox (badness 1983) in paragraph at lines 402--403
 []\T1/pplx/m/n/10 (+20) Dokumentacja An-dro-id De-ve-lo-pers -- Di-splay time-s
 ensitive no-ti-fi-ca-tions,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 251--252
+Underfull \hbox (badness 10000) in paragraph at lines 402--403
 []$\T1/SourceCodePro-TLF/m/n/10 https : / / developer . android . com / develop
  / ui / views / notifications /
  []
 
-[14
+[18
 
 ] (Praca Aleksandra Nowak.aux)
  ***********
@@ -1269,16 +1701,16 @@ L3 programming layer <2025-12-24>
  ***********
 Package rerunfilecheck Info: File `"Praca Aleksandra Nowak".out' has not change
 d.
-(rerunfilecheck)             Checksum: 4FA6E25DD94C13BAACCCB93C63140DC7;7618.
+(rerunfilecheck)             Checksum: 6FA4F63129E5991F13ECF0BE99B8F967;7569.
  ) 
 Here is how much of TeX's memory you used:
- 18640 strings out of 467871
- 295783 string characters out of 5418375
- 742348 words of memory out of 5000000
- 46710 multiletter control sequences out of 15000+600000
- 703871 words of font info for 429 fonts, out of 8000000 for 9000
+ 29639 strings out of 467871
+ 541482 string characters out of 5418375
+ 964698 words of memory out of 5000000
+ 57462 multiletter control sequences out of 15000+600000
+ 709839 words of font info for 443 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 90i,13n,131p,1076b,559s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 90i,13n,131p,1221b,825s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <C:/Users/nowak/AppData/Local/Programs/MiKTeX/fonts/type1/adobe/sourcecodepro
 /SourceCodePro-Regular.pfb><C:/Users/nowak/AppData/Local/Programs/MiKTeX/fonts/
 type1/public/amsfonts/cm/cmsy10.pfb><C:/Users/nowak/AppData/Local/Programs/MiKT
@@ -1286,9 +1718,9 @@ eX/fonts/type1/public/fpl/fplrc8a.pfb><C:/Users/nowak/AppData/Local/Programs/Mi
 KTeX/fonts/type1/urw/palatino/uplb8a.pfb><C:/Users/nowak/AppData/Local/Programs
 /MiKTeX/fonts/type1/urw/palatino/uplr8a.pfb><C:/Users/nowak/AppData/Local/Progr
 ams/MiKTeX/fonts/type1/urw/palatino/uplri8a.pfb>
-Output written on "Praca Aleksandra Nowak.pdf" (14 pages, 200556 bytes).
+Output written on "Praca Aleksandra Nowak.pdf" (18 pages, 222721 bytes).
 PDF statistics:
- 291 PDF objects out of 1000 (max. 8388607)
- 65 named destinations out of 1000 (max. 500000)
- 98993 words of extra memory for PDF output out of 106986 (max. 10000000)
+ 321 PDF objects out of 1000 (max. 8388607)
+ 73 named destinations out of 1000 (max. 500000)
+ 111293 words of extra memory for PDF output out of 128383 (max. 10000000)
 

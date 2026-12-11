@@ -6,7 +6,7 @@
 \@writefile{toc}{\contentsline {chapter}{Rozdzia\PlPrIeC {\l }~2.~Projekt i implementacja systemu powiadomień oraz integracji z urządzeniem IoT}{5}{section*.4}\protected@file@percent }
 \@writefile{toc}{\contentsline {section}{Wstęp}{5}{section*.5}\protected@file@percent }
 \@writefile{toc}{\contentsline {section}{2.1.~\hskip 0.25em Analiza technologii i wymagań}{5}{section*.6}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{2.1.1.~\hskip 0.25em Wymagania funkcjonalne i niefunkcjonalne systemu}{5}{section*.7}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{2.1.1.~\hskip 0.25em Wymagania systemu powiadomień}{5}{section*.7}\protected@file@percent }
 \citation{esp32}
 \citation{rodo}
 \citation{android-doze}
@@ -14,34 +14,42 @@
 \citation{android-channels}
 \citation{android-fsi}
 \citation{rodo}
-\@writefile{toc}{\contentsline {subsection}{2.1.2.~\hskip 0.25em Ograniczenia systemu Android i wymagania bezpieczeństwa}{7}{section*.8}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{2.1.2.~\hskip 0.25em Ograniczenia systemu Android i wymagania bezpieczeństwa}{8}{section*.8}\protected@file@percent }
 \citation{fcm}
 \citation{expo-push}
-\@writefile{toc}{\contentsline {subsection}{2.1.3.~\hskip 0.25em Analiza technologii powiadomień mobilnych i komunikacji IoT}{8}{section*.9}\protected@file@percent }
 \citation{fcm}
 \citation{notifee}
 \citation{mqtt}
-\@writefile{lot}{\contentsline {table}{\numberline {2.1}{\ignorespaces Porównanie technologii komunikacji dla urządzeń IoT}}{9}{table.caption.10}\protected@file@percent }
-\providecommand*\caption@xref[2]{\@setref\relax\@undefined{#1}}
-\newlabel{tabela:iot-tech}{{2.1}{9}{Porównanie technologii komunikacji dla urządzeń IoT}{table.caption.10}{}}
-\@writefile{toc}{\contentsline {section}{2.2.~\hskip 0.25em Projekt architektury komunikacji}{9}{section*.11}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{2.1.3.~\hskip 0.25em Analiza technologii powiadomień mobilnych i komunikacji IoT}{9}{section*.9}\protected@file@percent }
 \citation{jwt}
-\@writefile{toc}{\contentsline {subsection}{2.2.1.~\hskip 0.25em Komunikacja między urządzeniem IoT, backendem i aplikacją}{10}{section*.12}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {2.2}{\ignorespaces Porównanie kanałów komunikacji w aplikacji bApka}}{10}{table.caption.13}\protected@file@percent }
-\newlabel{tabela:kanaly-komunikacji}{{2.2}{10}{Porównanie kanałów komunikacji w aplikacji bApka}{table.caption.13}{}}
-\@writefile{toc}{\contentsline {subsection}{2.2.2.~\hskip 0.25em Parowanie urządzenia IoT z kontem i rejestracja tokenów powiadomień}{11}{section*.14}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {2.1}{\ignorespaces Porównanie technologii komunikacji dla urządzeń IoT}}{10}{table.caption.10}\protected@file@percent }
+\providecommand*\caption@xref[2]{\@setref\relax\@undefined{#1}}
+\newlabel{tabela:iot-tech}{{2.1}{10}{Porównanie technologii komunikacji dla urządzeń IoT}{table.caption.10}{}}
+\@writefile{toc}{\contentsline {section}{2.2.~\hskip 0.25em Projekt architektury komunikacji}{10}{section*.11}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{2.2.1.~\hskip 0.25em Komunikacja między urządzeniem IoT, warstwą serwerową i aplikacją}{10}{section*.12}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {2.2}{\ignorespaces Porównanie kanałów komunikacji w aplikacji bApka}}{11}{table.caption.13}\protected@file@percent }
+\newlabel{tabela:kanaly-komunikacji}{{2.2}{11}{Porównanie kanałów komunikacji w aplikacji bApka}{table.caption.13}{}}
+\@writefile{toc}{\contentsline {subsection}{2.2.2.~\hskip 0.25em Parowanie urządzenia IoT z kontem i rejestracja tokenów powiadomień}{12}{section*.14}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{2.2.3.~\hskip 0.25em Projekt obsługi zdarzeń alarmowych i sytuacji awaryjnych}{12}{section*.15}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{2.3.~\hskip 0.25em Implementacja systemu powiadomień}{12}{section*.16}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{2.3.1.~\hskip 0.25em Integracja z urządzeniem IoT i obsługa zdarzeń}{12}{section*.17}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{2.3.2.~\hskip 0.25em Implementacja powiadomień zwykłych i przypomnień}{13}{section*.18}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{2.3.3.~\hskip 0.25em Implementacja pełnoekranowych alarmów SOS (Full-Screen Intent)}{13}{section*.19}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{2.3.4.~\hskip 0.25em Obsługa powiadomień w tle i na zablokowanym ekranie}{13}{section*.20}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{2.3.5.~\hskip 0.25em Integracja powiadomień z rolami opiekuna i podopiecznego}{13}{section*.21}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{2.4.~\hskip 0.25em Weryfikacja działania rozwiązania}{13}{section*.22}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{2.4.1.~\hskip 0.25em Weryfikacja poprawności obsługi zdarzeń alarmowych}{13}{section*.23}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{2.4.2.~\hskip 0.25em Weryfikacja zachowania aplikacji w różnych stanach Androida}{13}{section*.24}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{2.4.3.~\hskip 0.25em Ocena ograniczeń i niezawodności komunikacji z urządzeniem IoT}{13}{section*.25}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{2.5.~\hskip 0.25em Podsumowanie i wnioski}{13}{section*.26}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{2.3.~\hskip 0.25em Implementacja systemu powiadomień}{13}{section*.16}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{2.3.1.~\hskip 0.25em Integracja z urządzeniem IoT i obsługa zdarzeń}{14}{section*.17}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {2.3}{\ignorespaces Obsługa zdarzeń generowanych przez urządzenie IoT}}{14}{table.caption.18}\protected@file@percent }
+\newlabel{tabela:iot-zdarzenia}{{2.3}{14}{Obsługa zdarzeń generowanych przez urządzenie IoT}{table.caption.18}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {2.1}{\ignorespaces Schemat przepływu danych i obsługi zdarzeń pomiędzy urządzeniem IoT a aplikacją opiekuna}}{15}{figure.caption.19}\protected@file@percent }
+\newlabel{fig:rysunek21}{{2.1}{15}{Schemat przepływu danych i obsługi zdarzeń pomiędzy urządzeniem IoT a aplikacją opiekuna}{figure.caption.19}{}}
+\@writefile{toc}{\contentsline {subsection}{2.3.2.~\hskip 0.25em Implementacja powiadomień zwykłych i przypomnień}{15}{section*.20}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {2.4}{\ignorespaces Kanały powiadomień w projekcie bApka}}{16}{table.caption.21}\protected@file@percent }
+\newlabel{tabela:kanaly-powiadomien}{{2.4}{16}{Kanały powiadomień w projekcie bApka}{table.caption.21}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {2.2}{\ignorespaces Schemat przepływu powiadomienia przypominającego o przyjęciu leku}}{17}{figure.caption.22}\protected@file@percent }
+\newlabel{fig:rysunek22}{{2.2}{17}{Schemat przepływu powiadomienia przypominającego o przyjęciu leku}{figure.caption.22}{}}
+\@writefile{toc}{\contentsline {subsection}{2.3.3.~\hskip 0.25em Implementacja pełnoekranowych alarmów SOS (Full-Screen Intent)}{17}{section*.23}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{2.3.4.~\hskip 0.25em Obsługa powiadomień w tle i na zablokowanym ekranie}{17}{section*.24}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{2.3.5.~\hskip 0.25em Integracja powiadomień z rolami opiekuna i podopiecznego}{17}{section*.25}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{2.4.~\hskip 0.25em Weryfikacja działania rozwiązania}{17}{section*.26}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{2.4.1.~\hskip 0.25em Weryfikacja poprawności obsługi zdarzeń alarmowych}{17}{section*.27}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{2.4.2.~\hskip 0.25em Weryfikacja zachowania aplikacji w różnych stanach Androida}{17}{section*.28}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{2.4.3.~\hskip 0.25em Ocena ograniczeń i niezawodności komunikacji z urządzeniem IoT}{17}{section*.29}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{2.5.~\hskip 0.25em Podsumowanie i wnioski}{17}{section*.30}\protected@file@percent }
 \bibcite{fcm}{1}
 \bibcite{expo-push}{2}
 \bibcite{notifee}{3}
@@ -53,4 +61,4 @@
 \bibcite{esp32}{9}
 \bibcite{mqtt}{10}
 \bibcite{jwt}{11}
-\gdef \@abspage@last{14}
+\gdef \@abspage@last{18}

@@ -1,6 +1,9 @@
 \documentclass[oneside]{amuthesis}
 
 \usepackage[utf8]{inputenc}
+\usepackage{tikz}
+\usepackage{float}
+\usetikzlibrary{arrows.meta, positioning, shapes.geometric}
 
 \firstAuthor{Aleksandra Nowak}
 \firstAlbum{490084}
@@ -35,82 +38,100 @@
 	
 	\section{Analiza technologii i wymagań}
 	
-	\subsection{Wymagania funkcjonalne i niefunkcjonalne systemu}
+	\subsection{Wymagania systemu powiadomień}
 	
-	Wymagania funkcjonalne systemu powiadomień projektu bApka wynikają bezpośrednio ze specyfikacji całego ekosystemu oraz ról występujących w systemie. Właściwe ich sformułowanie jest kluczowe dla określenia zakresu implementacji w projekcie oraz umożliwia późniejszą weryfikację kompletności rozwiązań. 
+	Zadaniem systemu powiadomień w projekcie bApka jest dostarczenie informacji właściwej osobie we właściwym momencie.
+	Wymagania stawiane temu systemowi wynikają bezpośrednio ze specyfikacji całego ekosystemu oraz z ról użytkowników.
+	Ich właściwe sformułowanie pozwala określić zakres implementacji, a później zweryfikować kompletność rozwiązania.
 	
-	W systemie zidentyfikowano pięciu głównych aktorów:
+	W systemie powiadomień rola użytkownika decyduje przede wszystkim o tym, czy jest on nadawcą, czy odbiorcą danego komunikatu, oraz o tym, jakie komunikaty do niego trafiają.
+	\textbf{Podopieczny} to osoba objęta opieką, która przyjmuje leki i wykonuje pomiary.
+	Jest on odbiorcą przypomnień, a nadawcą staje się wtedy, gdy wzywa pomocy alarmem SOS.
+	\textbf{Opiekun} za pomocą aplikacji mobilnej monitoruje stan podopiecznego, dlatego to do niego trafiają powiadomienia o sytuacjach wymagających reakcji.
+	Szczególnym przypadkiem jest podopieczny, który samodzielnie zarządza swoim harmonogramem i łączy w ten sposób obie role. Otrzymuje on w takim przypadku powiadomienia o wzięciu leku, stanie apteczki i przypomnienia o pomiarach, jednak nie ma możliwości uruchomienia sygnału SOS. 
+
+	Niezależnie od roli komunikaty nie trafiają do odbiorcy bezpośrednio.
+	Pośredniczy w tym \textbf{warstwa serwerowa}, odpowiedzialna za przetwarzanie zdarzeń, zapisywanie ich historii i dystrybucję powiadomień.
+	Podopieczny może przy tym korzystać z aplikacji mobilnej lub z dedykowanego \textbf{urządzenia IoT}, czyli fizycznego modułu opartego na mikrokontrolerze ESP32~\cite{esp32}, który komunikuje się z serwerem przez sieć Wi-Fi.
 	
-	\begin{itemize}
-		\item \textbf{Podopieczny} – użytkownik korzystający z aplikacji mobilnej lub dedykowanego urządzenia.
-		\item \textbf{Podopieczny hybrydowy} – użytkownik korzystający z aplikacji mobilnej, który samodzielnie zarządza swoim harmonogramem, w ten sposób łączy role podopiecznego i opiekuna.
-		\item \textbf{Opiekun} – użytkownik korzystający z aplikacji mobilnej, który monitoruje stan podopiecznego.
-		\item \textbf{System} – warstwa serwerowa odpowiedzialna za przetwarzanie zdarzeń, logowanie historii i dystrybucję powiadomień.
-		\item \textbf{Urządzenie IoT} – fizyczny moduł komunikujący się przez sieć Wi-Fi z serwerem oparty na mikrokontrolerze ESP32~\cite{esp32}.
-	\end{itemize}
+	Wymagania funkcjonalne określają, co system ma robić: przypominać o zaplanowanych czynnościach, ostrzegać o nieprawidłowościach oraz przekazywać alarm SOS.
+	Aby powiadomienia mogły być wyświetlane, przy pierwszym uruchomieniu aplikacja prosi użytkownika o zgodę na ich otrzymywanie oraz umożliwia personalizację sygnałów dźwiękowych.
+	Gdy nadchodzi pora przyjęcia leku lub wykonania pomiaru, system wysyła powiadomienie do aplikacji mobilnej oraz wyzwala sygnalizację dźwiękową i świetlną na urządzeniu IoT.
+	Ostrzeżenia dotyczą trzech sytuacji.
+	Na podstawie zadeklarowanej przez opiekuna liczby tabletek system monitoruje stan apteczki i powiadamia opiekuna o zbliżającym się braku leku.
+	W przypadku pominięcia dawki w wyznaczonym czasie wysyła powiadomienie do opiekuna.
+	Regularnie sprawdza też status połączenia z urządzeniem IoT i po wykryciu braku połączenia również powiadamia opiekuna.
+
+	Najważniejszą funkcją z punktu widzenia bezpieczeństwa podopiecznego jest alarm SOS.
+	Można go wysłać natychmiast, zarówno z poziomu aplikacji mobilnej, jak i z urządzenia IoT.
+	System po odebraniu alarmu przekazuje do opiekuna powiadomienie o najwyższym priorytecie, wybudza ekran jego telefonu i wyświetla pełnoekranowy komunikat.
+	Opiekun może potwierdzić odebranie alarmu, a informacja ta zostaje zapisana w historii systemu.
 	
-	Wymagania funkcjonalne systemu powiadomień i łączności z urządzeniem IoT:
+	Wymagania niefunkcjonalne określają natomiast, jak system ma działać.
+	Alarm SOS spełnia swoją funkcję tylko wtedy, gdy dociera niemal natychmiast, dlatego całkowity czas od jego wysłania do wyświetlenia komunikatu pełnoekranowego na telefonie opiekuna nie może przekroczyć 5 sekund w warunkach dostępu do sieci.
+	Urządzenie IoT musi z kolei działać także bez dostępu do sieci: buforować harmonogram oraz zapisywać zdarzenia w pamięci, a po odzyskaniu połączenia automatycznie synchronizować informacje z serwerem.
+	Ponieważ z aplikacji korzystają osoby starsze, widok powiadomień musi być dostosowany do osób z ograniczoną sprawnością, z tego powodu aplikacja musi mieć możliwość korzystania z większej czcionki, wyświetlać duże przyciski i zachowywać wysoki kontrast.
+	System przetwarza ponadto dane o zdrowiu, dlatego komunikacja między urządzeniem IoT, serwerem i aplikacją mobilną musi odbywać się z wykorzystaniem szyfrowania, a sposób przechowywania danych musi być zgodny z RODO~\cite{rodo}.
+
+	Podsumowując, system powiadomień musi spełniać następujące wymagania funkcjonalne:
 	
 	\begin{enumerate}
-		\item \textbf{(Konfiguracja i zgody)} System przy pierwszym uruchomieniu aplikacji wymusza udzielenie zgody na otrzymywanie powiadomień oraz umożliwia personalizację sygnałów dźwiękowych.
-		\item \textbf{(Przypomnienie o lekach i aktywnościach)} System wysyła powiadomienia do aplikacji mobilnej oraz wyzwala sygnalizację dźwiękową i świetlną na urządzeniu w celu powiadomienia o porze przyjęcia leku lub wykonania pomiaru.
-		\item \textbf{(Automatyczne alerty o niskim stanie apteczki)} System na podstawie zadeklarowanej przez opiekuna liczby tabletek monitoruje ich ilość i powiadamia o zbliżającym się braku. 
-		\item \textbf{(Powiadomienia o pominiętej dawce)} System wysyła powiadomienie do opiekuna w przypadku pominięcia dawki w wyznaczonym czasie. 
-		\item \textbf{(Wyzwalanie SOS)} Podopieczny ma możliwość natychmiastowego wysłania alarmu SOS z poziomu zarówno aplikacji, jak i urządzenia IoT.
-		\item \textbf{(Natychmiastowe otrzymanie alarmu)} System po odebraniu alarmu SOS przekazuje powiadomienie o najwyższym priorytecie do opiekuna, wybudza ekran jego telefonu i wyświetla pełnoekranowy komunikat. 
-		\item \textbf{(Potwierdzenie odebrania alarmu)} Opiekun ma możliwość potwierdzenia otrzymania alarmu SOS. Informacja ta zostaje zapisana w historii systemu.
-		\item \textbf{(Monitorowanie dostępności urządzenia)} System regularnie monitoruje status połączenia z urządzeniem IoT i w przypadku wykrycia braku połączenia wysyła powiadomienie do opiekuna. 
+		\item uzyskanie zgody użytkownika na powiadomienia i personalizacja sygnałów dźwiękowych,
+		\item przypomnienie o porze przyjęcia leku lub wykonania pomiaru w aplikacji mobilnej i na urządzeniu IoT,
+		\item ostrzeżenie o zbliżającym się braku leku,
+		\item powiadomienie opiekuna o pominiętej dawce,
+		\item powiadomienie opiekuna o braku połączenia z urządzeniem IoT,
+		\item wysłanie alarmu SOS z aplikacji mobilnej lub z urządzenia IoT,
+		\item natychmiastowe przekazanie alarmu SOS opiekunowi w postaci komunikatu pełnoekranowego,
+		\item potwierdzenie odebrania alarmu przez opiekuna i zapisanie tego potwierdzenia w historii systemu.
 	\end{enumerate}
 	
-	Wymagania niefunkcjonalne systemu powiadomień i łączności z urządzeniem IoT:
+	Wymagania niefunkcjonalne obejmują natomiast:
 	
 	\begin{enumerate}
-		\item \textbf{(Czas reakcji i niskie opóźnienie)} Całkowity czas od wysłania alarmu SOS do wyświetlenia komunikatu pełnoekranowego na ekranie opiekuna nie może przekroczyć 5 sekund w warunkach dostępu do sieci.
-		\item \textbf{(Niezawodność i odporność na brak sieci)} Urządzenie IoT musi posiadać zdolność buforowania harmonogramu oraz zapisywania zdarzeń w pamięci podczas utraty sieci. Konieczne jest również automatyczne synchronizowanie informacji po odzyskaniu połączenia. 
-		\item \textbf{(Dostępność interfejsu)} Widok powiadomień musi być dostosowany do osób z ograniczoną sprawnością.
-		\item \textbf{(Bezpieczeństwo danych)} Komunikacja między aktorami musi odbywać się z wykorzystaniem szyfrowania, a sposób przechowywania danych musi być zgodny z rozporządzeniem RODO~\cite{rodo}.
+		\item czas dostarczenia alarmu SOS nieprzekraczający 5 sekund w warunkach dostępu do sieci,
+		\item odporność urządzenia IoT na utratę sieci,
+		\item dostosowanie widoku powiadomień do osób z ograniczoną sprawnością,
+		\item szyfrowanie komunikacji i przechowywanie danych zgodnie z RODO.
 	\end{enumerate}
+	
+	Nie wszystkie z tych wymagań są równie trudne do spełnienia.
+	O wyborze technologii i architekturze rozwiązania zdecydowały przede wszystkim dwa z nich: czas dostarczenia alarmu SOS oraz odporność urządzenia IoT na utratę sieci.
+	Pierwsze jest szczególnie wymagające, ponieważ alarm musi dotrzeć do opiekuna także wtedy, gdy aplikacja nie jest aktywna, a ekran telefonu jest zablokowany, czyli w warunkach, w których system Android najmocniej ogranicza działanie aplikacji.
+	Drugie wpływa na sposób komunikacji urządzenia z serwerem.
+	Oba zagadnienia omówiono w kolejnych podrozdziałach.
 	
 	\subsection{Ograniczenia systemu Android i wymagania bezpieczeństwa}
 	
-	Współczesne systemy mobilne nakładają szereg restrykcji na aplikacje działające w tle. Uzasadnione jest to oszczędzaniem energii i utrzymaniem wydajności urządzenia. W aplikacji bApka ograniczenia te stanowią wyzwanie, ponieważ powiadomienia o leku czy alert SOS muszą działać niezawodnie na różnych urządzeniach.
+	Współczesne systemy mobilne nakładają szereg restrykcji na aplikacje działające w tle. Wynika to z potrzeby oszczędzania energii i utrzymania wydajności urządzenia. W aplikacji bApka ograniczenia te stanowią wyzwanie, ponieważ powiadomienia o leku czy alarm SOS muszą działać niezawodnie na różnych urządzeniach.
 	
-	Do najważniejszych ograniczeń systemu Android można zaliczyć następujące aspekty:
+	Do najważniejszych ograniczeń systemu Android można zaliczyć mechanizmy zarządzania energią, które usypiają aplikacje przy dłużej wygaszonym ekranie, blokują procesy w tle i opóźniają dostarczanie powiadomień o niskim priorytecie~\cite{android-doze}. Zjawisko to wzmacniają nakładki producentów urządzeń mobilnych, które dodatkowo optymalizują zużycie energii, zabijając procesy działające w tle. Zagraża to wymaganiu dostarczenia alarmu SOS poniżej 5 sekund. Istotnym aspektem są również kanały powiadomień – od wersji Android 8.0 aplikacja musi kategoryzować powiadomienia za pomocą dedykowanych kanałów, co pozwala na zarządzanie ich priorytetem oraz dźwiękiem, natomiast od wersji Android 13 wymagane jest uzyskanie zgody użytkownika na wyświetlanie powiadomień~\cite{android-perm,android-channels}. Ponadto system wprowadza restrykcje dotyczące wyświetlania komunikatów na zablokowanym ekranie, przez co wybudzenie ekranu i wyświetlenie alarmu pełnoekranowego wymaga uzyskania odpowiednich uprawnień~\cite{android-fsi}. Zagraża to wymaganiu natychmiastowego wyświetlenia komunikatu pełnoekranowego opiekunowi.
 	
+	Wymagania bezpieczeństwa aplikacji bApka obejmują przede wszystkim ochronę danych i szyfrowanie. Przetwarzane informacje należą do danych dotyczących zdrowia, dlatego powinny być przechowywane zgodnie z RODO, co wymusza ich odpowiednie zabezpieczenie oraz ścisłą kontrolę dostępu~\cite{rodo}. Komunikaty wyświetlane na zablokowanym ekranie nie powinny ujawniać danych wrażliwych, takich jak wyniki pomiarów czy dokładne nazwy leków. Równie ważne jest zabezpieczenie przesyłanych danych przed przechwytywaniem – komunikacja pomiędzy urządzeniem IoT, warstwą serwerową a aplikacją mobilną musi być chroniona przed podsłuchem oraz modyfikacją. Z kolei proces łączenia z urządzeniem IoT musi zapobiegać parowaniu przez osoby nieuprawnione, co wymusza wykorzystanie unikalnych identyfikatorów oraz tokenów uwierzytelniających uniemożliwiających przejęcie kontroli nad urządzeniem.
+		
+	Podsumowując, aby system powiadomień spełniał wymagania funkcjonalne i niefunkcjonalne, wybrane technologie muszą spełniać następujące warunki:
 	\begin{itemize}
-		\item \textbf{Zarządzanie energią} – mechanizmy usypiające aplikacje przy dłużej wygaszonym ekranie. Blokują one procesy w tle i opóźniają dostarczanie powiadomień o niskim priorytecie~\cite{android-doze}.
-		\item \textbf{Nakładki producentów urządzeń mobilnych} – optymalizują zużycie energii, zabijając procesy w tle. 
-		\item \textbf{Kanały powiadomień} – od wersji Android 8.0 aplikacja musi kategoryzować powiadomienia za pomocą kanałów powiadomień, co pozwala na zarządzanie priorytetem i dźwiękiem. Od wersji Android 13 wymagane jest uzyskanie uprawnienia na wysyłanie powiadomień od użytkownika~\cite{android-perm,android-channels}.
-		\item \textbf{Restrykcje wyświetlania alertów na zablokowanym ekranie} – wybudzenie ekranu i wyświetlenie alertu pełnoekranowego wymaga uzyskania odpowiednich uprawnień~\cite{android-fsi}.
-	\end{itemize}
-	
-	Wymagania bezpieczeństwa aplikacji bApka to przede wszystkim ochrona danych i szyfrowanie:
-	
-	\begin{itemize}
-		\item \textbf{Dane powinny być przechowywane zgodnie z rozporządzeniem RODO} – należą one do danych o zdrowiu, co wymusza ich bezpieczne przechowywanie oraz kontrolę dostępu~\cite{rodo}.
-		\item \textbf{Przesyłanie danych musi zostać zabezpieczone przed przechwytywaniem} – komunikacja między urządzeniem IoT, backendem a aplikacją mobilną musi być zabezpieczona przed podsłuchem i modyfikacją danych. 
-		\item \textbf{Proces łączenia z urządzeniem IoT musi zapobiegać parowaniu przez osoby nieuprawnione} – konieczne jest wykorzystanie unikalnych identyfikatorów oraz tokenów uwierzytelniających, aby uniemożliwić przejęcie kontroli nad urządzeniem. 
-	\end{itemize}
-	
+		\item dostarczanie komunikatów przy uśpionej lub zamkniętej aplikacji z pominięciem mechanizmów oszczędzania energii,
+		\item możliwość wybudzenia zablokowanego ekranu i wyświetlenia pełnoekranowego komunikatu alarmu SOS,
+		\item obsługa kanałów powiadomień o zróżnicowanym priorytecie oraz kontrola informacji widocznych na ekranie blokady,
+		\item szyfrowana transmisja danych i uwierzytelnianie na poziomie urządzenia oraz użytkownika.	
+	\end{itemize}	
+		
+		
 	\subsection{Analiza technologii powiadomień mobilnych i komunikacji IoT}
 	
-	Na rynku powiadomień mobilnych wyróżniają się główne podejścia do dostarczania powiadomień:
-	
-	\begin{itemize}
-		\item \textbf{Utrzymywanie stałego połączenia po stronie klienta.} Aplikacja utrzymuje stałe połączenie z serwerem. Zapewnia niskie opóźnienia, jednak zużywa dużo energii, przez co komunikacja może zostać zerwana przez system. 
-		\item \textbf{Cykliczne odpytywanie serwera.} Aplikacja w regularnych odstępach czasu wysyła zapytania HTTP, sprawdzając pojawienie się nowych danych. Może zostać zablokowane przez system i zużywa dużo energii. 
-		\item \textbf{Systemowe usługi powiadomień.} To zoptymalizowane usługi oferowane przez producentów systemów operacyjnych, takie jak Firebase Cloud Messaging. Oferują mniejsze zużycie baterii oraz zasobów, a zarazem dostarczają komunikaty przy uśpionej aplikacji~\cite{fcm}.
-	\end{itemize}
+	Dobór odpowiedniej technologii wynika z warunków określonych w podrozdziale 2.1.2. Pośród głównych podejść do dostarczania powiadomień mobilnych utrzymywanie stałego połączenia po stronie klienta zapewnia niskie opóźnienia, ale zużywa dużo energii i może zostać przerwane przez system w trybie uśpienia. Z kolei cykliczne odpytywanie serwera przez aplikację również nadmiernie obciąża baterię i może zostać zablokowane przez system. To uniemożliwiałoby spełnienie wymagania 5 sekund dla alarmu SOS. Z tego powodu jedynym rozwiązaniem spełniającym założone wymagania są systemowe usługi powiadomień, takie jak Firebase Cloud Messaging, które zużywają mniej zasobów i dostarczają komunikaty także przy uśpionej aplikacji~\cite{fcm}.
 	
 	W aplikacji bApka zbudowanej w środowisku Expo (React Native) dla powiadomień mobilnych zastosowano rozwiązanie oparte na dwóch metodach dostarczania komunikatów.  
 	
-	Pierwszym z zaimplementowanych rozwiązań jest Expo Push Service, czyli wspomniane już rozwiązanie systemowej usługi push i jest ono wykorzystywane do obsługi standardowych powiadomień w aplikacji. Zostało ono wybrane ze względu na jego prostotę i spójność z ekosystemem Expo. Usługa ta korzysta ze zoptymalizowanego połączenia utrzymywanego przez sam system operacyjny. Dodatkowo push w przypadku przerwania połączenia kolejkuje powiadomienie i dostarcza je natychmiast po odzyskaniu komunikacji. Nie jest to jednak odpowiednie rozwiązanie dla priorytetowych powiadomień SOS~\cite{expo-push}.
+	Pierwszym z zaimplementowanych rozwiązań jest Expo Push Service, czyli wspomniane już rozwiązanie systemowej usługi push. Jest wykorzystywane do obsługi standardowych powiadomień w aplikacji. Zostało ono wybrane ze względu na jego prostotę i spójność z ekosystemem Expo. Usługa ta korzysta ze zoptymalizowanego połączenia utrzymywanego przez sam system operacyjny. Dodatkowo push w przypadku przerwania połączenia kolejkuje powiadomienie i dostarcza je natychmiast po odzyskaniu komunikacji. Nie jest to jednak odpowiednie rozwiązanie dla priorytetowych alarmów SOS~\cite{expo-push}.
 	
-	Ze względu na ograniczenia Expo Push Service, drugim kluczowym elementem systemu jest Firebase Cloud Messaging z biblioteką \texttt{@notifee/react-native}. Firebase Cloud Messaging (FCM) to oficjalna usługa chmurowa firmy Google. Wyróżniają się dwa główne typy ładunków przesyłanych przez FCM. Ładunek typu \emph{notification payload} obsługiwany jest automatycznie przez system operacyjny, bez potrzeby wybudzania procesu samej aplikacji. \emph{Data-only payload} wybudza aplikację w tle i zezwala na uruchomienie jej własnego kodu. To właśnie to drugie rozwiązanie używane jest do dostarczania alarmów SOS, które działają w innych warunkach niż te standardowe, takich jak praca przy zablokowanym ekranie czy wyświetlanie pełnoekranowe. W tym przypadku ładunek danych jest przekazywany bezpośrednio do kodu aplikacji. Poprzez wybór priorytetu \texttt{HIGH}, powiadomienie SOS zostaje dostarczone bez opóźnień. 
+	Ze względu na ograniczenia Expo Push Service, drugim kluczowym elementem systemu jest Firebase Cloud Messaging z biblioteką \texttt{@notifee/react-native}. Firebase Cloud Messaging (FCM) to oficjalna usługa chmurowa firmy Google. Wyróżniają się dwa główne typy ładunków przesyłanych przez FCM. Ładunek typu \emph{notification payload} obsługiwany jest automatycznie przez system operacyjny, bez potrzeby wybudzania procesu samej aplikacji. \emph{Data-only payload} wybudza aplikację w tle i zezwala na uruchomienie jej własnego kodu. To właśnie to drugie rozwiązanie używane jest do dostarczania alarmów SOS, które działają w innych warunkach niż te standardowe, takich jak praca przy zablokowanym ekranie czy wyświetlanie pełnoekranowe. W tym przypadku ładunek danych jest przekazywany bezpośrednio do kodu aplikacji. Poprzez wybór priorytetu \texttt{HIGH}, alarm SOS zostaje dostarczony bez opóźnień. 
 	
+	Przeanalizowano sposoby łączności w kontekście wymagań projektu.
 	Tabela~\ref{tabela:iot-tech} przedstawia główne podejścia łączności z urządzeniami IoT~\cite{fcm,notifee}.
 	
-	\begin{table}[h]
+	\begin{table}[H]
 		\caption{Porównanie technologii komunikacji dla urządzeń IoT}
 		\label{tabela:iot-tech}
 		\centering
@@ -134,28 +155,28 @@
 		\end{tabularx}
 	\end{table}
 	
-	Z kolei dla komunikacji z urządzeniem IoT wybrano zaprojektowanie interfejsu REST API, który przyjmuje sygnały z urządzenia sieciowego. Komunikacja z backendem została rozwiązana poprzez połączenie Wi-Fi. Urządzenie wysyła żądanie bezpośrednio do dedykowanego endpointu API. Zaletą tego rozwiązania jest brak zależności od bliskości telefonu podopiecznego. Wybór uzasadniony jest również prostą autoryzacją i działaniem na istniejącym API.
+	Z kolei dla komunikacji z urządzeniem IoT wybrano zaprojektowanie interfejsu REST API, który przyjmuje sygnały z urządzenia sieciowego. Komunikacja z warstwą serwerową została rozwiązana poprzez połączenie Wi-Fi. Urządzenie wysyła żądanie bezpośrednio do dedykowanego endpointu API. Zaletą tego rozwiązania jest brak zależności od bliskości telefonu podopiecznego. Wybór uzasadniony jest również prostą autoryzacją i działaniem na istniejącym API.
 	
 	\section{Projekt architektury komunikacji}
 	
-	\subsection{Komunikacja między urządzeniem IoT, backendem i aplikacją}
+	\subsection{Komunikacja między urządzeniem IoT, warstwą serwerową i aplikacją}
 	
 	Architektura aplikacji bApka opiera się na trzech niezależnych kanałach komunikacji. Centralnym pośrednikiem i punktem synchronizacji tych kanałów jest warstwa serwerowa. 
 	
 	Tabela~\ref{tabela:kanaly-komunikacji} przedstawia zestawienie trzech kanałów.
 	
-	\begin{table}[h]
+	\begin{table}[H]
 		\caption{Porównanie kanałów komunikacji w aplikacji bApka}
 		\label{tabela:kanaly-komunikacji}
 		\centering
 		\footnotesize
 		\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.3cm}XXX}
 			\toprule
-			\textbf{Kanał} & \textbf{Urządzenie IoT $\rightarrow$ Backend} & \textbf{Aplikacja mobilna $\leftrightarrow$ Backend} & \textbf{Backend $\rightarrow$ Aplikacja mobilna} \\
+			\textbf{Kanał} & \textbf{Urządzenie IoT $\rightarrow$ Warstwa serwerowa} & \textbf{Aplikacja mobilna $\leftrightarrow$ warstwa serwerowa} & \textbf{Warstwa serwerowa $\rightarrow$ Aplikacja mobilna} \\
 			\midrule
 			Technologia & Protokół HTTPS & Protokół HTTPS & Powiadomienia push (Expo Push Service, FCM) \\
 			\midrule
-			Uwierzytelnienie & Nagłówek \texttt{Authorization: Bearer <deviceSecret>} & Token JWT użytkownika~\cite{jwt} & Token urządzenia \texttt{fcmToken}, \texttt{nativePushToken} \\
+			Uwierzytelnianie/adresowanie & Nagłówek \texttt{Authorization: Bearer <deviceSecret>} & Token JWT użytkownika~\cite{jwt} & Token urządzenia \texttt{fcmToken}, \texttt{nativePushToken} \\
 			\midrule
 			Główne przeznaczenie & Odpytywanie o stan harmonogramu, rejestracja urządzenia, przesyłanie fizycznych interakcji z urządzenia & Zarządzanie harmonogramem, apteczką, rejestracja tokenów powiadomień push, wyzwalanie alarmu SOS z poziomu aplikacji mobilnej, potwierdzanie przyjęcia alarmu przez opiekuna & Powiadamianie o porze przyjęcia leku i powiadomienie opiekuna o alarmie SOS oraz pominiętej dawce \\
 			\bottomrule
@@ -164,7 +185,7 @@
 	
 	Urządzenie IoT nie stanowi osobnego typu konta, tylko w bazie danych jest reprezentowane jako profil podopiecznego powiązanego z opiekunem. W ten sposób harmonogramy leków oraz alarmy SOS są obsługiwane przez tę samą logikę co w przypadku podopiecznego używającego aplikacji mobilnej. Ułatwiło to implementację kodu źródłowego dla urządzenia na późniejszym etapie prac niż tych nad aplikacją mobilną.
 	
-	W kanale komunikacji urządzenia IoT zastosowano mechanizm systematycznego odpytywania zamiast stałego połączenia. Urządzenie co 10 sekund wysyła żądanie GET iot/device/me/state, na podstawie którego serwer stwierdza czy w najbliższym czasie wystąpiła pominięta dawka leku. Jeśli dawka oczekuje na przyjęcie serwer aktywuje sygnalizację dźwiękową i świetlną  i aktualizuje znacznik ostatniej aktywności. 
+	W kanale komunikacji urządzenia IoT zastosowano mechanizm systematycznego odpytywania zamiast stałego połączenia. Urządzenie co 10 sekund wysyła żądanie GET iot/device/me/state, na podstawie którego serwer stwierdza czy w najbliższym czasie występuje zaplanowana, niepotwierdzona dawka leku. Jeśli dawka oczekuje na przyjęcie serwer aktywuje sygnalizację dźwiękową i świetlną  i aktualizuje znacznik ostatniej aktywności. 
 	
 	Zdarzenia fizyczne na urządzeniu inicjowane są za pomocą POST wraz z unikalnym identyfikatorem co zabezpiecza przed ich zduplikowaniem. 
 	Po stronie serwera powiadomienia generowane są w dwóch trybach. Przypomnienia o lekach, informacja o pominiętej dawce oraz niskim stanie apteczki wyzwalane są przez cykliczne zadanie harmonogramu co minutę i wysyłane przy użyciu Expo Push Service. Alarmy SOS przetwarzane są synchronicznie, w chwili odebrania POST serwer natychmiast wysyła powiadomienie wysokiego priorytetu bezpośrednio przez FCM. 
@@ -178,9 +199,9 @@
 	
 	Krok 1: Uwierzytelniony opiekun wysyła żądanie utworzenia nowego urządzenia. Następnie serwer generuje unikalny publiczny identyfikator urządzenia oraz jednorazowy, 8-znakowy kod, którego skrót SHA-256 jest aktywny przez 15 minut. Jednocześnie w systemie tworzony jest profil podopiecznego, powiązany z kontem opiekuna. 
 	
-	Krok 2: Nowe urządzenie ESP32 uruchamia własny punkt dostępowy Wi-Fi oraz lokalny portal konfiguracyjny pod adresem IP 192.168.4.1. Użytkownik łączy się z Wi-Fi urządzenia i uzupełnia dane na temat sieci, na której docelowo będzie operować urządzenie, na przykład domowej. Dane te zapisywane są w nieulotnej pamięci mikrokontrolera. 
+	Krok 2: Nowe urządzenie ESP32 uruchamia własny punkt dostępowy Wi-Fi oraz lokalny portal konfiguracyjny pod adresem IP 192.168.4.1. Użytkownik łączy się z Wi-Fi urządzenia i uzupełnia dane na temat sieci, na której docelowo będzie operować urządzenie, na przykład domowej, oraz podaje wygenerowany kod parujący. Dane te zapisywane są w nieulotnej pamięci mikrokontrolera. 
 	
-	Krok 3: Po połączeniu z siecią docelową urządzenie wysyła żądanie rejestracji. Backend weryfikuje poprawność oraz ważność tego żądania i unieważnia kod jednorazowy. Następnie generuje długoterminowy 32-bajtowy klucz urządzenia i zapisuje w bazie jego skrót SHA-256, w odpowiedzi HTTP zwracając klucz jawny. Urządzenie zapisuje 32-bajtowy klucz w swojej pamięci i od tego momentu autoryzuje nim każde kolejne żądanie. 
+	Krok 3: Po połączeniu z siecią docelową urządzenie wysyła żądanie rejestracji. Warstwa serwerowa weryfikuje poprawność oraz ważność tego żądania i unieważnia kod jednorazowy. Następnie generuje długoterminowy 32-bajtowy klucz urządzenia i zapisuje w bazie jego skrót SHA-256, w odpowiedzi HTTP zwracając klucz jawny. Urządzenie zapisuje 32-bajtowy klucz w swojej pamięci i od tego momentu autoryzuje nim każde kolejne żądanie. 
 	
 	Podczas pierwszego uruchomienia aplikacji pobierane są dwa niezależne tokeny powiadomień:
 	
@@ -191,39 +212,169 @@
 	
 	
 	
-	Przed przypisaniem tokenów do zalogowanego konta serwer usuwa te same wartości tokenów z innych rekordów w bazie, aby zapobiec duplikacji tokenów przy zmianie konta na danym urządzenia. Podczas wylogowania oba tokeny są czyszczone w bazie. 
+	Przed przypisaniem tokenów do zalogowanego konta serwer usuwa te same wartości tokenów z innych rekordów w bazie, aby zapobiec duplikacji tokenów przy zmianie konta na danym urządzeniu. Podczas wylogowania oba tokeny są czyszczone w bazie. 
 	
-	Opiekun posiada zapisane w bazie tokeny powiadomień i jest powiązany relacją z kontem podopiecznego, do którego jest przypisane urządzenie IoT. Dzięki temu urządzenie IoT nie odbiera powiadomień push, tylko wysyła zdarzenia do Backendu.
+	Opiekun posiada zapisane w bazie tokeny powiadomień i jest powiązany relacją z kontem podopiecznego, do którego jest przypisane urządzenie IoT. Dzięki temu urządzenie IoT nie odbiera powiadomień push, tylko wysyła zdarzenia do warstwy serwerowej.
 	
 	
 	
 	\subsection{Projekt obsługi zdarzeń alarmowych i sytuacji awaryjnych}
 	
-	 Backed aplikacji bApka rozróżnia 2 typy zdarzeń alarmowych. 
-	Zdarzenia standardowe to przypomnienia o aktywnościach, powiadomienia o pominiętej dawce, alerty o niskim stanie apteczki. Powiadomienia te są obsługiwane poprzez cykliczne odpytywanie serwera i dostarczane za pośrednictwem Expo Push Service.
+	Warstwa serwerowa aplikacji bApka rozróżnia 2 typy zdarzeń alarmowych. 
+	Zdarzenia standardowe to przypomnienia o aktywnościach, powiadomienia o pominiętej dawce, alerty o niskim stanie apteczki. Powiadomienia te są obsługiwane poprzez cykliczne zadanie harmonogramu po stronie serwera i dostarczane za pośrednictwem Expo Push Service.
 	Natomiast zdarzenia alarmowe to alarm SOS wyzwalany przez podopiecznego poprzez urządzenie IoT lub aplikację mobilną i są one obsługiwane synchronicznie w celu zachowania najwyższego priorytetu. 
 	
 	Obsługa alarmów SOS w aplikacji bApka:
-	1.	niezależnie od źródła zgłoszenia Backend zapisuje zdarzenie w historii i odnajduje wszystkich opiekunów powiązanych z danym podopiecznym
+	1.	niezależnie od źródła zgłoszenia warstwa serwerowa zapisuje zdarzenie w historii i odnajduje wszystkich opiekunów powiązanych z danym podopiecznym
 	2.	Poprzez FCM serwer wysyła komunikat wysokiego priorytetu w formie ładunku danych, dzięki czemu system Android przekazuje wspomniany ładunek bezpośrednio do kodu aplikacji działającej w tle. 
-	3.	Aplikacja opiekuna za pomocą biblioteki @notifee/reat-native wyświetla powiadomienie a w przypadku gdy ekran jest zablokowany wybudza go. W trakcie alarmu zostaje uruchomiony sygnał dźwiękowy oraz wibracje. Opiekun ma możliwość potwierdzenia odebrania alarmu. 
+	3.	Aplikacja opiekuna za pomocą biblioteki @notifee/react-native wyświetla powiadomienie a w przypadku gdy ekran jest zablokowany wybudza go. W trakcie alarmu zostaje uruchomiony sygnał dźwiękowy oraz wibracje. Opiekun ma możliwość potwierdzenia odebrania alarmu. 
 	
 	Odporność na sytuacje awaryjne to kluczowe wyzwanie architektury alarmów SOS. W aplikacji bApka zastosowano cztery główne mechanizmy zabezpieczeń.
-	- lokalne buforowanie i unikalny identyfikator
+	\begin{itemize}
+	\item \textbf{Lokalne buforowanie i unikalny identyfikator.}
 	Każde zdarzenie otrzymuje unikalny identyfikator clientEventId. W przypadku utraty połączenia Wi-Fi urządzenie zapisuje zdarzenie w lokalnej kolejce w pamięci nieulotnej i ponawia wysyłkę po odzyskaniu łączności. 
-	- użycie Expo Push Service w przypadku niepowodzenia przez FCM
-	Jeśli wysyłka alarmu SOS nie powiedzie się przez FCM, podejmowania jest próba wysłania go poprzez Expo Push Service z najwyższym priorytetem.
-	- automatyczne czyszczenie nieaktualnych tokenów
-	Gdy serwer FCM zwróci błąd wygasłego lub nierozpoznanego tokenu Backend usuwa go z bazy danych.
-	- Monitorowanie dostępności sprzętu
-	Każde cykliczne odpytanie serwera analizuje czy urządzanie pozostaje połączone z siecią, w przypadku wykrycia utraty łączności wysyła powiadomienie do opiekuna.
+	\item \textbf{Użycie Expo Push Service w przypadku niepowodzenia przez FCM.}
+	Jeśli wysyłka alarmu SOS nie powiedzie się przez FCM, podejmowana jest próba wysłania go poprzez Expo Push Service z najwyższym priorytetem.
+	\item \textbf{Automatyczne czyszczenie nieaktualnych tokenów.}
+	Gdy serwer FCM zwróci błąd wygasłego lub nierozpoznanego tokenu warstwa serwerowa usuwa go z bazy danych.
+	\item \textbf{ Monitorowanie dostępności sprzętu.}
+	Każde cykliczne odpytanie serwera analizuje czy urządzenie pozostaje połączone z siecią, w przypadku wykrycia utraty łączności wysyła powiadomienie do opiekuna.
+	\end{itemize}
 	
 	
 	\section{Implementacja systemu powiadomień}
+	Powiadomienia w projekcie bApka to nie osobny byt, nie posiadają własnej tabeli w bazie danych, tylko są reakcją na zdarzenia takie jak przyjęcie dawki leku, niski stan apteczki czy alarm SOS. Za wysyłanie powiadomień odpowiada moduł NotificationsService oraz FirebaseSosService, które kierują komunikaty z różnych źródeł do odpowiednich kanałów dostarczania powiadomień na urządzeniach mobilnych.
+	
 	
 	\subsection{Integracja z urządzeniem IoT i obsługa zdarzeń}
+	Moduł ESP32 pełni funkcję fizycznego interfejsu podopiecznego. Urządzenie nie odbiera powiadomień push, tylko cyklicznie odpytuje serwer. Po stronie warstwy serwerowej każde żądanie z płytki zawiera nagłówek Authorization: Bearer <deviceSecret>, dzięki któremu serwer weryfikuje skrót SHA-256 i przypisuje urządzenie do konta podopiecznego.
+	Urządzenie IoT co 10 sekund wysyła żądanie GET iot/device/me/state. Serwer zwraca listę zaplanowanych na dany dzień dawek, sprawdzania nastroju oraz flagę shouldAlarm. Kiedy shouldAlarm ma wartość true, urządzenie uruchamia sygnalizację dźwiękową oraz świetlną na 60 sekund lub do momentu potwierdzenia przyjęcia dawki. 
+	
+	Warstwa serwerowa traktuje zdarzenia z urządzenia tak samo jak zdarzenia z telefonu. 
+	Tabela poniżej przedstawia wywoływane w danej sytuacji akcje. 
+	
+	\begin{table}[H]
+		\caption{Obsługa zdarzeń generowanych przez urządzenie IoT}
+		\label{tabela:iot-zdarzenia}
+		\centering
+		\footnotesize
+		\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.6cm} >{\raggedright\arraybackslash}p{3.4cm} X X}
+			\toprule
+			\textbf{Zdarzenie na urządzeniu} & \textbf{Endpoint API} & \textbf{Wywoływana akcja} & \textbf{Generowane powiadomienie} \\
+			\midrule
+			Potwierdzenie przyjęcia leku & \texttt{/iot/device/me/doses/\allowbreak:scheduleId/mark} & \texttt{markDose(..., DEVICE\_ESP32)} -- zmiana statusu dawki na \texttt{TAKEN} i zmniejszenie stanu apteczki & \texttt{dose\_taken} do opiekuna, opcjonalnie \texttt{inventory\_low/empty} \\
+			\midrule
+			Sprawdzanie samopoczucia & \texttt{/iot/device/me/mood} & \texttt{updateMood(...)} -- zapis samopoczucia w bazie & \texttt{mood\_update} do opiekuna \\
+			\midrule
+			Zapis ciśnienia lub poziomu cukru & \texttt{/iot/device/me/metrics} & Zapis pomiaru w \texttt{HealthMetricLog} & \texttt{metric\_update} do opiekuna \\
+			\midrule
+			Alarm SOS & \texttt{/iot/device/me/sos} & \texttt{createSosLog(..., DEVICE\_ESP32)} $\rightarrow$ \texttt{notifySos()} & Alarm SOS (FCM/Notifee lub Expo) \\
+			\bottomrule
+		\end{tabularx}
+	\end{table}
+	
+	Dla zabezpieczenia wywołania alarmu wielokrotnie w krótkim odstępie czasu zastosowano blokadę \texttt{SOS\_COOLDOWN\_MS} = 15~s. Dodatkowo zaimplementowano filtrowanie drgań styków – urządzenie czeka 40 ms zanim zarejestruje kliknięcie przez podopiecznego. Każde zdarzenie ma unikalny identyfikator, w celu uniknięcia wysłania tego samego żądania dwukrotnie. 
+	
+	Przepływ danych pomiędzy urządzeniem IoT a aplikacją opiekuna przedstawia Rysunek~\ref{fig:rysunek21}.
+	\begin{figure}[H]
+		\centering
+		\begin{tikzpicture}[
+			node distance=1.4cm and 1.6cm,
+			box/.style={
+				rectangle, rounded corners=3pt, draw=black!75, fill=blue!5,
+				thick, text width=3.6cm, align=center, minimum height=1.5cm,
+				font=\footnotesize
+			},
+			arrow/.style={-{Stealth[length=2.5mm]}, thick, draw=black!80}
+			]
+			\node[box] (iot) {\textbf{Urządzenie IoT (ESP32)}\\Polling (co 10 s): \texttt{GET /state}\\Zdarzenia: \texttt{POST /sos, /doses, /mood, /metrics}};
+			\node[box, right=of iot] (guard) {\textbf{Warstwa dostępu (NestJS)}\\\texttt{DeviceAuthGuard} + \texttt{IoTService}\\Weryfikacja tokenu i \texttt{clientEventId}};
+			\node[box, right=of guard] (domain) {\textbf{Serwisy domenowe}\\\texttt{SchedulesService} (\texttt{markDose})\\\texttt{UsersService} (\texttt{createSosLog}, \texttt{updateMood})};
+			
+			\node[box, below=of domain] (notif) {\textbf{Orkiestracja powiadomień}\\\texttt{NotificationsService} (Expo Push)\\\texttt{FirebaseSosService} (FCM \emph{data-only})};
+			\node[box, left=of notif] (app) {\textbf{Aplikacja Opiekuna}\\Standardowe powiadomienie lub pełnoekranowy alarm SOS};
+			
+			\draw[arrow] (iot) -- node[above, font=\tiny] {HTTPS + Bearer} (guard);
+			\draw[arrow] (guard) -- node[above, font=\tiny] {Logika domenowa} (domain);
+			\draw[arrow] (domain) -- node[right, font=\tiny] {Zdarzenie domenowe} (notif);
+			\draw[arrow] (notif) -- node[above, font=\tiny] {Powiadomienie push} (app);
+		\end{tikzpicture}
+		\caption{Schemat przepływu danych i obsługi zdarzeń pomiędzy urządzeniem IoT a aplikacją opiekuna}
+		\label{fig:rysunek21}
+	\end{figure}
+
 	
 	\subsection{Implementacja powiadomień zwykłych i przypomnień}
+	Standardowe powiadomienia w projekcie bApka wysyłane są za pomocą usługi Expo Push Service, biblioteka expo-server-sdk. Serwer pobiera zapisany w polu User.fcmToken identyfikator odbiorcy, grupuje komunikaty w paczki i przesyła je do chmury Expo. Ponieważ powiadomienia nie mają osobnej tabeli, nieprawidłowe lub wygasłe tokeny są automatycznie usuwane na podstawie odpowiedzi z serwera. 
+	Identyfikatory kanałów po stronie warstwy serwerowej muszą być identyczne z kanałami tworzonymi na telefonie użytkownika. Tabela~\ref{tabela:kanaly-powiadomien} przedstawia utworzone w projekcie kanały.
+	
+	\begin{table}[H]
+		\caption{Kanały powiadomień w projekcie bApka}
+		\label{tabela:kanaly-powiadomien}
+		\centering
+		\footnotesize
+		\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{4.3cm} >{\raggedright\arraybackslash}p{2.7cm} X}
+			\toprule
+			\textbf{ID kanału} & \textbf{Stała w kodzie} & \textbf{Przeznaczenie} \\
+			\midrule
+			\texttt{default} & \texttt{DEFAULT} & Ogólne komunikaty informacyjne \\
+			\midrule
+			\texttt{medication\_reminders\_v1} & \texttt{MEDICATION} & Przypomnienia o lekach, pominięte dawki, synchronizacja danych \\
+			\midrule
+			\texttt{mood\_reminders\_v1} & \texttt{MOOD} & Sprawdzanie samopoczucia, informacja o nastroju dla opiekuna \\
+			\midrule
+			\texttt{inventory\_alerts\_v1} & \texttt{INVENTORY} & Niski stan apteczki, brak leków w apteczce \\
+			\midrule
+			\texttt{sos\_alarm\_v1} & \texttt{SOS} & Alarmy SOS \\
+			\bottomrule
+		\end{tabularx}
+	\end{table}
+	
+	Zadanie cykliczne uruchamiane jest co minutę, codziennie o 8:00 dodatkowo przeglądany jest stan leków w apteczce. 
+	Gdy bieżąca godzina pokrywa się z czasem zaplanowanym w harmonogramie i w bazie nie istnieje jeszcze wpis w DoseLog, serwer tworzy rekord ze statusem PENDING i wysyła powiadomienie \texttt{med\_reminder} do podopiecznego. 
+	Dla podopiecznych z włączoną funkcją monitorowania samopoczucia, system w ustalonych godzinach sprawdza brak wpisu MoodLog i wysyła komunikat \texttt{mood\_reminder}.
+	Jeśli rekord DoseLog ze statusem PENDING przekroczy okno czasowe 5 minut, jego status zmieni się na MISSED. W takiej sytuacji system wysyła powiadomienie zarówno do opiekuna jak i podopiecznego o pominiętej dawce. 
+	Po każdym przyjęciu leku, jak i codziennie o 8 rano, system weryfikuje poziom zapasu leków i wysyła ostrzeżenie o niskim stanie lub wyczerpaniu zapasu. 
+	Oprócz zadań harmonogramu system generuje również powiadomienia zdarzeniowe po wykonaniu akcji przez użytkownika lub urządzenie:
+	
+	\begin{itemize}
+		\item \texttt{notifyDoseTaken} -- informuje opiekuna o przyjęciu dawki,
+		\item \texttt{notifyMood} -- powiadamia opiekuna o zapisaniu nowego stanu samopoczucia,
+		\item \texttt{notifyMetric} -- informuje o nowym zarejestrowanym pomiarze,
+		\item \texttt{notifyDependentDataChanged} -- powiadomienie wymuszające odświeżenie danych, wysyłane do podopiecznego po edycji jego harmonogramu przez opiekuna.
+	\end{itemize}
+	
+	Komunikaty w aplikacji bApka budowane są dynamicznie z uwzględnieniem języka użytkownika, nazwy leku bądź pomiaru oraz imienia podopiecznego. Podczas onboardingu aplikacja rejestruje kanały powiadomień i pozwala na wybór własnego dźwięku przypomnienia. 
+	
+	Schemat przepływu powiadomienia przypominającego o przyjęciu leku przedstawia Rysunek~\ref{fig:rysunek22}.
+	\begin{figure}[H]
+		\centering
+		\begin{tikzpicture}[
+			node distance=1.4cm and 1.6cm,
+			box/.style={
+				rectangle, rounded corners=3pt, draw=black!75, fill=blue!5,
+				thick, text width=3.6cm, align=center, minimum height=1.5cm,
+				font=\footnotesize
+			},
+			arrow/.style={-{Stealth[length=2.5mm]}, thick, draw=black!80}
+			]
+			\node[box] (cron) {\textbf{CronService (co 1 min)}\\Weryfikacja harmonogramu i brakujących wpisów \texttt{DoseLog}};
+			\node[box, right=of cron] (db) {\textbf{Baza danych (PostgreSQL)}\\Utworzenie rekordu \texttt{DoseLog} ze statusem \texttt{PENDING}};
+			\node[box, right=of db] (notif) {\textbf{NotificationsService}\\Budowa komunikatu (i18n) i wysyłka przez Expo Push};
+			
+			\node[box, below=of notif] (app) {\textbf{Aplikacja Podopiecznego}\\Wyświetlenie na kanale \texttt{medication\_reminders\_v1}};
+			\node[box, left=of app] (sync) {\textbf{Interakcja / Odświeżenie}\\Wywołanie \texttt{emitDataSync()} oraz nawigacja do ekranu głównego};
+			
+			\draw[arrow] (cron) -- node[above, font=\tiny] {Dopasowanie czasu} (db);
+			\draw[arrow] (db) -- node[above, font=\tiny] {Wyzwolenie} (notif);
+			\draw[arrow] (notif) -- node[right, font=\tiny] {Expo Push Token} (app);
+			\draw[arrow] (app) -- node[above, font=\tiny] {Odbiór / kliknięcie} (sync);
+		\end{tikzpicture}
+		\caption{Schemat przepływu powiadomienia przypominającego o przyjęciu leku}
+		\label{fig:rysunek22}
+	\end{figure}
+		
+	
 	
 	\subsection{Implementacja pełnoekranowych alarmów SOS (Full-Screen Intent)}
 	
