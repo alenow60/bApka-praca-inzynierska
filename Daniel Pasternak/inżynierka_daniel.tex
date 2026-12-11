@@ -111,121 +111,100 @@
 	Brak bezpiecznego, niezawodnego i stabilnego systemu może przyczynić się do strat wizerunkowych, finansowych, a nawet, w przypadku danych wrażliwych, problemów prawnych.
 	Dlatego w procesie wytwarzania oprogramowania należy uwzględnić zróżnicowane rodzaje testów i wdrażać je na każdym etapie cyklu życia aplikacji.
 	
-	\usun{Według definicji opracowanej} \dodaj{Takie podejście odpowiada definicji opracowanej} przez ISTQB (wersja 3), \dodaj{według której} testowanie to proces w cyklu życia oprogramowania, który ocenia jakość modułu lub systemu oraz powiązanych produktów pracy~\cite{istqb_glossary_testowanie}.
-	\usun{Pokazuje to, że testowanie jest niezbędnym elementem w budowie produktu o wysokiej jakości.}
-	\dodaj{Z kolei} World Quality Report 2025 sugeruje, że rola testerów się zmienia i zyskuje na znaczeniu.
+	Takie podejście odpowiada definicji opracowanej przez ISTQB (wersja 3), według której testowanie to proces w cyklu życia oprogramowania, który ocenia jakość modułu lub systemu oraz powiązanych produktów pracy~\cite{istqb_glossary_testowanie}.
+	Z kolei World Quality Report 2025 sugeruje, że rola testerów się zmienia i zyskuje na znaczeniu.
 	Specjaliści ci przestają być wyłącznie twórcami i manualnymi wykonawcami testów, a stają się weryfikatorami, architektami oraz kontrolerami modeli AI w ramach tzw. inteligencji partnerskiej (Collaborative Intelligence)~\cite{world_quality_report}.
 	
-	\dodaj{W niniejszym rozdziale przedstawiono, jak zaprojektowano i przeprowadzono testy systemu ,,bApka''.}
-	\dodaj{Punktem wyjścia jest to, do jakiej klasy systemów on należy i czym grozi jego błędne działanie.}
+	W niniejszym rozdziale przedstawiono, jak zaprojektowano i przeprowadzono testy systemu ,,bApka''.
+	Punktem wyjścia jest to, do jakiej klasy systemów on należy i czym grozi jego błędne działanie.
 	
 	\subsection{Rola i znaczenie testów oprogramowania w systemach klasy ,,Care-Tech''}
-	,,Care-Tech'' \usun{to pojęcie technologii wykorzystywanej} \dodaj{oznacza technologię wykorzystywaną} do organizowania, świadczenia lub wspierania opieki.
+	,,Care-Tech'' oznacza technologię wykorzystywaną do organizowania, świadczenia lub wspierania opieki.
 	Może ona pomagać opiekunom rodzinnym, pracownikom odpłatnym, dostawcom usług oraz osobom otrzymującym wsparcie w zakresie komunikacji, planowania, prowadzenia dokumentacji i innych zadań~\cite{kindredmind_caretech}.
 	
-	Projekt ,,bApka'' ma zapewnić bezpieczeństwo seniorom i spokój ich opiekunom, więc w pełni wpisuje się w powyższą definicję.
-	Od tego, jak zostanie zaprojektowana \dodaj{i przetestowana} aplikacja, może zależeć zdrowie, a nawet życie podopiecznych.
-	\dodaj{Wystarczy, że wysłany alarm SOS nie dotrze do opiekuna.}
+	Projekt ,,bApka'' ma zapewnić bezpieczeństwo seniorom i spokój ich opiekunom, więc w pełni wpisuje się w powyższą definicję. Od tego, jak zostanie zaprojektowana i przetestowana aplikacja, może zależeć zdrowie, a nawet życie podopiecznych. Wystarczy, że wysłany alarm SOS nie dotrze do opiekuna.
 	
-	% Uwaga: w tym miejscu akapit został podzielony na dwa (osobno bApka, osobno przykład historyczny).
 	Historia pokazuje, jak ryzykowne jest dopuszczenie do błędów w systemach o krytycznym znaczeniu dla użytkowników.
-	\usun{System} \dodaj{Przykładem jest system} księgowy Horizon\dodaj{,} \usun{został} opracowany przez japońską firmę Fujitsu \dodaj{dla brytyjskiej poczty}.
+	Przykładem jest system księgowy Horizon, opracowany przez japońską firmę Fujitsu dla brytyjskiej poczty.
 	Błąd, który fałszywie generował finansowe niedobory w placówkach, przyczynił się do oskarżenia ponad 900 osób, a następnie (po wykryciu usterki w systemie) do przyznania niesłusznie oskarżonym odszkodowań w łącznej wysokości przekraczającej 1,23 miliarda funtów~\cite{bbc_horizon_scandal}.
-	\dodaj{Dlatego w systemach klasy ,,Care-Tech'' testy chronią przede wszystkim użytkowników, a dopiero w drugiej kolejności reputację twórców.}
+	Dlatego w systemach klasy ,,Care-Tech'' testy chronią przede wszystkim użytkowników, a dopiero w drugiej kolejności reputację twórców.
 	
 
 	\subsection{Zagrożenia wynikające z potencjalnych błędów i wad systemu}
 	Aplikacja do zdalnej opieki nad podopiecznymi ,,bApka'' powinna działać niezawodnie.
-	W przypadku błędów w systemie może dojść do \usun{takich sytuacji jak:}
-	{\color{red}\sloppy
-	\begin{itemize}
-		\item \usun{Wyciek tokenów sesyjnych skutkujący nieautoryzowanym dostępem do konta.}
-		\item \usun{Wyciek danych wrażliwych z bazy, w tym nazw leków oraz harmonogramów pacjentów.}
-		\item \usun{Brak powiadomienia seniora o nieprzyjętych lekach.}
-		\item \usun{Brak reakcji aplikacji na wywołanie alarmu SOS.}
-		\item \usun{Wyświetlenie błędnego dawkowania lub nieaktualnego harmonogramu leków.}
-	\end{itemize}}
-	\dodaj{trzech rodzajów sytuacji, które wyznaczają zakres testów.}
-	\dodaj{Pierwszy to naruszenie poufności, czyli wyciek tokenów sesyjnych skutkujący nieautoryzowanym dostępem do konta oraz wyciek danych wrażliwych z bazy, w tym nazw leków oraz harmonogramów podopiecznych.}
-	\dodaj{Drugi to zawodność powiadomień, czyli brak powiadomienia podopiecznego o nieprzyjętych lekach oraz brak reakcji aplikacji na wywołanie alarmu SOS.}
-	\dodaj{Trzeci to niepoprawność informacji, czyli wyświetlenie błędnego dawkowania lub nieaktualnego harmonogramu leków.}
+	W przypadku błędów w systemie może dojść do trzech rodzajów sytuacji, które wyznaczają zakres testów. Pierwszy to naruszenie poufności, czyli wyciek tokenów sesyjnych skutkujący nieautoryzowanym dostępem do konta oraz wyciek danych wrażliwych z bazy, w tym nazw leków oraz harmonogramów podopiecznych. Drugi to zawodność powiadomień, czyli brak powiadomienia podopiecznego o nieprzyjętych lekach oraz brak reakcji aplikacji na wywołanie alarmu SOS.
+	Trzeci to niepoprawność informacji, czyli wyświetlenie błędnego dawkowania lub nieaktualnego harmonogramu leków.
 	% TODO: wskazać, w których testach (kategorie A--H, pomiar opóźnień alarmu SOS) sprawdzane jest każde z tych zagrożeń.
 
 	Z powyższych powodów należy uwzględniać zarówno testy białoskrzynkowe, jak i czarnoskrzynkowe.
 	Główna różnica między nimi polega na ich ukierunkowaniu i poziomie szczegółowości.
 	Testy białoskrzynkowe są bardziej skoncentrowane na wewnętrznej strukturze i logice kodu źródłowego (obejmując testy jednostkowe i integracyjne), podczas gdy testy czarnoskrzynkowe na zewnętrznym zachowaniu i funkcjonalności, gdzie oprogramowanie jako całość jest testowane pod kątem zgodności ze specyfikacją wymagań.
-	\dodaj{Pierwsze pozwalają wykryć błędy tkwiące w logice kodu, na przykład w regułach dostępu lub w obliczaniu harmonogramu, a drugie sytuacje widoczne dopiero w zachowaniu całego systemu, takie jak brak powiadomienia lub alarmu.}
+	Pierwsze pozwalają wykryć błędy tkwiące w logice kodu, na przykład w regułach dostępu lub w obliczaniu harmonogramu, a drugie sytuacje widoczne dopiero w zachowaniu całego systemu, takie jak brak powiadomienia lub alarmu.
 
-	% \newpage % usunięte: ręczne przejście do nowej strony zostawiało prawie pustą stronę przed podrozdziałem
 	\section{Architektura systemu i środowisko testowe}
-	Sposób testowania aplikacji zależy od jej architektury i sposobu wykonania, ponieważ dla różnych rozwiązań dostępne są odmienne wzorce \dodaj{i} technologie ich implementacji.
+	Sposób testowania aplikacji zależy od jej architektury i sposobu wykonania, ponieważ dla różnych rozwiązań dostępne są odmienne wzorce i technologie ich implementacji.
 	\subsection{Architektura systemu a bezpieczeństwo}
-	\dodaj{Architekturę systemu ,,bApka'' przedstawiono na rysunku~\ref{fig:architekturasystemu}.}\uwaga{Rysunek 3.1 nie pokazuje architektury, tylko wymienia technologie w trzech grupach. Potrzebny jest schemat z elementami systemu i połączeniami między nimi.}
-	\dodaj{Z punktu widzenia bezpieczeństwa najważniejsze są warstwa serwerowa, baza danych oraz środowisko, w którym system działa, dlatego poniżej omówiono właśnie te elementy.}
-	\begin{figure}[H]
-		\centering
-		\includegraphics[width=0.9\linewidth]{architektura_systemu}
-		\caption[Architektura systemu]{Architektura systemu bApka. Źródło: opracowanie własne.}
-		\label{fig:architekturasystemu}
-	\end{figure}
-	{\sloppy % luźniejsze łamanie wierszy tylko na czas pokazywania skreśleń
+	Architekturę systemu ,,bApka'' przedstawiono na rysunku~\ref{fig:architekturasystemu}. Z punktu widzenia bezpieczeństwa najważniejsze są warstwa serwerowa, baza danych oraz środowisko, w którym system działa, dlatego poniżej omówiono właśnie te elementy.
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=1.1\linewidth]{architektura_systemu.png}
+	\caption[Architektura systemu]{Architektura systemu bApka. Źródło: opracowanie własne.}
+	\label{fig:architekturasystemu}
+\end{figure}
 	Warstwa serwerowa systemu została zrealizowana w postaci modularnego monolitu.
 	Z mikroserwisów zrezygnowano, ponieważ w monolicie łatwiej wdrożyć bezpieczną architekturę i komunikację niż w systemie rozproszonym.
-	\usun{Z wykorzystaniem frameworka NestJS udostępniono endpointy w architekturze REST API.}
-	W przypadku znacznego wzrostu liczby użytkowników warstwę serwerową można zmienić na mikroserwisy~\cite{Monolity_vs_mikroserwisy}.
-	\par}
 	
-	\dodaj{Z wykorzystaniem frameworka NestJS udostępniono endpointy w architekturze REST API.}
-	Backend integruje się \dodaj{także} z mikrokontrolerem ESP32 Wroom, realizuje zadania cykliczne przez Cron oraz wysyła powiadomienia przez Expo Push.
-	Z uwagi na potrzebę bezzwłocznej reakcji aplikacji na \usun{system} \dodaj{alarm} SOS wykorzystano do niego technologię Firebase Cloud Messaging (FCM).
+	W przypadku znacznego wzrostu liczby użytkowników warstwę serwerową można zmienić na mikroserwisy~\cite{Monolity_vs_mikroserwisy}.
+	
+	Z wykorzystaniem frameworka NestJS udostępniono endpointy w architekturze REST API.
+	Backend integruje się także z mikrokontrolerem ESP32 Wroom, realizuje zadania cykliczne przez Cron oraz wysyła powiadomienia przez Expo Push. Z uwagi na potrzebę bezzwłocznej reakcji aplikacji na alarm SOS wykorzystano do niego technologię Firebase Cloud Messaging (FCM).
 	
 	Za dane odpowiada relacyjna baza danych PostgreSQL 15, z którą komunikacja odbywa się wyłącznie za pośrednictwem narzędzia ORM Prisma.
 	Zastosowanie tej technologii minimalizuje ryzyko wystąpienia podatności typu SQL Injection dzięki automatycznej parametryzacji zapytań oraz wymusza ścisłe typowanie struktur danych na poziomie kompilacji języka TypeScript~\cite{SQL_Injection}.
 	
 	Całość usług serwerowych jest hostowana w środowisku chmurowym Render, co zapewnia szyfrowanie komunikacji protokołem HTTPS.
 	Bezpieczeństwo środowiska jest potwierdzone poprzez certyfikaty i zgodność z normami: ISO 27001, SOC 2 Type 2, GDPR-DPA, HIPAA~\cite{Security_and_Trust_Render}.
-	Potrzeba zmiany środowiska \usun{nastąpi} \dodaj{pojawi się} tylko w przypadku zbyt dużych kosztów serwera przy większej skali zapytań.
+	Potrzeba zmiany środowiska pojawi się tylko w przypadku zbyt dużych kosztów serwera przy większej skali zapytań.
 	
-	\dodaj{Opisane rozwiązania zabezpieczają infrastrukturę i dostęp do bazy danych.}
-	\dodaj{O tym, kto może odczytać dane konkretnego podopiecznego, decydują natomiast mechanizmy autoryzacji omówione w kolejnym podrozdziale.}
+	Opisane rozwiązania zabezpieczają infrastrukturę i dostęp do bazy danych.
+	O tym, kto może odczytać dane konkretnego podopiecznego, decydują natomiast mechanizmy autoryzacji omówione w kolejnym podrozdziale.
 	
 	\subsection{Bezpieczeństwo danych medycznych i mechanizmy autoryzacji}
 	Ze względu na charakter systemu klasy ,,Care-Tech'', przetwarzane informacje, obejmujące dane uwierzytelniające użytkowników, wykazy przyjmowanych leków, dawkowanie, harmonogramy dnia, relacje między kontem opiekuna a konkretnym podopiecznym stanowią dane wrażliwe.
-	\dodaj{Informacje o przyjmowanych lekach i dawkowaniu są danymi dotyczącymi zdrowia, które art.~9 ust.~1 RODO zalicza do szczególnych kategorii danych osobowych~\cite{rodo}.}
+	Informacje o przyjmowanych lekach i dawkowaniu są danymi dotyczącymi zdrowia, które art.~9 ust.~1 RODO zalicza do szczególnych kategorii danych osobowych~\cite{rodo}.
 	Podlegają one szczególnej ochronie. Przy jednoczesnej potrzebie zapewnienia prostego i intuicyjnego mechanizmu uwierzytelniania zdecydowano się na:
 	\begin{itemize}
 	\item \textbf{logowanie za pośrednictwem konta Google} -- wykorzystujące zewnętrznego dostawcę tożsamości w standardzie Google OAuth,
 	\item \textbf{tradycyjne logowanie formularzem} -- oparte na weryfikacji adresu e-mail oraz hasła, które jest przesyłane szyfrowanym połączeniem HTTPS, a przed zapisem w bazie danych poddawane jest hashowaniu z użyciem algorytmu bcrypt.
 	\end{itemize}
 
-	Niezależnie od metody uwierzytelniania, po pomyślnej weryfikacji tożsamości serwer generuje token sesyjny JWT (JSON Web Token), który jest następnie dołączany przez aplikację w nagłówku HTTP \texttt{Authorization} przy każdym kolejnym żądaniu do REST API. Ten mechanizm zapewnia ciągłość sesji, która jest kluczowym elementem, zwłaszcza w przypadku korzystania z aplikacji przez osoby starsze.
-	\dodaj{Osoba starsza loguje się raz i nie musi podawać hasła przy każdej kolejnej czynności w aplikacji.}\uwaga{Jak długo token jest ważny i co dzieje się po jego wygaśnięciu?}
+	Niezależnie od metody uwierzytelniania, po pomyślnej weryfikacji tożsamości serwer generuje token sesyjny JWT (JSON Web Token), który jest następnie dołączany przez aplikację w nagłówku HTTP \texttt{Authorization} przy każdym kolejnym żądaniu do REST API. Ten mechanizm zapewnia ciągłość sesji, która jest kluczowym elementem, zwłaszcza w przypadku korzystania z aplikacji przez osoby starsze. Token nie ma ustawionego czasu wygaśnięcia. Sesja pozostaje aktywna do momentu świadomego wylogowania lub usunięcia danych aplikacji.
 	
-	W projektowanym systemie ważna jest również kontrola dostępu oparta na rolach, rozróżniająca uprawnienia opiekuna oraz seniora. Niezbędne jest również zapewnienie\dodaj{, że dane podopiecznego odczyta wyłącznie powiązany z nim opiekun.} \usun{bezpiecznej komunikacji między konkretnymi podopiecznymi a ich opiekunami.}
-	\dodaj{W tym celu} NestJS Guard weryfikuje ważność JWT, a logika aplikacji dodatkowo sprawdza powiązanie opiekun–podopieczny w PostgreSQL.
+	W projektowanym systemie ważna jest również kontrola dostępu oparta na rolach, rozróżniająca uprawnienia opiekuna oraz seniora. Niezbędne jest również zapewnienie, że dane podopiecznego odczyta wyłącznie powiązany z nim opiekun.
+	W tym celu NestJS Guard weryfikuje ważność JWT, a logika aplikacji dodatkowo sprawdza powiązanie opiekun–podopieczny w PostgreSQL.
 
-	
 	\subsection{Projekt środowiska i scenariuszy testowych}
-	Ze względu na potrzebę dokładnej weryfikacji aplikacji klasy ,,Care-Tech'', podzielono testowanie na poszczególne obszary badań:\uwaga{Znowu wypunktowanie zamiast zdań, tak jak w 3.1.2. Punkty są równoważnikami zdań, drugi zawiera urwane zdanie, a żaden nie odsyła do podrozdziału, w którym dane testy są opisane (3.3, 3.4, 3.5).}
-	\begin{itemize}
-		\item \textbf{testy funkcjonalne} -- weryfikacja poprawności działania kluczowych oraz niezbędnych funkcji aplikacji (zarządzanie lekami, alertami i harmonogramami), procesów uwierzytelniania oraz reguł kontroli dostępu i izolacji danych między rolami opiekuna i seniora,
-		\item \textbf{testy wydajnościowe i obciążeniowe} -- pomiar czasu oraz potencjalnych opóźnień komunikacji End-to-End oraz odpowiedzi interfejsu REST API. Odporność bazy danych PostgreSQL pod wpływem wielu równoczesnych żądań, weryfikacja niezawodności zadań cyklicznych Cron,
-
-		\item \textbf{automatyzacja procesu testowania w środowisku GitHub} --  ochrona gałęzi głównej ,,main'' przed wprowadzeniem przez programistów kodu powodującego błędy. Integracja z GitHub Actions.\uwaga{Automatyzacja nie jest obszarem badań jak dwa poprzednie, tylko sposobem uruchamiania testów.}
-	\end{itemize}
-	Najważniejsze testy automatyczne zostały włączone podczas próby scalenia zmian z gałęzią główną, aby zabezpieczyć opublikowaną aplikację przed potencjalnym wprowadzaniem błędów.\uwaga{Niejasne. Chodzi zapewne o to, że testy uruchamiają się przy każdej próbie scalenia zmian.}
+	Ze względu na potrzebę dokładnej weryfikacji aplikacji klasy ,,Care-Tech'', podzielono testowanie na poszczególne obszary badań.
 	
-	Aby uniknąć kosztów związanych z ograniczeniami zasobów serwera w Render, zdecydowano się na przeprowadzenie pomiarów w środowisku lokalnym odpowiadającym konfiguracji produkcyjnej, mając na uwadze, że hosting Render może mieć inne charakterystyki wydajnościowe.\uwaga{To istotne ograniczenie. Trzeba napisać, jak wpływa na wnioski z pomiarów w 3.4.} Środowisko testowe przygotowano lokalnie z wykorzystaniem Dockera oraz narzędzia docker-compose. Zdefiniowanie w pliku konfiguracyjnym odizolowanych kontenerów dla backendu oraz bazy danych PostgreSQL 15 pozwoli na wierne odwzorowanie technologii.\uwaga{Czas przyszły wśród zdań w czasie przeszłym. Co znaczy ,,odwzorowanie technologii''?} Umożliwia również szybkie usuwanie zbędnych danych ze środowiska oraz zwiększa prawdopodobieństwo identycznego działania systemu po wdrożeniu go do środowiska produkcyjnego~\cite{Docker_a_testowanie}.
+	\textbf{Testy funkcjonalne} (sekcja~\ref{sec:testy_funkcjonalne}), które są odpowiedzialne za weryfikacje poprawności działania kluczowych oraz niezbędnych funkcji aplikacji (zarządzanie lekami, alertami i harmonogramami) oraz procesy uwierzytelniania, reguły kontroli dostępu i izolacje danych między rolami opiekuna, a podopiecznego,
+		
+	\textbf{Testy wydajnościowe i obciążeniowe} (sekcja~\ref{sec:testy_wydajnościowe_i_obciążeniowe}) zwracające pomiar czasu oraz potencjalne opóźnienia komunikacji End-to-End oraz odpowiedzi interfejsu REST API. Analizują odporność bazy danych PostgreSQL pod wpływem wielu równoczesnych żądań, weryfikacja niezawodności zadań cyklicznych Cron,
+
+
+	Aby dopilnować, że żadne krytyczne błędy nie trafią do aplikację po zmianach wprowadzonych przez programistów wprowadzono integracje testów z główną gałęzią "main" wykorzystując technologie \textbf{GitHub Actions}. Testy uruchamiają się przy każdej próbie scalenia zmian.
+	
+	
+	Aby uniknąć kosztów związanych z ograniczeniami zasobów serwera w Render, zdecydowano się na przeprowadzenie pomiarów w środowisku lokalnym odpowiadającym konfiguracji produkcyjnej, mając na uwadze, że hosting Render może mieć inne charakterystyki wydajnościowe. Środowisko testowe przygotowano lokalnie z wykorzystaniem Dockera oraz narzędzia docker-compose. Zdefiniowanie w pliku konfiguracyjnym odizolowanych kontenerów dla backendu oraz bazy danych PostgreSQL 15, dzięki czemu testy obciążeniowe uruchamiano na tym samym stosie technologicznym (NestJS + PostgreSQL) co w wdrożeniu, przy nałożonych limitach zasobów zbliżonych do darmowej instancji Render (0,5 vCPU, 512 MB RAM). Ten sposób testów umożliwił również szybkie usuwanie zbędnych danych ze środowiska oraz zwiększył prawdopodobieństwo identycznego działania systemu po wdrożeniu go do środowiska produkcyjnego~\cite{Docker_a_testowanie}.
 	\section{Testy funkcjonalne}
+	\label{sec:testy_funkcjonalne}
 	\subsection{Dobre praktyki i strategia}
-	\begin{figure}[H]
-		\centering
-		% TODO: ścieżka D:/app/test-pyramid działa tylko na komputerze autora; plik rysunku trzeba dodać do repozytorium i wskazać ścieżką względną.
-		\includegraphics[width=0.9\linewidth]{D:/app/test-pyramid}
-		\caption[Piramida testowa]{Opracowana przez homeoffice.gov.uk}
-		\label{fig:test-pyramid}
-	\end{figure}
-	Piramida testów inżynierii oprogramowania to strategiczny model, który kładzie nacisk na zoptymalizowane podejście do testowania na różnych poziomach~\cite{Piramida_testowa}.\uwaga{Rysunek i tabela 3.1 nie są przywołane w tekście, a podpis rysunku nie mówi, co on przedstawia. Plik rysunku jest wczytywany z dysku autora i trzeba go dodać do repozytorium.} Każda warstwa symbolizuje inny rodzaj testów i sugeruje, w jakich obszarach powinno być ich najwięcej. Model ten stanowi jednak tylko punkt odniesienia, który należy dopasować do specyfiki oraz wymagań danego projektu.\uwaga{Nie napisano, jak model dopasowano do projektu bApka, na przykład ile testów jest na każdym poziomie.}
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.9\linewidth]{test-pyramid.png}
+	\caption[Piramida testowa]{Piramida testowa - opracowana przez homeoffice.gov.uk}
+	\label{fig:test-pyramid}
+\end{figure}
+	Piramida testów inżynierii oprogramowania to strategiczny model, który kładzie nacisk na zoptymalizowane podejście do testowania na różnych poziomach~\cite{Piramida_testowa}. Każda warstwa symbolizuje inny rodzaj testów i sugeruje, w jakich obszarach powinno być ich najwięcej. Model ten stanowi jednak tylko punkt odniesienia, który należy dopasować do specyfiki oraz wymagań danego projektu.
 	
 	\begin{itemize}
 		\item Testy jednostkowe (niższego rzędu) -- powinny być szybkie do napisania i mają sprawdzać najmniejsze możliwe obszary aplikacji. Zapewniają programistom natychmiastową informację zwrotną o ewentualnych defektach w izolowanych fragmentach kodu.
@@ -233,9 +212,16 @@
 		\item Testy komponentów -- sprawdzają, czy dany odizolowany moduł działa jako całość.  
 		\item testy integracji komponentów  -- pozwalają upewnić się, czy moduły wewnątrz jednej aplikacji poprawnie się ze sobą komunikują.
 		\item Testy integracyjne -- weryfikują współpracę z rzeczywistymi elementami infrastruktury zewnętrznej, takimi jak baza danych czy zewnętrzni dostawcy usług.
-		\item Testy End-to-End -- najdłuższe i najbardziej skomplikowane testy obejmujące pełne scenariusze poruszania się po aplikacji przez użytkownika.\uwaga{Lista ma sześć poziomów, a tabela 3.1 cztery.}
+		\item Testy End-to-End -- najdłuższe i najbardziej skomplikowane testy obejmujące pełne scenariusze poruszania się po aplikacji przez użytkownika.
 	\end{itemize}
 	
+	W aplikacji zastosowano:
+	61 testów jednostkowych,
+	15 testów kontraktowych,
+	8 testów komponentów,
+	6 testów integracji komponentów,
+	3 testy integracyjne i
+	2 testy end-to-end.
 \begin{table}[htbp]
 	\centering
 	\caption{Porównanie poziomów piramidy testów pod kątem izolacji warstw architektury aplikacji NestJS.}
@@ -257,7 +243,7 @@
 \end{table}
 			
 	\subsection{Testy jednostkowe logiki biznesowej i reguł dostępu}
-	Ze względu na liczbę planowanych testów zdecydowano się na ich podział na kategorie i odrębne pliki źródłowe.\uwaga{Ile jest testów? Warto od razu wymienić kategorie A--H, żeby czytelnik znał układ podrozdziału.} 
+	Ze względu na liczbę planowanych testów zdecydowano się na ich podział na kategorie od A do H i odrębne pliki źródłowe.
 	
 	Testy jednostkowe izolują logikę od I/O; aktorzy i zasoby są reprezentowane identyfikatorami oraz stubami Prisma; weryfikacja na żywym PostgreSQL należy do warstwy testów integracyjnych / E2E. Zapewnia to większą prędkość oraz izoluje zewnętrzne przyczyny błędów w danym module. W tym celu powstał plik \texttt{prisma.mock.ts} odwzorujący fragment API klienta Prisma używany w backendzie.
 	
@@ -267,7 +253,7 @@
 	\subsubsection{Reguły dostępu i ochrona przed IDOR}
 	IDOR, czyli Insecure Direct Object References, to rodzaj ataku, w którym atakujący wykorzystuje bezpośrednie odwołanie do obiektu, co może prowadzić do uzyskania dostępu do danych, gdzie nie powinien mieć uprawnień~\cite{IDOR}.
 		
-	Reguły zawarte w kategorii A służą weryfikacji, czy aplikacja poprawnie przydziela dostęp do danych konkretnym osobom. Są weryfikowane jako pierwsze, ponieważ IDOR jest jedną z najniebezpieczniejszych podatności dla bezpieczeństwa danych.\uwaga{Potrzebne źródło, na przykład zestawienie OWASP Top 10.}
+	Reguły zawarte w kategorii A służą weryfikacji, czy aplikacja poprawnie przydziela dostęp do danych konkretnym osobom. Są weryfikowane jako pierwsze, ponieważ IDOR jest jedną z najniebezpieczniejszych podatności dla bezpieczeństwa danych.~\cite{IDOR_Zagrozenie}
 	
 	Podczas pisania reguł uwzględniono inny dostęp do danych w przypadku seniorów z opiekunem oraz seniorów samodzielnych. Weryfikacja objęła zarówno dostęp do zasobów własnych, jak i zasobów innych użytkowników aplikacji.
 	Wszystkie testy z tej kategorii są zawarte w pliku \texttt{category-a-access-rules.spec.ts}.
@@ -278,7 +264,7 @@
 	\noindent\begin{minipage}{\linewidth}
 	\begin{lstlisting}[caption={Implementacja A-02 weryfikującego reguły dostępu i ochronę przed podatnością IDOR. Źródło: opracowanie własne.}, label={lst:test-access}]
 describe('A-02 paired caretaker', () => {
-	it('allows caretaker with isPaired=true to access dependent data', async () => {
+	it('allows caretaker with isPaired=true to access data', async () => {
 		prisma.connection.findFirst.mockResolvedValue({ id: 'c1' });
 				
 		await expect(
@@ -301,11 +287,9 @@ describe('A-02 paired caretaker', () => {
 	
 	
 	\subsubsection{Tożsamość i ograniczenia mechanizmów uwierzytelniania}
-	Testy z kategorii B obejmują bezpieczeństwo logowania i rejestracji. Walidacja sprawdza, czy przesłane informacje są akceptowalne i dokładne, natomiast weryfikacja potwierdza tożsamość użytkownika na podstawie zwalidowanych dokumentów~\cite{Walidacja_a_Wefikacja}.\uwaga{Czy w aplikacji są jakieś dokumenty? Chyba ich nie ma.} Testy obejmują obydwa te zagadnienia.
+	Testy z kategorii B obejmują bezpieczeństwo logowania i rejestracji. Walidacja sprawdza, czy przesłane informacje są akceptowalne i dokładne, natomiast weryfikacja potwierdza tożsamość użytkownika na podstawie zwalidowanych haseł użytkowników~\cite{Walidacja_a_Wefikacja}. Testy obejmują obydwa te zagadnienia.
 	
-	Walidacja dotyczy normalizacji adresu e-mail, odrzucania formatów
-	wrogich lub spoofujących takich jak znaki kontrolne, CRLF, homoglify Unicode
-	oraz granic długości hasła zgodnych z ograniczeniami bcrypt.
+	Walidacja dotyczy normalizacji adresu e-mail, odrzucania formatów wrogich lub spoofujących takich jak znaki kontrolne, CRLF, homoglify Unicode oraz granic długości hasła zgodnych z ograniczeniami bcrypt.
 	
 	Kategoria obejmuje analizę poprawności hasła, rejestrację z ochroną przed duplikatem konta, a także logowanie Google
 	przy braku lub niezweryfikowanym e-mailu.
@@ -409,7 +393,7 @@ describe('A-02 paired caretaker', () => {
 		
 	\end{enumerate}
 	\section{Testy wydajnościowe i obciążeniowe}
-	
+	\label{sec:testy_wydajnościowe_i_obciążeniowe}
 	\subsection{Testy obciążeniowe interfejsu API i zapytań bazodanowych}
 	
 	\subsection{Badanie niezawodności zadań cyklicznych (NestJS Cron)}
