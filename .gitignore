@@ -1,0 +1,22 @@
+# Pliki pomocnicze LaTeX-a (powstają przy każdej kompilacji, nie trzymamy ich w repozytorium)
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.idx
+*.ilg
+*.ind
+*.lof
+*.log
+*.lol
+*.lot
+*.out
+*.run.xml
+*.synctex.gz
+*.toc
+
+# Pliki systemowe i edytorów
+.DS_Store
+Thumbs.db

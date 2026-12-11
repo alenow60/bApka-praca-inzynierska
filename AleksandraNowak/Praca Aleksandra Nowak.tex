@@ -7,8 +7,8 @@
 
 \firstAuthor{Aleksandra Nowak}
 \firstAlbum{490084}
-\titlePL{Projekt i implementacja systemu powiadomień oraz integracji z urządzeniem IoT}
-\titleEN{Design and implementation of a notification system and IoT device integration}
+\titlePL{Bapka -- system wspierający opiekę nad seniorami}
+\titleEN{Bapka -- a system to support the care of older adults}
 \type{inżynierska}
 \faculty{WMiI}
 \field{informatyka}
@@ -25,7 +25,7 @@
 	
 	\tableofcontents
 	
-	\chapter{[Tytuł pierwszego rozdziału]}
+	\chapter{Projekt, implementacja i ocena użyteczności interfejsu aplikacji mobilnej dla seniorów}
 	
 	\chapter{Projekt i implementacja systemu powiadomień oraz integracji z urządzeniem IoT}
 	
@@ -102,6 +102,23 @@
 	Oba zagadnienia omówiono w kolejnych podrozdziałach.
 	
 	\subsection{Ograniczenia systemu Android i wymagania bezpieczeństwa}
+	{\color{blue}\small
+	\noindent\textbf{Uwagi do podrozdziału}
+	\begin{enumerate}
+		\item Podrozdział powinien rozwijać zakończenie 2.1.1, czyli pokazać, które wymagania są zagrożone przez które ograniczenia Androida.
+		Teraz ograniczenia są wyliczone osobno, bez odniesienia do wymagań.
+		Przykład: usypianie aplikacji i nakładki producentów zagrażają limitowi 5 sekund dla alarmu SOS, a restrykcje zablokowanego ekranu zagrażają komunikatowi pełnoekranowemu.
+		\item Na końcu potrzebny jest wniosek: jakie warunki musi spełnić technologia powiadomień, żeby mimo tych ograniczeń spełnić wymagania.
+		Taki wniosek będzie przejściem do analizy technologii w 2.1.3.
+		\item Wypunktowania zamienić na ciągły tekst, tak jak w 2.1.1.
+		Krótka lista może zostać na końcu jako podsumowanie.
+		\item Przy RODO wskazać, że chodzi o dane dotyczące zdrowia, i napisać, co z tego wynika dla samych powiadomień.
+		Na przykład: jaka treść może być widoczna na zablokowanym ekranie.
+		\item Język: ,,Uzasadnione jest to oszczędzaniem'' zamienić na ,,Wynika to z potrzeby oszczędzania''.
+		Sformułowanie ,,uprawnienia na wysyłanie powiadomień od użytkownika'' jest dwuznaczne.
+		Zamiast ,,rozporządzeniem RODO'' wystarczy ,,RODO''.
+		Ujednolicić nazwy z 2.1.1: ,,alarm SOS'' zamiast ,,alert SOS'' oraz jedno określenie serwera zamiast ,,backend'' i ,,warstwa serwerowa'' na zmianę.
+	\end{enumerate}}
 	
 	Współczesne systemy mobilne nakładają szereg restrykcji na aplikacje działające w tle. Wynika to z potrzeby oszczędzania energii i utrzymania wydajności urządzenia. W aplikacji bApka ograniczenia te stanowią wyzwanie, ponieważ powiadomienia o leku czy alarm SOS muszą działać niezawodnie na różnych urządzeniach.
 	
@@ -119,6 +136,10 @@
 		
 		
 	\subsection{Analiza technologii powiadomień mobilnych i komunikacji IoT}
+	{\color{blue}\small\noindent\textbf{Uwaga:}
+	Podrozdział trzeba przepisać zgodnie z wcześniejszymi uwagami.
+	Warto zawsze zastanowić się, co dany rozdział lub podrozdział ma pokazywać.
+	\par}
 	
 	Dobór odpowiedniej technologii wynika z warunków określonych w podrozdziale 2.1.2. Pośród głównych podejść do dostarczania powiadomień mobilnych utrzymywanie stałego połączenia po stronie klienta zapewnia niskie opóźnienia, ale zużywa dużo energii i może zostać przerwane przez system w trybie uśpienia. Z kolei cykliczne odpytywanie serwera przez aplikację również nadmiernie obciąża baterię i może zostać zablokowane przez system. To uniemożliwiałoby spełnienie wymagania 5 sekund dla alarmu SOS. Z tego powodu jedynym rozwiązaniem spełniającym założone wymagania są systemowe usługi powiadomień, takie jak Firebase Cloud Messaging, które zużywają mniej zasobów i dostarczają komunikaty także przy uśpionej aplikacji~\cite{fcm}.
 	
