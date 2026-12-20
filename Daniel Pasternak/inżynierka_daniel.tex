@@ -394,24 +394,92 @@ describe('A-02 paired caretaker', () => {
 	\end{enumerate}
 	\section{Testy wydajnościowe i obciążeniowe}
 	\label{sec:testy_wydajnościowe_i_obciążeniowe}
+	Testy wydajnościowe i obciążeniowe niosą za sobą różne cele. Testy wydajnościowe sprawdzają działanie aplikacji w normalnych warunkach użytkowania, określając punkty wymagające optymalizacji w celu zapewnienia działania zgodnego z oczekiwaniami. Testy obciążeniowe natomiast skupiają się na warunkach ekstremalnych, podczas występowania maksymalnego przewidywanego obciążenia. Dzięki ich przeprowadzeniu można sprawdzić reakcję aplikacji na nagły wzrost liczby użytkowników czy zapytań oraz zidentyfikować punkty mogące skutkować w takich sytuacjach.
 	\subsection{Testy obciążeniowe interfejsu API i zapytań bazodanowych}
+	Sprawdzono jak API i baza danych zachowują się przy trudniejszych żądaniach. Testy przeprowadzono lokalnie, aby uniknąć kosztów i ograniczeń hostingu Render. Przygotowano w Dockerze odizolowane kontenery backendu NestJS oraz PostgreSQL 15 z limitami zasobów zbliżonymi do darmowej wersji Render (0,5 vCPU i 512 MB RAM). ~\cite{Render_cennik}. Mimo dokładnego odwzorowania wyniki mogą się delikatnie różnić ze względu na brak cold start z platformy Render i inny hypervisor.
+	
+	Przed rozpoczęciem pomiaru zasilono bazę większą liczbą rekordów i wygenerowano równoległe żądania HTTP. W Teście L-01 sprawdzono, czy API szybko zwraca listę harmonogramów, gdy podopieczny ma 200 wpisów w bazie. Wykonano 100 zapytań naraz po 20 równolegle. W l-02 sprawdzono statystyki dawek przy 500 wpisach historii w bazie. 100 zapytań jednocześnie przy 20 przesłanych równolegle. W przeprowadzonym pomiarze oba scenariusze zakończyły się bez błędów. Czas L-01 wynosił 8288ms, a L-02 73016ms.
 	
 	\subsection{Badanie niezawodności zadań cyklicznych (NestJS Cron)}
+	Cron jest usługą działającą w tle, która cyklicznie sprawdza zaplanowane zadania i uruchamia je, gdy czas wykonania się zgadza. Musimy brać pod uwagę ogromną liczbę zapytań jednocześnie, ponieważ ta technologia odpowiada za harmonogram, dawkowanie i potwierdzanie przyjęcia leku. Test CR-01 przyjmuje 1000 wpisów jednocześnie ze statusem leku "PENDING". Symultanicznie wszystkie te wiersze zostają zmienione na status "MISSED". Corn potrzebował na ten test dokładnie 7,1s co potwierdza, że zadania cykliczne są domykane w odpowiednim czasie mimo dużego wolumentu.
 	
 	\subsection{Pomiar opóźnień krytycznych (SOS)}
-
+	Powiadomienia krytyczne SOS są obsługiwane przez zewnętrzną usługę Firebase FCM (Firebase Cloud Messaging). Firebase to platforma chmurowa oferująca gotowe usługi dla aplikacji mobilnych i webowych. a FCM służy do przesyłania powiadomień push na urządzenia mobilne. Zdecydowano się na nią w aplikacji ze względu na potrzebę odizolowania logiki systemu SOS od innych powiadomień oraz zwiększoną szanse na wybudzenie telefonu. Powiadomienia FCM mają wysoki priorytet, więc są w stanie wybudzić telefon opiekuna nawet przy trybie uśpienia aplikacji i niskim oszczędzaniu energii. ~\cite{Firebase}
+	
+	Gdy podopieczny uruchomi alarm SOS backend zapisuje zdarzenie w bazie Postgres. Szukamy sparowanych opiekunów i ich tokeny. Następnie przekazujemy dane usłudze FCM, która przesyła powiadomienie opiekunowi. Jeśli Firebase zwróci brak wysyłki lub jest wyłączony to próbujemy przekazać wiadomość poprzez expo push.
+	
+ 	W teście obciążeniowym S-01 ścieżki SOS mierzono czas obsługi żądania przez backend oraz trwały zapis zdarzenia w bazie danych. Weryfikacji nie kierowano na samą usługę Firebase Cloud Messaging, ponieważ dostawa powiadomienia zależy od infrastruktury Google i urządzenia opiekuna, a nie od działania serwera aplikacji. Obciążanie zewnętrznego kanału push nie pozwalałoby rzetelnie ocenić wydajności własnego API. Dostawę na urządzenie weryfikowano ręcznie, poza testem obciążeniowym. Alternatywę Expo push sprawdzono już w teście F-02.
+ 	
+ 	Ponownie ograniczono backend, aby przypominał ograniczenia darmowego systemu Render. Przy 200 żądaniach każde zakończyło się sukcesem, a czas odpowiedzi wyniósł średnio 1,5s.
 	\section{Automatyzacja procesu testowania w środowisku GitHub}
-	
+	Osoba odpowiedzialna za aktualizacje aplikacji na sklep play nie może martwić się, że wprowadzone przez programistów zmiany na gałęzi głównej "main" posiadają błędy krytyczne. Ujednolicono system testów tak, aby błąd programistów nie zniszczył funkcjonowania już opublikowanej aplikacji. Z tego powodu posłużono się usługą Git Actions powstałej do automatyzacji zarządzania repozytorium github.
 	\subsection{Architektura potoku ciągłej integracji (GitHub Actions)}
+	Fail-fast to proces w którym jak najszybciej zbieramy informacje zwrotne o błędach i brakach. Zależy nam, aby szybsze i mniejsze testy były sprawdzane na samym początku, aby wykryć błąd w podstawie. Dlatego kolejność sprawdzania testów zrobiono stosując się to wcześniej wspomnianej piramidy testów. Sprawia to, że lekkie testy badające mniejsze obszary zastaną zweryfikowane priorytetowo. Pozwala to zachować przejrzystość testów, ułatwia programistą znalezienie przyczyny oraz przyspiesza proces. ~\cite{FailFast}
 	
+	Wszystkie testy można lokalnie uruchomić poprzez \textbf{npm test}. Zwracana jest rozbudowana tabela z wynikiem, czasem wykonania testów oraz ścieżką do pliku z testem. Na testy obciążeniowe nałożono racjonalny maksymalny czas wykonania testów. 
 	\subsection{Konfiguracja izolowanego środowiska bazodanowego w potoku CI}
-	
+	Podczas testów korzystano z lokalnego środowiska docker. Jednak z powodu potrzeby automatycznego uruchamiania testów z poziomu git, skonfigurowano potok CI. CI to automatyzacja drogi kodu od commita na serwer. Ciągła integracja automatycznie buduje i testuje kod po każdej zmianie, a ciągłe dostarczanie lub wdrażanie przygotowuje go do wydania albo wdraża na produkcję. ~\cite{CI}. W tym celu uruchamiamy gotową i czystą baze PostgreSQL w wykonujemy migrajce prisma.
 	\subsection{Kontrola pokrycia kodu (Code Coverage) i ochrona gałęzi głównej}
-
+	Przy każdej próbuje przesłania nowego kodu na główną gałąź uruchamiane są wszystkie utworzone testy. Sama informacja o poprawnym zakończeniu testów automatycznych nie gwarantuje, że weryfikacją objęto wszystkie kluczowe ścieżki logiczne systemu. W celu obiektywnej oceny stopnia przetestowania warstwy serwerowej w potoku ciągłej integracji uruchomiono mechanizm analizy pokrycia kodu wbudowany w framework Jest (flaga --coverage). Obejmie ona 4 metryki:
+	\begin{enumerate}
+		\item Lines (linie) - Sprawdza czy dana linia kodu została wykonana,
+		\item Statements (instrukcje) - odsetek instrukcji języka; jedna linia może zawierać więcej niż jedną instrukcję,
+		\item Functions (funkcje) - odsetek funkcji wywołanych przynajmniej raz,
+		\item Branches (gałęzie) - odsetek ścieżek decyzji (if/else, operator warunkowy, ||, switch), które zostały przejście w trakcie testów.
+	\end{enumerate}
+	
+	Pomiar nie obejmuje całego repozytorium. Dla backendu wliczany jest kod produkcyjny z katalogu \textbf{backend/src}, z wyłączeniem plików testowych \textbf{*.spec.ts} oraz pliku startowego \textbf{mian.ts}. Dla frontendu wliczane są helpery z \textbf{utils}, moduł \textbf{i18n} oraz \textbf{constants/notificationSounds.ts}. Ścieżki użytkownika, współpraca z bazą PostgreSQL oraz wymagania niefunkcjonalne są sprawdzane osobno: testami integracyjnymi, E2E i NFR.
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.7\linewidth]{coverage}
+		\caption{}
+		\label{fig:coverage}
+		\caption[Code coverage]{Code coverage - opracowanie własne na podstawie wyniku kodu}
+	\end{figure}
+	
+	Na każdą z tych metryk został ustawiony obowiązkowy próg procentowy do spełnienia bez którego nie da się wrzucić zmian na główną gałąź aplikacji. Sprawia to, że kwestia testów nie zostanie zaniedbana wraz z rozwojem aplikacji.
+	\begin{table}[htbp]
+		\centering
+		\caption{Wyniki pokrycia kodu oraz progi egzekwowane w potoku CI}
+		\label{tab:coverage}
+		\begin{tabular}{lcccc}
+			\hline
+			Warstwa & Linie & Instrukcje & Funkcje & Gałęzie \\
+			\hline
+			Backend --- wynik & 72,33\% & 71,27\% & 67,59\% & 59,46\% \\
+			Backend --- próg  & 70\%    & 68\%    & 65\%    & 55\%    \\
+			Frontend --- wynik & 49,51\% & 47,83\% & 50,80\% & 39,81\% \\
+			Frontend --- próg  & 47\%    & 45\%    & 48\%    & 37\%    \\
+			\hline
+		\end{tabular}
+	\end{table}
+	
 	\section{Podsumowanie i analiza wyników badań}
-	
+	Pisząc testy do aplikacji nie da się dostać gwarancji, że jest ich wystarczająco. Ilość i typ testów zależy tylko od umiejętności osób, które je piszą. Testy aplikacji zostały przeprowadzone według zalecanych metryk oraz zautomatyzowane. Pamiętać należy o regularnym aktualizowaniu i dodawaniu nowych wraz z rozwojem aplikacji.
 	\subsection{Zestawienie zbiorcze wyników i wykrytych defektów}
+	Na dzień 20.12.2026 wszystkie 99 testów kompiluje się poprawnie. Wiele z nich pomogło wykryć niedociągnięcia aplikacji zarówno podczas pisania ich jak i podczas wdrażania zmian na serwer. Przykładowo system walidacji logowania okazał się zbyt rygorystyczny i nie dopuszczał legalnie działających i niestanowiących zagrożenia maili. Dodatkowo wykryto błąd podwójnego usuwania leków w apteczki w przypadku szybkiego wielokrotnego kliknięcia.
 	
+	\begin{table}[htbp]
+		\centering
+		\caption{Liczba przypadków testowych według warstwy}
+		\label{tab:test-layers}
+		\begin{tabular}{lcc}
+			\hline
+			Warstwa & Liczba & Wynik \\
+			\hline
+			Jednostkowe (A--H) & 61 & PASS \\
+			Kontrakt REST (R) & 15 & PASS \\
+			Komponentowe (K) & 8 & PASS \\
+			Integracja komponentów (CI) & 6 & PASS \\
+			Integracja PostgreSQL (PG) & 3 & PASS \\
+			E2E (E) & 2 & PASS \\
+			NFR (L, CR, S) & 4 & PASS \\
+			\hline
+			Razem & 99 & PASS \\
+			\hline
+		\end{tabular}
+	\end{table}
 	\subsection{Ocena spełnienia wymagań i kierunki dalszego rozwoju}
 	
 	
