@@ -1,0 +1,354 @@
+\newpage
+\section{Katalog testów}
+	\begin{table}[htbp]
+		\centering
+		\caption{Liczba przypadków testowych według warstwy}
+		\label{tab:test-layers}
+		\begin{tabular}{lcc}
+			\toprule
+			Warstwa & Liczba & Wynik \\
+			\midrule
+			Jednostkowe (A--H) & 61 & PASS \\
+			Kontrakt REST (R) & 15 & PASS \\
+			Komponentowe (K) & 8 & PASS \\
+			Integracja komponentów (CI) & 6 & PASS \\
+			Integracja PostgreSQL (PG) & 3 & PASS \\
+			E2E (E) & 2 & PASS \\
+			NFR (L, CR, S) & 4 & PASS \\
+			\midrule
+			Razem & 99 & PASS \\
+			\bottomrule
+		\end{tabular}
+	\end{table}
+	
+	\begin{table}[htbp]
+		\centering
+		\caption{Podział przypadków jednostkowych A--H}
+		\label{tab:unit-ah}
+		\begin{tabular}{llcc}
+			\toprule
+			Kategoria & Zakres & Liczba & Wynik \\
+			\midrule
+			A -- reguły dostępu / IDOR & A-01--A-12 & 12 & PASS \\
+			B -- uwierzytelnianie & B-01--B-10 & 10 & PASS \\
+			C -- harmonogramy i dawki & C-01--C-16 & 16 & PASS \\
+			D -- magazyn lekowy & D-01--D-05 & 5 & PASS \\
+			E -- parowanie PIN & E-01--E-03 & 3 & PASS \\
+			F -- powiadomienia i cron & F-01--F-05 & 5 & PASS \\
+			G -- bramki frontendu & G-01--G-05 & 5 & PASS \\
+			H -- interakcje seniora & H-01--H-05 & 5 & PASS \\
+			\midrule
+			Razem A--H &  & 61 & PASS \\
+			\bottomrule
+		\end{tabular}
+	\end{table}
+	
+	\section*{A -- reguły dostępu i ochrona przed IDOR}
+	
+	\begin{longtable}{>{\raggedright\arraybackslash}p{1.6cm}>{\raggedright\arraybackslash}p{14.2cm}}
+		\caption{Przypadki A-01--A-12} \label{tab:kat-a} \\
+		\toprule
+		ID & Co sprawdza \\
+		\midrule
+		\endfirsthead
+		\toprule
+		ID & Co sprawdza \\
+		\midrule
+		\endhead
+		A-01 & Właściciel ma dostęp do własnego \texttt{userId} bez sprawdzania relacji parowania. \\
+		A-02 & Sparowany opiekun ma dostęp do danych podopiecznego. \\
+		A-03 & Obcy opiekun bez parowania dostaje odmowę dostępu (ochrona przed IDOR). \\
+		A-04 & Użytkownik HYBRID ma dostęp tylko do własnych danych, nie do cudzego konta. \\
+		A-05 & Odwołanie do nieistniejącego harmonogramu kończy się błędem braku zasobu. \\
+		A-06 & Obcy użytkownik nie dostaje dostępu do cudzego harmonogramu, a sparowany opiekun tak. \\
+		A-07 & Odwołanie do nieistniejącej pozycji magazynu kończy się błędem braku zasobu. \\
+		A-08 & Obcy użytkownik nie dostaje dostępu do cudzego magazynu, a sparowany opiekun tak. \\
+		A-09 & Ustawienia seniora może zmienić tylko sparowany opiekun i tylko dla roli DEPENDENT. \\
+		A-10 & Rozłączenie pary i usunięcie konta podopiecznego są dozwolone wyłącznie sparowanemu opiekunowi. \\
+		A-11 & Listy historii SOS, nastroju i pomiarów zawsze przechodzą przez kontrolę dostępu. \\
+		A-12 & Token JWT użytkownika usuniętego z bazy jest odrzucany, a istniejący użytkownik jest akceptowany. \\
+		\bottomrule
+	\end{longtable}
+	
+	\section*{B -- uwierzytelnianie i tożsamość}
+	
+	\begin{longtable}{>{\raggedright\arraybackslash}p{1.6cm}>{\raggedright\arraybackslash}p{14.2cm}}
+		\caption{Przypadki B-01--B-10} \label{tab:kat-b} \\
+		\toprule
+		ID & Co sprawdza \\
+		\midrule
+		\endfirsthead
+		\toprule
+		ID & Co sprawdza \\
+		\midrule
+		\endhead
+		B-01 & Adres e-mail jest normalizowany przed rejestracją i logowaniem. \\
+		B-02 & Wrogie lub źle zbudowane adresy e-mail są odrzucane. \\
+		B-03 & Hasło musi mieścić się w ustalonych granicach długości. \\
+		B-04 & Rejestracja na zajęty e-mail kończy się błędem biznesowym, a nie awarią bazy. \\
+		B-05 & Konto bez podanej roli dostaje domyślnie rolę DEPENDENT. \\
+		B-06 & Logowanie z błędnym hasłem jest odrzucane. \\
+		B-07 & Poprawne logowanie zwraca token JWT. \\
+		B-08 & Logowanie Google bez zweryfikowanego adresu e-mail jest odrzucane. \\
+		B-09 & Endpointy logowania i rejestracji mają limit liczby prób. \\
+		B-10 & Brak sekretu JWT zatrzymuje start aplikacji zamiast działać z niebezpieczną wartością domyślną. \\
+		\bottomrule
+	\end{longtable}
+	
+	\section*{C -- harmonogramy i dawki}
+	
+	\begin{longtable}{>{\raggedright\arraybackslash}p{1.6cm}>{\raggedright\arraybackslash}p{14.2cm}}
+		\caption{Przypadki C-01--C-16} \label{tab:kat-c} \\
+		\toprule
+		ID & Co sprawdza \\
+		\midrule
+		\endfirsthead
+		\toprule
+		ID & Co sprawdza \\
+		\midrule
+		\endhead
+		C-01 & Harmonogram jednorazowy obowiązuje wyłącznie w dniu rozpoczęcia. \\
+		C-02 & Harmonogram regularny obowiązuje tylko w wybranych dniach tygodnia. \\
+		C-03 & Harmonogram tymczasowy obowiązuje wyłącznie w zadanym zakresie dat. \\
+		C-04 & Backend i frontend stosują tę samą regułę obowiązywania harmonogramu w danym dniu. \\
+		C-05 & Potwierdzenie dawki w oknie $\pm 5$ minut od planowanej godziny zapisuje status TAKEN. \\
+		C-06 & Potwierdzenie dawki po oknie czasowym zapisuje status LATE. \\
+		C-07 & Oznaczenie dawki jako MISSED z API nie zużywa zapasu leku. \\
+		C-08 & Ponowne potwierdzenie aktualizuje istniejący wpis PENDING zamiast tworzyć duplikat. \\
+		C-09 & Gdy na dany dzień nie ma jeszcze wpisu dawki, potwierdzenie tworzy nowy log. \\
+		C-10 & Granice dnia kalendarzowego są liczone w strefie Europe/Warsaw. \\
+		C-11 & Godzina dawki jest normalizowana do formatu HH:mm, a wartości niepoprawne są odrzucane. \\
+		C-12 & Procent realizacji dawek wynosi 0 przy braku planu i jest zaokrąglany w pozostałych przypadkach. \\
+		C-13 & Status dnia jest klasyfikowany jako perfect, late, missed, pending albo empty. \\
+		C-14 & Slot po terminie bez wpisu w logu jest w statystykach liczony jako MISSED. \\
+		C-15 & Utworzenie harmonogramu wymaga dostępu do użytkownika i przy sukcesie zapisuje wartości domyślne. \\
+		C-16 & Usunięcie harmonogramu najpierw kasuje powiązane logi dawek. \\
+		\bottomrule
+	\end{longtable}
+	
+	\section*{D -- magazyn lekowy}
+	
+	\begin{longtable}{>{\raggedright\arraybackslash}p{1.6cm}>{\raggedright\arraybackslash}p{14.2cm}}
+		\caption{Przypadki D-01--D-05} \label{tab:kat-d} \\
+		\toprule
+		ID & Co sprawdza \\
+		\midrule
+		\endfirsthead
+		\toprule
+		ID & Co sprawdza \\
+		\midrule
+		\endhead
+		D-01 & Tylko pozycje typu MEDICATION są traktowane jako zapas tabletek. \\
+		D-02 & Liczba dni do wyczerpania zapasu jest liczona z dawek w harmonogramach cyklicznych. \\
+		D-03 & Pierwsze potwierdzenie TAKEN odejmuje tabletki z magazynu. \\
+		D-04 & Drugie potwierdzenie tej samej dawki nie odejmuje zapasu ponownie. \\
+		D-05 & Oznaczenie dawki jako MISSED nie zmniejsza stanu magazynu. \\
+		\bottomrule
+	\end{longtable}
+	
+	\section*{E -- parowanie kodem PIN}
+	
+	\begin{longtable}{>{\raggedright\arraybackslash}p{1.6cm}>{\raggedright\arraybackslash}p{14.2cm}}
+		\caption{Przypadki E-01--E-03} \label{tab:kat-e} \\
+		\toprule
+		ID & Co sprawdza \\
+		\midrule
+		\endfirsthead
+		\toprule
+		ID & Co sprawdza \\
+		\midrule
+		\endhead
+		E-01 & Kod PIN może sparować wyłącznie konto o roli DEPENDENT. \\
+		E-02 & Nieistniejący albo już zużyty PIN nie łączy kont. \\
+		E-03 & Poprawne parowanie ustawia relację jako sparowaną i czyści PIN. \\
+		\bottomrule
+	\end{longtable}
+	
+	\section*{F -- powiadomienia i zadania cron}
+	
+	\begin{longtable}{>{\raggedright\arraybackslash}p{1.6cm}>{\raggedright\arraybackslash}p{14.2cm}}
+		\caption{Przypadki F-01--F-05} \label{tab:kat-f} \\
+		\toprule
+		ID & Co sprawdza \\
+		\midrule
+		\endfirsthead
+		\toprule
+		ID & Co sprawdza \\
+		\midrule
+		\endhead
+		F-01 & Treść powiadomienia zależy od rodzaju zdarzenia, spóźnienia i języka. \\
+		F-02 & Alarm SOS trafia tylko do sparowanych opiekunów, a martwy token push jest czyszczony. \\
+		F-03 & Alert niskiego stanu magazynu jest wysyłany raz i nie jest powtarzany przy kolejnym sprawdzeniu. \\
+		F-04 & Przypomnienie o dawce jest tworzone w minucie zgodnej z godziną harmonogramu. \\
+		F-05 & Dawka PENDING po upływie okna potwierdzenia jest oznaczana jako MISSED. \\
+		\bottomrule
+	\end{longtable}
+	
+	\section*{G -- bramki frontendu}
+	
+	\begin{longtable}{>{\raggedright\arraybackslash}p{1.6cm}>{\raggedright\arraybackslash}p{14.2cm}}
+		\caption{Przypadki G-01--G-05} \label{tab:kat-g} \\
+		\toprule
+		ID & Co sprawdza \\
+		\midrule
+		\endfirsthead
+		\toprule
+		ID & Co sprawdza \\
+		\midrule
+		\endhead
+		G-01 & Frontend nie pozwala opiekunowi działać na identyfikatorze niepowiązanego podopiecznego. \\
+		G-02 & Niesparowany senior jest kierowany na ekran wpisania PIN-u opiekuna. \\
+		G-03 & Statystyki dawek na frontendzie stosują te same reguły procentu i statusu dnia co backend. \\
+		G-04 & Przychodzące powiadomienie push synchronizuje dane i otwiera ekran właściwy dla roli. \\
+		G-05 & Kafelek nastroju przyjmuje stan wyłączony, aktywny albo nieaktywny zależnie od harmonogramu. \\
+		\bottomrule
+	\end{longtable}
+	
+	\section*{H -- interakcje seniora}
+	
+	\begin{longtable}{>{\raggedright\arraybackslash}p{1.6cm}>{\raggedright\arraybackslash}p{14.2cm}}
+		\caption{Przypadki H-01--H-05} \label{tab:kat-h} \\
+		\toprule
+		ID & Co sprawdza \\
+		\midrule
+		\endfirsthead
+		\toprule
+		ID & Co sprawdza \\
+		\midrule
+		\endhead
+		H-01 & Kliknięcie dawki w oknie potwierdzenia otwiera modal, a TAK zapisuje przyjęcie dokładnie raz. \\
+		H-02 & Kliknięcie dawki jeszcze nieaktywnej pokazuje tylko informację i nie wywołuje zapisu przyjęcia. \\
+		H-03 & Wybór nastroju w aktywnym slocie zapisuje wybraną wartość. \\
+		H-04 & Alarm SOS jest wysyłany dopiero po potwierdzeniu TAK, a NIE nie wywołuje API. \\
+		H-05 & Przyciski TAK i NIE w oknie potwierdzenia wywołują właściwe funkcje zwrotne. \\
+		\bottomrule
+	\end{longtable}
+	
+	\section*{R -- kontrakt REST}
+	
+	\begin{longtable}{>{\raggedright\arraybackslash}p{1.6cm}>{\raggedright\arraybackslash}p{14.2cm}}
+		\caption{Przypadki R-01--R-15} \label{tab:kat-r} \\
+		\toprule
+		ID & Co sprawdza \\
+		\midrule
+		\endfirsthead
+		\toprule
+		ID & Co sprawdza \\
+		\midrule
+		\endhead
+		R-01 & Puste ciało logowania zwraca HTTP 400 i nie wydaje tokenu. \\
+		R-02 & Poprawna rejestracja zwraca HTTP 201 oraz \texttt{access\_token} i dane użytkownika. \\
+		R-03 & Rejestracja z niedozwoloną rolą albo zbyt krótkim hasłem zwraca HTTP 400. \\
+		R-04 & Logowanie Google z pustym \texttt{idToken} zwraca HTTP 400. \\
+		R-05 & Chroniona trasa bez nagłówka Bearer zwraca HTTP 401. \\
+		R-06 & Utworzenie harmonogramu z godziną spoza formatu HH:mm zwraca HTTP 400. \\
+		R-07 & Poprawne utworzenie harmonogramu zwraca HTTP 201 i pola zasobu. \\
+		R-08 & Oznaczenie dawki statusem spoza TAKEN/MISSED zwraca HTTP 400. \\
+		R-09 & Poprawne oznaczenie dawki jako TAKEN zwraca HTTP 200 i status w odpowiedzi. \\
+		R-10 & Pobranie statystyk dawek bez uwierzytelnienia zwraca HTTP 401. \\
+		R-11 & Utworzenie pozycji magazynu bez nazwy albo z ujemną liczbą tabletek zwraca HTTP 400. \\
+		R-12 & Poprawne utworzenie pozycji magazynu zwraca HTTP 201 i pola zasobu. \\
+		R-13 & Zapis nastroju spoza zbioru happy/neutral/sad zwraca HTTP 400. \\
+		R-14 & Zmiana imienia o niedozwolonej długości zwraca HTTP 400. \\
+		R-15 & Zapis pustego tokenu FCM zwraca HTTP 400. \\
+		\bottomrule
+	\end{longtable}
+	
+	\section*{K -- testy komponentowe}
+	
+	\begin{longtable}{>{\raggedright\arraybackslash}p{1.6cm}>{\raggedright\arraybackslash}p{14.2cm}}
+		\caption{Przypadki K-01--K-08} \label{tab:kat-k} \\
+		\toprule
+		ID & Co sprawdza \\
+		\midrule
+		\endfirsthead
+		\toprule
+		ID & Co sprawdza \\
+		\midrule
+		\endhead
+		K-01 & Rejestracja przechodzi przez kontroler i prawdziwy serwis, hashuje hasło i zwraca JWT. \\
+		K-02 & Duplikat e-maila przy rejestracji jest zamieniany na błąd biznesowy, a nie surowy błąd bazy. \\
+		K-03 & Senior wpisujący poprawny PIN przechodzi ścieżkę kontroler--serwis i zostaje sparowany. \\
+		K-04 & Opiekun generuje nowy sześciocyfrowy PIN po usunięciu poprzednich niesparowanych kodów. \\
+		K-05 & Użytkownik z dostępem dodaje harmonogram, a system zapisuje wpis i zgłasza zmianę danych. \\
+		K-06 & Obcy opiekun nie zapisuje harmonogramu cudzemu seniorowi. \\
+		K-07 & Użytkownik z dostępem dodaje pozycję magazynu i zgłasza zmianę danych. \\
+		K-08 & Po SOS powiadomienie trafia wyłącznie do sparowanych opiekunów. \\
+		\bottomrule
+	\end{longtable}
+	
+	\section*{CI -- integracja komponentów}
+	
+	\begin{longtable}{>{\raggedright\arraybackslash}p{1.6cm}>{\raggedright\arraybackslash}p{14.2cm}}
+		\caption{Przypadki CI-01--CI-06} \label{tab:kat-ci} \\
+		\toprule
+		ID & Co sprawdza \\
+		\midrule
+		\endfirsthead
+		\toprule
+		ID & Co sprawdza \\
+		\midrule
+		\endhead
+		CI-01 & Wygenerowanie PIN-u i sparowanie działają jako jedna sekwencja na wspólnym stanie. \\
+		CI-02 & Sparowany opiekun dodaje harmonogram, a prawdziwa kontrola dostępu przepuszcza żądanie. \\
+		CI-03 & Obcy opiekun dostaje odmowę od prawdziwej kontroli dostępu i harmonogram nie powstaje. \\
+		CI-04 & Utworzenie pozycji magazynu jest dozwolone właścicielowi i sparowanemu opiekunowi. \\
+		CI-05 & SOS z kontrolera użytkowników uruchamia prawdziwy serwis powiadomień tylko dla sparowanych opiekunów. \\
+		CI-06 & Pierwsze TAKEN odejmuje tabletki, a drugie potwierdzenie tej dawki już nie. \\
+		\bottomrule
+	\end{longtable}
+	
+	\section*{PG -- integracja z PostgreSQL}
+	
+	\begin{longtable}{>{\raggedright\arraybackslash}p{1.6cm}>{\raggedright\arraybackslash}p{14.2cm}}
+		\caption{Przypadki PG-01--PG-03} \label{tab:kat-pg} \\
+		\toprule
+		ID & Co sprawdza \\
+		\midrule
+		\endfirsthead
+		\toprule
+		ID & Co sprawdza \\
+		\midrule
+		\endhead
+		PG-01 & Parowanie PIN-em zapisuje w prawdziwej bazie relację sparowaną i czyści kod. \\
+		PG-02 & Obcy opiekun dostaje HTTP 403 i w bazie nie pojawia się żaden nowy harmonogram. \\
+		PG-03 & Wysłanie SOS zapisuje wiersz w dzienniku SOS i wywołuje zaślepkę powiadomień. \\
+		\bottomrule
+	\end{longtable}
+	
+	\section*{E -- scenariusze E2E}
+	
+	\begin{longtable}{>{\raggedright\arraybackslash}p{1.6cm}>{\raggedright\arraybackslash}p{14.2cm}}
+		\caption{Przypadki E-01--E-02} \label{tab:kat-e2e} \\
+		\toprule
+		ID & Co sprawdza \\
+		\midrule
+		\endfirsthead
+		\toprule
+		ID & Co sprawdza \\
+		\midrule
+		\endhead
+		E-01 & Pełna ścieżka opieki na żywym API: rejestracja, PIN, lek, harmonogram, dawka i SOS widoczny dla opiekuna. \\
+		E-02 & Niesparowany opiekun nie może dodać harmonogramu cudzemu seniorowi i dostaje HTTP 403. \\
+		\bottomrule
+	\end{longtable}
+	
+	\section*{NFR -- wymagania niefunkcjonalne}
+	
+	\begin{longtable}{>{\raggedright\arraybackslash}p{1.6cm}>{\raggedright\arraybackslash}p{14.2cm}}
+		\caption{Przypadki L-01, L-02, CR-01 i S-01} \label{tab:kat-nfr} \\
+		\toprule
+		ID & Co sprawdza \\
+		\midrule
+		\endfirsthead
+		\toprule
+		ID & Co sprawdza \\
+		\midrule
+		\endhead
+		L-01 & Lista harmonogramów przy dużej liczbie wpisów i równoległych żądaniach mieści się w limicie czasu i błędów. \\
+		L-02 & Statystyki dawek przy dużej liczbie logów i równoległych żądaniach mieszczą się w limicie czasu i błędów. \\
+		CR-01 & Zadanie cron oznacza 1000 przeterminowanych dawek PENDING jako MISSED w limicie czasu. \\
+		S-01 & Wiele równoległych alarmów SOS na ograniczonym API mieści się w limicie opóźnienia i zapisuje wszystkie zdarzenia. \\
+		\bottomrule
+	\end{longtable}
+	
