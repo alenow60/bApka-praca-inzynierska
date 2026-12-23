@@ -17,7 +17,7 @@
 \newcommand{\dodaj}[1]{{\color{blue}#1}}
 \newcounter{uwaga}
 \setlength{\marginparwidth}{3cm}
-\newcommand{\uwaga}[1]{\refstepcounter{uwaga}{\color{blue}\textsuperscript{\textbf{U\theuwaga}}}\marginpar{\raggedright\scriptsize\color{blue}\textbf{U\theuwaga.} #1}}
+\newcommand{\uwaga}[1]{\refstepcounter{uwaga}{\color{blue}\textsuperscript{\texttt{U\theuwaga}}}\marginpar{\raggedright\scriptsize\color{blue}\texttt{U\theuwaga.} #1}}
 
 \hypersetup{
 	colorlinks=true,
@@ -50,7 +50,7 @@
 	\firstAuthor{Daniel Pasternak}
 	\firstAlbum{492572}
 	\stsexFirstAuthor{M}
-	\titlePL{Bapka -- system wspierający opiekę nad seniorami}
+	\titlePL{Bapka -- system wspierający opiekę nad podopiecznymi}
 	\titleEN{Bapka -- a system to support the care of older adults}
 	\type{inżynierska}
 	\field{informatyka}
@@ -100,7 +100,7 @@
 	Pojęcie ,,Care-Tech'' oznacza technologię wykorzystywaną do organizowania, świadczenia lub wspierania opieki.
 	Może ona pomagać opiekunom rodzinnym, pracownikom odpłatnym, dostawcom usług oraz osobom otrzymującym wsparcie w zakresie komunikacji, planowania, prowadzenia dokumentacji i innych zadań~\cite{kindredmind_caretech}.
 	
-	Projekt ,,bApka'' ma zapewnić bezpieczeństwo seniorom i spokój ich opiekunom, dlatego w pełni wpisuje się w powyższą definicję. Od tego, jak zostanie zaprojektowana i przetestowana aplikacja, może zależeć zdrowie, a nawet życie podopiecznych. Wystarczy, że wysłany alarm SOS nie dotrze do opiekuna.
+	Projekt ,,bApka'' ma zapewnić bezpieczeństwo podopiecznym i spokój ich opiekunom, dlatego w pełni wpisuje się w powyższą definicję. Od tego, jak zostanie zaprojektowana i przetestowana aplikacja, może zależeć zdrowie, a nawet życie podopiecznych. Wystarczy, że wysłany alarm SOS nie dotrze do opiekuna.
 	
 	Historia pokazuje, jak ryzykowne jest dopuszczenie do błędów w systemach o krytycznym znaczeniu dla użytkowników.
 	Przykładem jest system księgowy Horizon, opracowany przez japońską firmę Fujitsu dla brytyjskiej poczty.
@@ -158,37 +158,37 @@
 
 	Niezależnie od metody uwierzytelniania, po pomyślnej weryfikacji tożsamości serwer generuje token sesyjny JWT (JSON Web Token), który jest następnie dołączany przez aplikację w nagłówku HTTP \texttt{Authorization} przy każdym kolejnym żądaniu do REST API. Ten mechanizm zapewnia ciągłość sesji, która jest kluczowym elementem, zwłaszcza w przypadku korzystania z aplikacji przez osoby starsze. Token nie ma ustawionego czasu wygaśnięcia. Sesja pozostaje aktywna do momentu świadomego wylogowania lub usunięcia danych aplikacji.
 	
-	W projektowanym systemie istotna jest kontrola dostępu oparta na rolach, rozróżniająca uprawnienia opiekuna oraz seniora. Niezbędne jest również zapewnienie, że dane podopiecznego odczyta wyłącznie powiązany z nim opiekun.
+	W projektowanym systemie istotna jest kontrola dostępu oparta na rolach, rozróżniająca uprawnienia opiekuna oraz podopiecznego. Niezbędne jest również zapewnienie, że dane podopiecznego odczyta wyłącznie powiązany z nim opiekun.
 	W tym celu NestJS Guard weryfikuje ważność JWT, a logika aplikacji dodatkowo sprawdza powiązanie opiekun--podopieczny w PostgreSQL.
 
 	\subsection{Projekt środowiska i scenariuszy testowych}
 	Ze względu na potrzebę dokładnej weryfikacji aplikacji klasy ,,Care-Tech'', podzielono testowanie na poszczególne obszary badań.
 	
-	\textbf{Testy funkcjonalne} (sekcja~\ref{sec:testy_funkcjonalne}), które są odpowiedzialne za weryfikację poprawności działania kluczowych oraz niezbędnych funkcji aplikacji (zarządzanie lekami, alertami i harmonogramami) oraz procesy uwierzytelniania, reguły kontroli dostępu i izolację danych między rolami opiekuna a podopiecznego.
+	\texttt{Testy funkcjonalne} (sekcja~\ref{sec:testy_funkcjonalne}), które są odpowiedzialne za weryfikację poprawności działania kluczowych oraz niezbędnych funkcji aplikacji (zarządzanie lekami, alertami i harmonogramami) oraz procesy uwierzytelniania, reguły kontroli dostępu i izolację danych między rolami opiekuna a podopiecznego.
 		
-	\textbf{Testy wydajnościowe i obciążeniowe} (sekcja~\ref{sec:testy_wydajnościowe_i_obciążeniowe}) obejmują pomiar czasu oraz potencjalne opóźnienia komunikacji End-to-End oraz odpowiedzi interfejsu REST API. Analizują one odporność bazy danych PostgreSQL pod wpływem wielu równoczesnych żądań i weryfikują niezawodność zadań cyklicznych Cron.
+	\texttt{Testy wydajnościowe i obciążeniowe} (sekcja~\ref{sec:testy_wydajnościowe_i_obciążeniowe}) obejmują pomiar czasu oraz potencjalne opóźnienia komunikacji End-to-End oraz odpowiedzi interfejsu REST API. Analizują one odporność bazy danych PostgreSQL pod wpływem wielu równoczesnych żądań i weryfikują niezawodność zadań cyklicznych Cron.
 
 
-	Aby dopilnować, że żadne krytyczne błędy nie trafią do aplikacji po zmianach wprowadzonych przez programistów, wprowadzono integrację testów z główną gałęzią \texttt{main} wykorzystując technologie \textbf{GitHub Actions}. Testy uruchamiają się przy każdej próbie scalenia zmian.
+	Aby dopilnować, że żadne krytyczne błędy nie trafią do aplikacji po zmianach wprowadzonych przez programistów, wprowadzono integrację testów z główną gałęzią \texttt{main} wykorzystując technologie \texttt{GitHub Actions}. Testy uruchamiają się przy każdej próbie scalenia zmian.
 	
 	
-	Aby uniknąć kosztów związanych z ograniczeniami zasobów serwera w Render, zdecydowano się na przeprowadzenie pomiarów w środowisku lokalnym odpowiadającym konfiguracji produkcyjnej, mając na uwadze, że hosting Render może mieć inne charakterystyki wydajnościowe. Środowisko testowe przygotowano lokalnie z wykorzystaniem Dockera oraz narzędzia \texttt{docker-compose}. W pliku konfiguracyjnym zdefiniowano odizolowane kontenery dla backendu oraz bazy danych \texttt{PostgreSQL 15}, dzięki czemu testy obciążeniowe uruchamiano na tym samym stosie technologicznym (NestJS + PostgreSQL) co we wdrożeniu, przy nałożonych limitach zasobów zbliżonych do darmowej instancji Render (0,5 vCPU, 512 MB RAM). Ten sposób testów umożliwił również szybkie usuwanie zbędnych danych ze środowiska oraz zwiększył prawdopodobieństwo identycznego działania systemu po wdrożeniu go do środowiska produkcyjnego~\cite{Docker_a_testowanie}.
+	Aby uniknąć kosztów związanych z ograniczeniami zasobów serwera w Render, zdecydowano się na przeprowadzenie pomiarów w środowisku lokalnym odpowiadającym konfiguracji produkcyjnej, mając na uwadze, że hosting Render może mieć inne charakterystyki wydajnościowe. Środowisko testowe przygotowano lokalnie z wykorzystaniem Dockera oraz narzędzia \texttt{docker-compose}. W pliku konfiguracyjnym zdefiniowano odizolowane kontenery dla backendu oraz bazy danych \texttt{PostgreSQL 15}, dzięki czemu testy obciążeniowe uruchamiano na tym samym stosie technologicznym (NestJS + PostgreSQL) co we wdrożeniu, przy nałożonych limitach zasobów zbliżonych do darmowej instancji Render. Ten sposób testów umożliwił również szybkie usuwanie zbędnych danych ze środowiska oraz zwiększył prawdopodobieństwo identycznego działania systemu po wdrożeniu go do środowiska produkcyjnego~\cite{Docker_a_testowanie}.
 	\section{Testy funkcjonalne}
 	\label{sec:testy_funkcjonalne}
 	\subsection{Dobre praktyki i strategia}
 \begin{figure}[H]
 	\centering
 	\includegraphics[width=0.9\linewidth]{test-pyramid.png}
-	\caption[Piramida testowa]{Piramida testowa - opracowana przez homeoffice.gov.uk}
+	\caption[Piramida testowa]{Piramida testowa -- opracowana przez homeoffice.gov.uk}
 	\label{fig:test-pyramid}
 \end{figure}
 	Piramida testów inżynierii oprogramowania to strategiczny model, który kładzie nacisk na zoptymalizowane podejście do testowania na różnych poziomach~\cite{Piramida_testowa}. Każda warstwa symbolizuje inny rodzaj testów i sugeruje, w jakich obszarach powinno być ich najwięcej. Model ten stanowi jednak tylko punkt odniesienia, który należy dopasować do specyfiki oraz wymagań danego projektu.
 	
 	\begin{itemize}
-		\item Testy jednostkowe (niższego rzędu) -- powinny być szybkie do napisania i mają sprawdzać najmniejsze możliwe obszary aplikacji. Zapewniają programistom natychmiastową informację zwrotną o ewentualnych defektach w izolowanych fragmentach kodu.
+		\item Testy jednostkowe (niższego rzędu) -- powinny być szybkie do napisania i mają sprawdzać najmniejsze jednostki logiki. Zapewniają programistom natychmiastową informację zwrotną o ewentualnych defektach w izolowanych fragmentach kodu.
 		\item Testy kontraktowe -- weryfikują, czy format danych jest przesyłany prawidłowo między danymi komponentami w aplikacji.
 		\item Testy komponentów -- sprawdzają, czy dany odizolowany moduł działa jako całość.  
-		\item testy integracji komponentów  -- pozwalają upewnić się, czy moduły wewnątrz jednej aplikacji poprawnie się ze sobą komunikują.
+		\item Testy integracji komponentów  -- pozwalają upewnić się, czy moduły wewnątrz jednej aplikacji poprawnie się ze sobą komunikują.
 		\item Testy integracyjne -- weryfikują współpracę z rzeczywistymi elementami infrastruktury zewnętrznej, takimi jak baza danych czy zewnętrzni dostawcy usług.
 		\item Testy End-to-End -- najdłuższe i najbardziej skomplikowane testy obejmujące pełne scenariusze poruszania się po aplikacji przez użytkownika.
 	\end{itemize}
@@ -199,7 +199,7 @@
 	8 testów komponentów,
 	6 testów integracji komponentów,
 	3 testy integracyjne i
-	2 testy end-to-end.
+	2 testy End-to-End.
 \begin{table}[htbp]
 	\centering
 	\caption{Porównanie poziomów piramidy testów pod kątem izolacji warstw architektury aplikacji NestJS.}
@@ -223,24 +223,22 @@
 	\subsection{Testy jednostkowe logiki biznesowej i reguł dostępu}
 	Ze względu na liczbę planowanych testów zdecydowano się na ich podział na kategorie od A do H i odrębne pliki źródłowe.
 	
-	Testy jednostkowe izolują logikę od I/O; aktorzy i zasoby są reprezentowane identyfikatorami oraz stubami Prisma; weryfikacja na żywym PostgreSQL należy do warstwy testów integracyjnych / E2E. Zapewnia to większą prędkość oraz izoluje zewnętrzne przyczyny błędów w danym module. W tym celu powstał plik \texttt{prisma.mock.ts} odwzorujący fragment API klienta Prisma używany w backendzie.
+	Testy jednostkowe izolują logikę od I/O; aktorzy i zasoby są reprezentowane za pomocą identyfikatorów oraz stubami Prisma; weryfikacja na żywym PostgreSQL należy do warstwy testów integracyjnych / E2E. Zapewnia to większą prędkość oraz izoluje zewnętrzne przyczyny błędów w danym module. W tym celu powstał plik \texttt{prisma.mock.ts} odwzorujący fragment API klienta Prisma używany w backendzie.
 	
-	Lista wszystkich testów jednostkowych jest dostępna w załączniku: DODAJ ZAŁĄCZNIK
-	Część testów została oznaczona jako krytyczna, aby przy automatyzacji z Github Action nie dopuścić do ich publikacji.
-	 
+	Lista wszystkich testów jednostkowych jest dostępna w załączniku:~\ref{zal:katalog-testow}
 	\subsubsection{Reguły dostępu i ochrona przed IDOR}
-	IDOR, czyli Insecure Direct Object References, to rodzaj ataku, w którym atakujący wykorzystuje bezpośrednie odwołanie do obiektu, co może prowadzić do uzyskania dostępu do danych, gdzie nie powinien mieć uprawnień~\cite{IDOR}.
+	IDOR, czyli Insecure Direct Object References, to rodzaj ataku, w którym atakujący wykorzystuje bezpośrednie odwołanie do obiektu, co może prowadzić do uzyskania dostępu do danych, do których nie powinien mieć uprawnień~\cite{IDOR}.
 		
-	Reguły zawarte w kategorii A służą weryfikacji, czy aplikacja poprawnie przydziela dostęp do danych konkretnym osobom. Są weryfikowane jako pierwsze, ponieważ IDOR jest jedną z najniebezpieczniejszych podatności dla bezpieczeństwa danych.~\cite{IDOR_Zagrozenie}
+	Reguły zawarte w kategorii A służą weryfikacji, czy aplikacja poprawnie przydziela dostęp do danych konkretnym osobom. Są weryfikowane jako pierwsze, ponieważ IDOR jest jedną z najniebezpieczniejszych podatności dla bezpieczeństwa danych~\cite{IDOR_Zagrozenie}.
 	
-	Podczas pisania reguł uwzględniono inny dostęp do danych w przypadku seniorów z opiekunem oraz seniorów samodzielnych. Weryfikacja objęła zarówno dostęp do zasobów własnych, jak i zasobów innych użytkowników aplikacji.
+	Podczas pisania reguł uwzględniono inny dostęp do danych w przypadku podopiecznych z opiekunem oraz osób korzystających, a aplikacji samodzielnie. Weryfikacja objęła zarówno dostęp do zasobów własnych, jak i zasobów innych użytkowników aplikacji.
 	Wszystkie testy z tej kategorii są zawarte w pliku \texttt{category-a-access-rules.spec.ts}.
 	
 	
 	W celu zilustrowania przyjętego podejścia na wyciągu~\ref{lst:test-access} przedstawiono przypadek testowy A-02 dla klasy \texttt{AccessControlService}:
 	
 	\noindent\begin{minipage}{\linewidth}
-	\begin{lstlisting}[caption={Implementacja A-02 weryfikującego reguły dostępu i ochronę przed podatnością IDOR. Źródło: opracowanie własne.}, label={lst:test-access}]
+	\begin{lstlisting}[caption={Implementacja testu A-02 weryfikującego reguły dostępu i ochronę przed podatnością IDOR. Źródło: opracowanie własne.}, label={lst:test-access}]
 describe('A-02 paired caretaker', () => {
 	it('allows caretaker with isPaired=true to access data', async () => {
 		prisma.connection.findFirst.mockResolvedValue({ id: 'c1' });
@@ -261,13 +259,13 @@ describe('A-02 paired caretaker', () => {
 \end{lstlisting}
 \end{minipage}
 	
-	W przypadku A-02 zasymulowano istnienie relacji za pomocą \texttt{mockResolvedValue}, a następnie za pomocą asercji \texttt{toHaveBeenCalledWith} potwierdzono, że zapytanie do warstwy ORM wymusza warunek \texttt{isPaired: true} - zapobiega uzyskaniu dostępu na podstawie niezaakceptowanego zaproszenia.
+	W przypadku A-02 zasymulowano istnienie relacji za pomocą \texttt{mockResolvedValue}, a następnie za pomocą asercji \texttt{toHaveBeenCalledWith} potwierdzono, że zapytanie do warstwy ORM wymusza warunek \texttt{isPaired: true} -- zapobiega uzyskaniu dostępu na podstawie niezaakceptowanego zaproszenia.
 	
 	
 	\subsubsection{Tożsamość i ograniczenia mechanizmów uwierzytelniania}
-	Testy z kategorii B obejmują bezpieczeństwo logowania i rejestracji. Walidacja sprawdza, czy przesłane informacje są akceptowalne i dokładne, natomiast weryfikacja potwierdza tożsamość użytkownika na podstawie zwalidowanych haseł użytkowników~\cite{Walidacja_a_Wefikacja}. Testy obejmują obydwa te zagadnienia.
+	Testy z kategorii B obejmują bezpieczeństwo logowania i rejestracji. Walidacja sprawdza, czy przesłane informacje są akceptowalne i dokładne, natomiast weryfikacja potwierdza tożsamość użytkownika na podstawie zwalidowanych haseł użytkowników~\cite{Walidacja_a_Weryfikacja}. Testy obejmują obydwa te zagadnienia.
 	
-	Walidacja dotyczy normalizacji adresu e-mail, odrzucania formatów wrogich lub spoofujących takich jak znaki kontrolne, CRLF, homoglify Unicode oraz granic długości hasła zgodnych z ograniczeniami bcrypt.
+	Walidacja dotyczy normalizacji adresu e-mail, odrzucania formatów wrogich lub spoofujących takich jak znaki kontrolne, CRLF, homoglify Unicode oraz granic długości hasła zgodnych z ograniczeniami \texttt{bcrypt}.
 	
 	Kategoria obejmuje analizę poprawności hasła, rejestrację z ochroną przed duplikatem konta, a także logowanie Google
 	przy braku lub niezweryfikowanym e-mailu.
@@ -276,24 +274,24 @@ describe('A-02 paired caretaker', () => {
 	oraz fail-fast konfiguracji \texttt{JWT\_SECRET}.
 	
 	\subsubsection{Harmonogramy oraz okno czasowe dawek}
-	Testy kategorii C weryfikują niezbędne funkcjonalności aplikacji, które zapewniają prawidłowe przyjmowanie leków przez seniora. Część przypadków dotyczy mechaniki prostego dodawania leków do kalendarza zależnie od metody \texttt{ONCE}, \texttt{REGULAR} i \texttt{TEMPORARY}. Sprawdzono również zgodność logiki backend z interfejsem wyświetlanym przez seniora.
+	Testy kategorii C weryfikują niezbędne funkcjonalności aplikacji, które zapewniają prawidłowe przyjmowanie leków przez podopiecznego. Część przypadków dotyczy mechaniki prostego dodawania leków do kalendarza zależnie od trybu dawkowania. Sprawdzono również zgodność logiki backendu z interfejsem wyświetlanym przez podopiecznego.
 	
 	Druga grupa testów weryfikuje metodę \texttt{SchedulesService.markDose}
-	w izolacji od PostgreSQL i kanałów push. Analizowana jest reakcja aplikacji, gdy status dawki seniora zmieni się na \texttt{TAKEN}, \texttt{LATE} lub \texttt{MISSED}. 
+	w izolacji od PostgreSQL i kanałów push. Analizowana jest reakcja aplikacji, gdy status dawki podopiecznego zmieni się na \texttt{TAKEN}, \texttt{LATE} lub \texttt{MISSED}. 
 	\subsubsection{Zapas leków w apteczce}
-	Zakładka ,,Apteczka'' służy do informowania opiekuna i seniora, jeśli dany lek się kończy. Często leki specjalistyczne nie pojawiają się w każdej aptece, więc potrzebna jest szybsza świadomość o kończącym się zapasie. W ramach kategorii D sprawdzono, czy system poprawnie odejmuje i dodaje leki z apteczki oraz czy wyświetla komunikaty o kończącym się zapasie.
+	Zakładka ,,Apteczka'' służy do informowania opiekuna i podopiecznego, jeśli dany lek się kończy. Leki specjalistyczne nie zawsze są dostępne w każdej aptece, więc potrzebne jest wcześniejsze ostrzeżenie o kończącym się zapasie. W ramach kategorii D sprawdzono, czy system poprawnie odejmuje i dodaje leki z apteczki oraz czy wyświetla komunikaty o kończącym się zapasie.
 	
-	Test D-04 sprawdza też idempotentność. Idempotencja oznacza własność operacji lub funkcji, której wielokrotne zastosowanie daje ten sam wynik co jednorazowe wykonanie. Oznacza to, że powtórzenie działania nie wywołuje żadnych dodatkowych efektów poza początkowym wykonaniem. W aplikacji testy weryfikują, czy po dwukrotnym kliknięciu przycisku z przyjętą dawką, lek nie zostanie odjęty 2 razy~\cite{Idempotencja}.
+	Test D-04 sprawdza też idempotentność. Idempotencja oznacza własność operacji lub funkcji, której wielokrotne zastosowanie daje ten sam wynik co jednorazowe wykonanie. Oznacza to, że powtórzenie działania nie wywołuje żadnych dodatkowych efektów poza początkowym wykonaniem. W aplikacji testy weryfikują, czy po dwukrotnym kliknięciu przycisku z przyjętą dawką, lek nie zostanie odjęty dwukrotnie~\cite{Idempotencja}.
 	
-	Ponadto zweryfikowano poprawność obliczania zapasu leków oraz datę końca opakowania.
+	Ponadto zweryfikowano poprawność obliczania zapasu leków oraz datę wyczerpania opakowania.
 	\subsubsection{Parowanie nowych użytkowników}
-	Sześciocyfrowy kod PIN służy jako podstawa do połączenia konta seniora z opiekunem. Potrzeba testów w tym obszarze jest uzasadniona, bo zapobiega nieprawidłowym powiązaniom użytkowników w bazie danych. W kategorii E upewniono się, że kod weryfikacyjny może utworzyć tylko senior niezależny oraz sprawdzono reakcję systemu na próbę łączenia użytkowników poprzez wygasły kod.
+	Sześciocyfrowy kod PIN służy jako podstawa do połączenia konta podopiecznego z opiekunem. Weryfikacja tego obszaru jest istotna, ponieważ zapobiega nieprawidłowym powiązaniom użytkowników w bazie danych. W kategorii E upewniono się, że kod weryfikacyjny może utworzyć tylko opiekun oraz sprawdzono reakcję systemu na próbę łączenia użytkowników poprzez wygasły kod.
 	\subsubsection{Powiadomienia i Cron}
-	W ramach kategorii F zweryfikowano działanie modułu powiadomień \texttt{NotificationsService}, generatorów treści komunikatów w języku polskim i angielskim oraz zadań cyklicznych uruchamianych w tle \texttt{CronService}. Sprawdzana jest mechanika działania tokenów FCM w Firebase oraz harmonogramowanie wyzwoleń w module Cron.
+	W ramach kategorii F zweryfikowano działanie modułu powiadomień \texttt{NotificationsService}, generatorów treści komunikatów w języku polskim i angielskim oraz zadań cyklicznych uruchamianych w tle \texttt{CronService}. Sprawdzana jest logika obsługi tokenów i wywołań atrapy klienta FCM po stronie backendu. oraz harmonogramowanie wyzwoleń w module Cron.
 	\subsubsection{React Native i nawigacja}
-	W kategorii G rozdzielono warstwę React Native / Expo od backendu, aby sprawdzić nawigację warstwy klienta. Zweryfikowano, czy nawigacja trafia na właściwy ekran oraz czy niesparowanemu seniorowi zależnemu wyświetla się ekran \texttt{/enter-pin} potrzebny do sparowania go z opiekunem. 
-	\subsubsection{Interakcje seniora}
-	Kategoria H sprawdza reakcję aplikacji na interakcje seniora w głównym panelu Dashboard. Senior musi potwierdzać nastrój i SOS dopiero po świadomym wyborze (zatwierdzeniu w oknie ,,open confirm''). Sprawdzono co się dzieje, gdy senior próbuje potwierdzić przyjęcie leku o złej porze.
+	W kategorii G rozdzielono warstwę React Native / Expo od backendu, aby sprawdzić nawigację warstwy klienta. Zweryfikowano, czy mechanizm nawigacji przekierowuje użytkownika na właściwy ekran oraz czy niesparowanemu podopiecznemu wyświetla się ekran \texttt{/enter-pin} potrzebny do sparowania go z opiekunem. 
+	\subsubsection{Interakcje podopiecznego}
+	Kategoria H sprawdza reakcję aplikacji na interakcje w głównym panelu Dashboard. Podopieczny musi potwierdzać nastrój i SOS dopiero po świadomym wyborze w oknie dialogowym potwierdzenia. Sprawdzono co się dzieje, gdy spróbuje potwierdzić przyjęcie leku poza dozwolonym oknem czasowym konkretnej dawki.
 	\subsection{Testy kontraktowe interfejsu REST API i walidacji danych}
 	Testy kontraktowe pozwalają zweryfikować wyłącznie wymianę danych na granicy interfejsu API pomiędzy aplikacją mobilną a serwerem. W szczególności:
 	\begin{itemize}
@@ -325,102 +323,101 @@ describe('A-02 paired caretaker', () => {
 	15 testów kontraktowych zdecydowano się podzielić na 3 grupy:
 	
 	\begin{itemize}
-		\item \textbf{Uwierzytelnianie i autoryzacja (R-01 -- R-05):} Walidacja danych wejściowych przy logowaniu i rejestracji. Odrzucenie niepoprawnych formatów zapytań.
-		\item \textbf{Harmonogramy i rejestracja dawek (R-06 -- R-10):} Kontrola formatu godziny podczas tworzenia harmonogramu, walidacja dozwolonych statusów przyjęcia dawki  oraz weryfikacja kształtu zwracanych obiektów JSON dla scenariuszy pozytywnych.
-		\item \textbf{Zarządzanie apteczką i profilem użytkownika (R-11 -- R-15):} Odrzucanie brakujących nazw lub ujemnych wartości zapasu leków przy dodawaniu pozycji do apteczki, potwierdzenie struktury utworzonego zasobu oraz walidacja aktualizacji danych użytkownika.
+		\item \texttt{Uwierzytelnianie i autoryzacja (R-01 -- R-05):} Walidacja danych wejściowych przy logowaniu i rejestracji. Odrzucenie niepoprawnych formatów zapytań.
+		\item \texttt{Harmonogramy i rejestracja dawek (R-06 -- R-10):} Kontrola formatu godziny podczas tworzenia harmonogramu, walidacja dozwolonych statusów przyjęcia dawki  oraz weryfikacja kształtu zwracanych obiektów JSON dla scenariuszy pozytywnych.
+		\item \texttt{Zarządzanie apteczką i profilem użytkownika (R-11 -- R-15):} Odrzucanie brakujących nazw lub ujemnych wartości zapasu leków przy dodawaniu pozycji do apteczki, potwierdzenie struktury utworzonego zasobu oraz walidacja aktualizacji danych użytkownika.
 	\end{itemize}
 	
 	\subsection{Testy komponentowe}
 	W kontekście aplikacji serwerowej komponent stanowi pojedynczy moduł NestJS, w którym warstwa HTTP oraz serwis współpracują ze sobą jako spójna całość w izolacji od bazy danych.
 	
-	Zaletą  jest to, że są one realizowane w zbliżonym środowisku izolowanym co testy jednostkowe. To pozwala w szybki sposób wykryć ewentualne nieprawidłowości, co skutkuje wczesną i stosunkowo niedrogą naprawą~\cite{Testy_komponentów}.
+	Zaletą  jest to, że są one realizowane w środowisku izolowanym, zbliżonym do testów jednostkowych. To pozwala w szybki sposób wykryć ewentualne nieprawidłowości, co skutkuje wczesną i stosunkowo niedrogą naprawą~\cite{Testy_komponentów}.
 	
 	W aplikacji testy K-01 -- K-08 weryfikują, czy izolowane moduły backendu NestJS (warstwa HTTP + rzeczywisty serwis) poprawnie odpowiadają za generowanie i użycie PIN-u parującego, rejestrację konta, utworzenie harmonogramu oraz wysyłkę SOS.
 	\subsection{Testy integracji komponentów}
-	Aplikacja posiada 6 testów integracyjnych komponentów (CI-01 -- CI-06). Sprawdzono jak komponenty (między innymi te, które zostały przetestowane w poprzednim dziale) ze sobą współpracują. Przykładowo w teście CI-01 połączono testy (K-03 i K-04).
+	Aplikacja posiada 6 testów integracyjnych komponentów (CI-01 -- CI-06). Sprawdzono jak komponenty (między innymi te, które zostały przetestowane w poprzednim dziale) ze sobą współpracują. Przykładowo w teście CI-01 połączono testy K-03 i K-04.
 	
-	K-03 odpowiada za generowanie PIN-u, a K-04 za sparowanie użytkowników. W rzeczywistości jednak to jeden proces biznesowy. Senior może się sparować tylko kodem, który wcześniej utworzył opiekun. CI-01 łączy te kroki w jedną sekwencję na wspólnym stanie mock Prisma, dzięki czemu weryfikowano przepływ danych między nimi.
+	K-03 odpowiada za generowanie PIN-u, a K-04 za sparowanie użytkowników. W rzeczywistości jednak to jeden proces biznesowy. Podopieczny może się sparować tylko kodem, który wcześniej utworzył opiekun. CI-01 łączy te kroki w jedną sekwencję na współdzielonej atrapie \texttt{mock Prisma}, dzięki czemu weryfikowano przepływ danych między nimi.
 	
 	
 	\subsection{Testy integracyjne z bazą danych PostgreSQL}
 	Testy integracyjne korzystają z systemu zarządzania bazą PostgreSQL, jednak nie funkcjonują na bazie produkcyjnej czy deweloperskiej z prawdziwymi danymi użytkowników. Uruchamiana jest osobna, izolowana instancja bazy w kontenerze Docker na porcie 5434, przeznaczona wyłącznie na potrzeby testów.
 	
-	Usługi Expo Push i Firebase zostały jednak zastąpione atrapami usług zewnętrznych w celu uniknięcia niepotrzebnych kosztów.
+	Usługi Expo Push i Firebase zostały jednak zastąpione atrapami usług zewnętrznych w celu zachowania determinizmu, zapewnienia szybkości oraz uniknięcia niepotrzebnych kosztów.
 	\subsection{Testy kompleksowe (E2E)}
-	W ramach dwóch scenariuszy (E-01 oraz E-02) zweryfikowano realistyczne ścieżki korzystania z aplikacji. Podobnie jak w testach integracyjnych wykorzystano z prawdziwą bazę postgreSQL i zmockowano usługi push oraz cron.
+	W ramach dwóch scenariuszy (E-01 oraz E-02) zweryfikowano realistyczne ścieżki korzystania z aplikacji. Podobnie jak w testach integracyjnych wykorzystano z rzeczywistą bazę PostgreSQL i zastąpiono atrapami usługi powiadomień push oraz harmonogram Cron.
 	
 	\subsubsection{Scenariusz E-01}
-	Scenariusz pozytywny, gdzie wszystko zostało zrobione zgodnie z regułami
+	Scenariusz pozytywny:
 	\begin{enumerate}
-	\item Zakładamy konta opiekuna i seniora.
+	\item Zakładamy konta opiekuna i podopiecznego.
 	\item Opiekun generuje 6-cyfrowy PIN.
-	\item Senior wpisuje ten PIN i konta się łączą ze sobą.
+	\item Podopieczny wpisuje ten PIN i konta się łączą ze sobą.
 	\item Opiekun dodaje leki do apteczki.
 	\item Opiekun ustawia dawkę leku w harmonogramie.
 	\item Na liście harmonogramów widać ten wpis.
-	\item Senior potwierdza przyjęcie dawki (system zapisuje TAKEN albo LATE, zależnie od czasu).
-	\item Senior wysyła SOS.
-	\item Opiekun otwiera listę SOS seniora.
+	\item Podopieczny potwierdza przyjęcie dawki (system zapisuje TAKEN albo LATE, zależnie od czasu).
+	\item Podopieczny wysyła SOS.
+	\item Opiekun otwiera listę SOS podopiecznego.
 	\end{enumerate}
 	\subsubsection{Scenariusz E-02}
-	Scenariusz z negatywną ścieżką, gdzie użytkownik próbuje zrobić coś niedozwolonego.
+	Scenariusz z negatywną ścieżką, gdzie użytkownik próbuje zrobić coś niedozwolonego:
 	\begin{enumerate}
-		\item Zakładamy konto opiekuna i konto seniora — bez sparowania PIN-em.
-		\item Obcy opiekun próbuje dodać seniorowi wpis w harmonogramie.
-		\item System odmawia (brak uprawnień) — nie można zarządzać cudzym seniorem bez pairingu. Oczekujemy błędu 403
+		\item Zakładamy konto opiekuna i konto podopiecznego — bez sparowania PIN-em.
+		\item Obcy opiekun próbuje dodać podopiecznemu wpis w harmonogramie.
+		\item System odmawia (brak uprawnień) — nie można zarządzać cudzym kontem podopiecznego bez pairingu. Oczekujemy błędu 403 Forbidden.
 		
 	\end{enumerate}
 	\section{Testy wydajnościowe i obciążeniowe}
 	\label{sec:testy_wydajnościowe_i_obciążeniowe}
-	Testy wydajnościowe i obciążeniowe niosą za sobą różne cele. Testy wydajnościowe sprawdzają działanie aplikacji w normalnych warunkach użytkowania, określając punkty wymagające optymalizacji w celu zapewnienia działania zgodnego z oczekiwaniami. Testy obciążeniowe natomiast skupiają się na warunkach ekstremalnych, podczas występowania maksymalnego przewidywanego obciążenia. Dzięki ich przeprowadzeniu można sprawdzić reakcję aplikacji na nagły wzrost liczby użytkowników czy zapytań oraz zidentyfikować punkty mogące skutkować w takich sytuacjach.
+	Testy wydajnościowe i obciążeniowe realizują różne cele. Testy wydajnościowe sprawdzają działanie aplikacji w normalnych warunkach użytkowania, określając punkty wymagające optymalizacji w celu zapewnienia działania zgodnego z oczekiwaniami. Testy obciążeniowe natomiast skupiają się na warunkach ekstremalnych, podczas występowania maksymalnego przewidywanego obciążenia. Dzięki ich przeprowadzeniu można sprawdzić reakcję aplikacji na nagły wzrost liczby użytkowników lub zapytań.
 	\subsection{Testy obciążeniowe interfejsu API i zapytań bazodanowych}
-	Sprawdzono jak API i baza danych zachowują się przy trudniejszych żądaniach. Testy przeprowadzono lokalnie, aby uniknąć kosztów i ograniczeń hostingu Render. Przygotowano w Dockerze odizolowane kontenery backendu NestJS oraz PostgreSQL 15 z limitami zasobów zbliżonymi do darmowej wersji Render (0,5 vCPU i 512 MB RAM). ~\cite{Render_cennik}. Mimo dokładnego odwzorowania wyniki mogą się delikatnie różnić ze względu na brak cold start z platformy Render i inny hypervisor.
+	Sprawdzono, jak API i baza danych zachowują się przy trudniejszych żądaniach. Testy przeprowadzono lokalnie, aby uniknąć kosztów i ograniczeń hostingu Render. Przygotowano w Dockerze odizolowane kontenery backendu NestJS oraz PostgreSQL 15 z limitami zasobów zbliżonymi do darmowej wersji Render (0,5 vCPU i 512 MB RAM)~\cite{Render_cennik}. Mimo dokładnego odwzorowania wyniki mogą się delikatnie różnić ze względu na brak cold start z platformy Render i inny hiperwizor.
 	
-	Przed rozpoczęciem pomiaru zasilono bazę większą liczbą rekordów i wygenerowano równoległe żądania HTTP. W Teście L-01 sprawdzono, czy API szybko zwraca listę harmonogramów, gdy podopieczny ma 200 wpisów w bazie. Wykonano 100 zapytań naraz po 20 równolegle. W l-02 sprawdzono statystyki dawek przy 500 wpisach historii w bazie. 100 zapytań jednocześnie przy 20 przesłanych równolegle. W przeprowadzonym pomiarze oba scenariusze zakończyły się bez błędów. Czas L-01 wynosił 8288ms, a L-02 73016ms.
+	Przed rozpoczęciem pomiaru zasilono bazę większą liczbą rekordów i wygenerowano równoległe żądania HTTP. W teście L-01 sprawdzono, czy API szybko zwraca listę harmonogramów, gdy podopieczny ma 200 wpisów w bazie. Wykonano łącznie 100 żądań przy współbieżności 20. W teście l-02 sprawdzono statystyki dawek przy 500 wpisach historii w bazie. 100 zapytań jednocześnie przy 20 przesłanych równolegle. W przeprowadzonym pomiarze oba scenariusze zakończyły się bez błędów. Całkowity czas wykonania L-01 wynosił 8\,288~ms, a L-02 73\,016~ms.
 	
 	\subsection{Badanie niezawodności zadań cyklicznych (NestJS Cron)}
-	Cron jest usługą działającą w tle, która cyklicznie sprawdza zaplanowane zadania i uruchamia je, gdy czas wykonania się zgadza. Musimy brać pod uwagę ogromną liczbę zapytań jednocześnie, ponieważ ta technologia odpowiada za harmonogram, dawkowanie i potwierdzanie przyjęcia leku. Test CR-01 przyjmuje 1000 wpisów jednocześnie ze statusem leku "PENDING". Symultanicznie wszystkie te wiersze zostają zmienione na status "MISSED". Corn potrzebował na ten test dokładnie 7,1s co potwierdza, że zadania cykliczne są domykane w odpowiednim czasie mimo dużego wolumentu.
+	Cron jest usługą działającą w tle, która cyklicznie sprawdza zaplanowane zadania i uruchamia je, gdy czas wykonania się zgadza. Wzięto pod uwagę ogromną liczbę zapytań jednocześnie, ponieważ ta technologia wykonuje w tle cykliczne zadania, takie jak wysyłka powiadomień i oznaczanie przeterminowanych dawek na status \texttt{MISSED}. Symultanicznie wszystkie te wiersze zostają zmienione na status \texttt{MISSED}. Cron potrzebował na ten test dokładnie 7,1~s, co potwierdza, że zadania cykliczne są domykane w odpowiednim czasie mimo dużego wolumentu.
 	
 	\subsection{Pomiar opóźnień krytycznych (SOS)}
-	Powiadomienia krytyczne SOS są obsługiwane przez zewnętrzną usługę Firebase FCM (Firebase Cloud Messaging). Firebase to platforma chmurowa oferująca gotowe usługi dla aplikacji mobilnych i webowych. a FCM służy do przesyłania powiadomień push na urządzenia mobilne. Zdecydowano się na nią w aplikacji ze względu na potrzebę odizolowania logiki systemu SOS od innych powiadomień oraz zwiększoną szanse na wybudzenie telefonu. Powiadomienia FCM mają wysoki priorytet, więc są w stanie wybudzić telefon opiekuna nawet przy trybie uśpienia aplikacji i niskim oszczędzaniu energii. ~\cite{Firebase}
+	Powiadomienia krytyczne SOS są obsługiwane przez zewnętrzną usługę Firebase FCM (Firebase Cloud Messaging). Firebase to platforma chmurowa oferująca gotowe usługi dla aplikacji mobilnych i webowych, a FCM służy do przesyłania powiadomień push na urządzenia mobilne. Zdecydowano się na nią w aplikacji ze względu na potrzebę odizolowania logiki systemu SOS od innych powiadomień oraz zwiększoną szansę na wybudzenie telefonu. Powiadomienia FCM mają wysoki priorytet, więc są w stanie wybudzić telefon opiekuna nawet przy trybie uśpienia aplikacji i trybie oszczędzania energii~\cite{Firebase}.
 	
-	Gdy podopieczny uruchomi alarm SOS backend zapisuje zdarzenie w bazie Postgres. Szukamy sparowanych opiekunów i ich tokeny. Następnie przekazujemy dane usłudze FCM, która przesyła powiadomienie opiekunowi. Jeśli Firebase zwróci brak wysyłki lub jest wyłączony to próbujemy przekazać wiadomość poprzez expo push.
+	Gdy podopieczny uruchomi alarm SOS, backend zapisuje zdarzenie w bazie PostgreSQL. System sprawdza sparowanych opiekunów i ich tokeny. Następnie przekazuje dane usłudze FCM, która przesyła powiadomienie opiekunowi. Jeśli Firebase zwróci błąd wysyłki lub jest wyłączony to backend próbuje przekazać wiadomość poprzez Expo Push.
 	
- 	W teście obciążeniowym S-01 ścieżki SOS mierzono czas obsługi żądania przez backend oraz trwały zapis zdarzenia w bazie danych. Weryfikacji nie kierowano na samą usługę Firebase Cloud Messaging, ponieważ dostawa powiadomienia zależy od infrastruktury Google i urządzenia opiekuna, a nie od działania serwera aplikacji. Obciążanie zewnętrznego kanału push nie pozwalałoby rzetelnie ocenić wydajności własnego API. Dostawę na urządzenie weryfikowano ręcznie, poza testem obciążeniowym. Alternatywę Expo push sprawdzono już w teście F-02.
+ 	W teście obciążeniowym S-01 ścieżki SOS mierzono czas obsługi żądania przez backend oraz trwały zapis zdarzenia w bazie danych. Weryfikacji nie kierowano na samą usługę Firebase Cloud Messaging, ponieważ dostawa powiadomienia zależy od infrastruktury Google i urządzenia opiekuna, a nie od działania serwera aplikacji. Obciążanie zewnętrznego kanału push nie pozwalałoby rzetelnie ocenić wydajności własnego API. Dostawę na urządzenie weryfikowano ręcznie, poza testem obciążeniowym. Alternatywę Expo Push sprawdzono już w teście F-02.
  	
- 	Ponownie ograniczono backend, aby przypominał ograniczenia darmowego systemu Render. Przy 200 żądaniach każde zakończyło się sukcesem, a czas odpowiedzi wyniósł średnio 1,5s.
+ 	Ponownie ograniczono backend, aby przypominał ograniczenia darmowego planu hostingu Render. Przy 200 żądaniach każde zakończyło się sukcesem, a czas odpowiedzi wyniósł średnio 1,5~s.
 	\section{Automatyzacja procesu testowania w środowisku GitHub}
-	Osoba odpowiedzialna za aktualizacje aplikacji na sklep play nie może martwić się, że wprowadzone przez programistów zmiany na gałęzi głównej "main" posiadają błędy krytyczne. Ujednolicono system testów tak, aby błąd programistów nie zniszczył funkcjonowania już opublikowanej aplikacji. Z tego powodu posłużono się usługą Git Actions powstałej do automatyzacji zarządzania repozytorium github.
+	Osoba odpowiedzialna za aktualizacje aplikacji na sklep play nie może martwić się, że wprowadzone przez programistów zmiany na gałęzi głównej \texttt{main} posiadają błędy krytyczne. Ujednolicono system testów tak, aby błąd programistów nie zniszczył funkcjonowania już opublikowanej aplikacji. Z tego powodu posłużono się usługą Git Actions powstałej do automatyzacji zarządzania repozytorium github.
 	\subsection{Architektura potoku ciągłej integracji (GitHub Actions)}
-	Fail-fast to proces w którym jak najszybciej zbieramy informacje zwrotne o błędach i brakach. Zależy nam, aby szybsze i mniejsze testy były sprawdzane na samym początku, aby wykryć błąd w podstawie. Dlatego kolejność sprawdzania testów zrobiono stosując się to wcześniej wspomnianej piramidy testów. Sprawia to, że lekkie testy badające mniejsze obszary zastaną zweryfikowane priorytetowo. Pozwala to zachować przejrzystość testów, ułatwia programistą znalezienie przyczyny oraz przyspiesza proces. ~\cite{FailFast}
+	Fail-fast to proces w którym jak najszybciej zbieramy informacje zwrotne o błędach i brakach. Zależy nam, aby szybsze i mniejsze testy były sprawdzane na samym początku, aby wykryć błąd w podstawie. Dlatego kolejność sprawdzania testów zrobiono stosując się to wcześniej wspomnianej piramidy testów. Sprawia to, że lekkie testy badające mniejsze obszary zastaną zweryfikowane priorytetowo. Pozwala to zachować przejrzystość testów, ułatwia programistą znalezienie przyczyny oraz przyspiesza proces ~\cite{FailFast}.
 	
-	Wszystkie testy można lokalnie uruchomić poprzez \textbf{npm test}. Zwracana jest rozbudowana tabela z wynikiem, czasem wykonania testów oraz ścieżką do pliku z testem. Na testy obciążeniowe nałożono racjonalny maksymalny czas wykonania testów. 
+	Wszystkie testy można lokalnie uruchomić poprzez \texttt{npm test}. Zwracana jest rozbudowana tabela z wynikiem, czasem wykonania testów oraz ścieżką do pliku z testem. Na testy obciążeniowe nałożono racjonalny maksymalny czas wykonania testów. 
 	\subsection{Konfiguracja izolowanego środowiska bazodanowego w potoku CI}
-	Podczas testów korzystano z lokalnego środowiska docker. Jednak z powodu potrzeby automatycznego uruchamiania testów z poziomu git, skonfigurowano potok CI. CI to automatyzacja drogi kodu od commita na serwer. Ciągła integracja automatycznie buduje i testuje kod po każdej zmianie, a ciągłe dostarczanie lub wdrażanie przygotowuje go do wydania albo wdraża na produkcję. ~\cite{CI}. W tym celu uruchamiamy gotową i czystą baze PostgreSQL w wykonujemy migrajce prisma.
+	Podczas testów korzystano z lokalnego środowiska docker. Jednak z powodu potrzeby automatycznego uruchamiania testów z poziomu git, skonfigurowano potok CI. CI to automatyzacja drogi kodu od commita na serwer. Ciągła integracja automatycznie buduje i testuje kod po każdej zmianie, a ciągłe dostarczanie lub wdrażanie przygotowuje go do wydania albo wdraża na produkcję~\cite{CI}. W tym celu uruchamiamy gotową i czystą baze PostgreSQL w wykonujemy migrajce prisma.
 	\subsection{Kontrola pokrycia kodu (Code Coverage) i ochrona gałęzi głównej}
 	Przy każdej próbuje przesłania nowego kodu na główną gałąź uruchamiane są wszystkie utworzone testy. Sama informacja o poprawnym zakończeniu testów automatycznych nie gwarantuje, że weryfikacją objęto wszystkie kluczowe ścieżki logiczne systemu. W celu obiektywnej oceny stopnia przetestowania warstwy serwerowej w potoku ciągłej integracji uruchomiono mechanizm analizy pokrycia kodu wbudowany w framework Jest (flaga --coverage). Obejmie ona 4 metryki:
 	\begin{enumerate}
-		\item Lines (linie) - Sprawdza czy dana linia kodu została wykonana,
-		\item Statements (instrukcje) - odsetek instrukcji języka; jedna linia może zawierać więcej niż jedną instrukcję,
-		\item Functions (funkcje) - odsetek funkcji wywołanych przynajmniej raz,
-		\item Branches (gałęzie) - odsetek ścieżek decyzji (if/else, operator warunkowy, ||, switch), które zostały przejście w trakcie testów.
+		\item Lines (linie) -- Sprawdza czy dana linia kodu została wykonana,
+		\item Statements (instrukcje) -- odsetek instrukcji języka; jedna linia może zawierać więcej niż jedną instrukcję,
+		\item Functions (funkcje) -- odsetek funkcji wywołanych przynajmniej raz,
+		\item Branches (gałęzie) -- odsetek ścieżek decyzji (\texttt{if/else}, operator warunkowy, \texttt{||}), które zostały przejście w trakcie testów.
 	\end{enumerate}
 	
-	Pomiar nie obejmuje całego repozytorium. Dla backendu wliczany jest kod produkcyjny z katalogu \textbf{backend/src}, z wyłączeniem plików testowych \textbf{*.spec.ts} oraz pliku startowego \textbf{mian.ts}. Dla frontendu wliczane są helpery z \textbf{utils}, moduł \textbf{i18n} oraz \textbf{constants/notificationSounds.ts}. Ścieżki użytkownika, współpraca z bazą PostgreSQL oraz wymagania niefunkcjonalne są sprawdzane osobno: testami integracyjnymi, E2E i NFR.
+	Pomiar nie obejmuje całego repozytorium. Dla backendu wliczany jest kod produkcyjny z katalogu \texttt{backend/src}, z wyłączeniem plików testowych \texttt{*.spec.ts} oraz pliku startowego \texttt{mian.ts}. Dla frontendu wliczane są helpery z \texttt{utils}, moduł \texttt{i18n} oraz \texttt{constants/notificationSounds.ts}. Ścieżki użytkownika, współpraca z bazą PostgreSQL oraz wymagania niefunkcjonalne są sprawdzane osobno: testami integracyjnymi, E2E i NFR.
 	
 	\begin{figure}[H]
 		\centering
 		\includegraphics[width=0.7\linewidth]{coverage}
-		\caption{}
 		\label{fig:coverage}
-		\caption[Code coverage]{Code coverage - opracowanie własne na podstawie wyniku kodu}
+		\caption[Code coverage]{Code coverage -- opracowanie własne na podstawie wyniku kodu}
 	\end{figure}
 	
 	Na każdą z tych metryk został ustawiony obowiązkowy próg procentowy do spełnienia bez którego nie da się wrzucić zmian na główną gałąź aplikacji. Sprawia to, że kwestia testów nie zostanie zaniedbana wraz z rozwojem aplikacji.
 	\begin{table}[htbp]
 		\centering
 		\caption{Wyniki pokrycia kodu oraz progi egzekwowane w potoku CI}
-		\label{tab:coverage}
+		\label{tab:coverage--wynik}
 		\begin{tabular}{lcccc}
 			\hline
 			Warstwa & Linie & Instrukcje & Funkcje & Gałęzie \\
