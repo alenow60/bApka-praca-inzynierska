@@ -388,47 +388,72 @@ describe('A-02 paired caretaker', () => {
  	
  	Ponownie ograniczono backend, aby przypominał ograniczenia darmowego planu hostingu Render. Przy 200 żądaniach każde zakończyło się sukcesem, a czas odpowiedzi wyniósł średnio 1,5~s.
 	\section{Automatyzacja procesu testowania w środowisku GitHub}
-	Osoba odpowiedzialna za aktualizacje aplikacji na sklep play nie może martwić się, że wprowadzone przez programistów zmiany na gałęzi głównej \texttt{main} posiadają błędy krytyczne. Ujednolicono system testów tak, aby błąd programistów nie zniszczył funkcjonowania już opublikowanej aplikacji. Z tego powodu posłużono się usługą Git Actions powstałej do automatyzacji zarządzania repozytorium github.
+	Osoba odpowiedzialna za aktualizacje aplikacji w Sklepie Google Play musi mieć pewność, że zmiany scalane z gałęzią główną \texttt{main} nie zawierają błędów krytycznych. Ujednolicono system testów tak, aby błąd programistów nie zaburzył działania już opublikowanej aplikacji. Z tego powodu posłużono się usługą GitHub Actions powstałą do automatyzacji zarządzania repozytorium w serwisie GitHub.
 	\subsection{Architektura potoku ciągłej integracji (GitHub Actions)}
-	Fail-fast to proces w którym jak najszybciej zbieramy informacje zwrotne o błędach i brakach. Zależy nam, aby szybsze i mniejsze testy były sprawdzane na samym początku, aby wykryć błąd w podstawie. Dlatego kolejność sprawdzania testów zrobiono stosując się to wcześniej wspomnianej piramidy testów. Sprawia to, że lekkie testy badające mniejsze obszary zastaną zweryfikowane priorytetowo. Pozwala to zachować przejrzystość testów, ułatwia programistą znalezienie przyczyny oraz przyspiesza proces ~\cite{FailFast}.
+	Projekt oparty jest na zasadzie wczesnego wykrywania błędów~\textit{fail-fast}. Jest to proces, w którym sprawdzamy najpierw małe i szybkie obszary, co pozwala wykrywać błąd szybko i w samej podstawie. Dlatego kolejność sprawdzania testów ustalono stosując się do wcześniej wspomnianej piramidy testów.
 	
-	Wszystkie testy można lokalnie uruchomić poprzez \texttt{npm test}. Zwracana jest rozbudowana tabela z wynikiem, czasem wykonania testów oraz ścieżką do pliku z testem. Na testy obciążeniowe nałożono racjonalny maksymalny czas wykonania testów. 
+	Potok ciągłej integracji uruchamiany jest automatycznie dla zdarzeń \texttt{push} oraz \texttt{pull\_request}. Wprowadzenie zmian na gałąź główną \texttt{main} wymaga pozytywnego wyniku sprawdzeń \texttt{Isolated DB tests} (Testy jednostkowe, kontraktowe i komponentowe), \texttt{NFR} (testy obciążeniowe) oraz \texttt{Coverage} (pokrycie kodu). Lokalnie zestaw testów uruchamiany jest poleceniem \texttt{npm test}, które prezentuje podsumowanie wyników, czasu wykonania oraz ścieżek do plików testowych. Na testy obciążeniowe nałożono ograniczony maksymalny czas wykonania:
+	\begin{table}[H]
+		\centering
+		\caption[Limity czasowe testów obciążeniowych]{Limity czasowe testów obciążeniowych egzekwowane w potoku CI. Źródło: opracowanie własne.}
+		\label{tab:nfr-limity}
+		\vspace{4pt}
+		\small
+		\renewcommand{\arraystretch}{1.25}
+		\begin{tabular}{lcc}
+			\toprule
+			\textbf{Test} & \textbf{p95} & \textbf{Czas przebiegu} \\
+			\midrule
+			\texttt{L-01}  & 8~s  & 30~s  \\
+			\texttt{L-02}  & 20~s & 120~s \\
+			\texttt{CR-01} & ---  & 20~s  \\
+			\texttt{S-01}  & 8~s  & 30~s  \\
+			\bottomrule
+		\end{tabular}
+	\end{table}
+	
 	\subsection{Konfiguracja izolowanego środowiska bazodanowego w potoku CI}
-	Podczas testów korzystano z lokalnego środowiska docker. Jednak z powodu potrzeby automatycznego uruchamiania testów z poziomu git, skonfigurowano potok CI. CI to automatyzacja drogi kodu od commita na serwer. Ciągła integracja automatycznie buduje i testuje kod po każdej zmianie, a ciągłe dostarczanie lub wdrażanie przygotowuje go do wydania albo wdraża na produkcję~\cite{CI}. W tym celu uruchamiamy gotową i czystą baze PostgreSQL w wykonujemy migrajce prisma.
+	Podczas testów korzystano z lokalnego środowiska Docker. Jednak z powodu potrzeby automatycznego uruchamiania testów z poziomu serwerów wykonawczych platformy GitHub Actions skonfigurowano potok CI. CI to automatyzacja drogi kodu od momentu zapisania zmiany do jej integracji w repozytorium. Ciągła integracja automatycznie buduje i testuje kod po każdej zmianie, a ciągłe dostarczanie lub wdrażanie przygotowuje go do wydania albo wdraża na produkcję~\cite{CI}. W tym celu uruchamiamy gotową i czystą bazę PostgreSQL, a następnie wykonujemy migracje Prisma.
 	\subsection{Kontrola pokrycia kodu (Code Coverage) i ochrona gałęzi głównej}
-	Przy każdej próbuje przesłania nowego kodu na główną gałąź uruchamiane są wszystkie utworzone testy. Sama informacja o poprawnym zakończeniu testów automatycznych nie gwarantuje, że weryfikacją objęto wszystkie kluczowe ścieżki logiczne systemu. W celu obiektywnej oceny stopnia przetestowania warstwy serwerowej w potoku ciągłej integracji uruchomiono mechanizm analizy pokrycia kodu wbudowany w framework Jest (flaga --coverage). Obejmie ona 4 metryki:
+	Przy każdej próbie przesłania nowego kodu na główną gałąź uruchamiane są wszystkie utworzone testy. Sama informacja o poprawnym zakończeniu testów automatycznych nie gwarantuje, że weryfikacją objęto wszystkie kluczowe ścieżki logiczne systemu. W celu obiektywnej oceny stopnia przetestowania backendu i frontendu w potoku ciągłej integracji uruchomiono mechanizm analizy pokrycia kodu wbudowany w framework Jest (flaga \texttt{--coverage}). Analiza ta obejmuje cztery metryki:
 	\begin{enumerate}
-		\item Lines (linie) -- Sprawdza czy dana linia kodu została wykonana,
+		\item Lines (linie) -- sprawdza odsetek linii kodu wykonanych podczas testów,
 		\item Statements (instrukcje) -- odsetek instrukcji języka; jedna linia może zawierać więcej niż jedną instrukcję,
 		\item Functions (funkcje) -- odsetek funkcji wywołanych przynajmniej raz,
-		\item Branches (gałęzie) -- odsetek ścieżek decyzji (\texttt{if/else}, operator warunkowy, \texttt{||}), które zostały przejście w trakcie testów.
+		\item Branches (gałęzie) -- odsetek ścieżek decyzji (\texttt{if/else}, operator warunkowy, \texttt{||}), które zostały wykonane w trakcie testów.
 	\end{enumerate}
 	
-	Pomiar nie obejmuje całego repozytorium. Dla backendu wliczany jest kod produkcyjny z katalogu \texttt{backend/src}, z wyłączeniem plików testowych \texttt{*.spec.ts} oraz pliku startowego \texttt{mian.ts}. Dla frontendu wliczane są helpery z \texttt{utils}, moduł \texttt{i18n} oraz \texttt{constants/notificationSounds.ts}. Ścieżki użytkownika, współpraca z bazą PostgreSQL oraz wymagania niefunkcjonalne są sprawdzane osobno: testami integracyjnymi, E2E i NFR.
+	Pomiar nie obejmuje całego repozytorium. Dla backendu wliczany jest kod produkcyjny z katalogu \texttt{backend/src}, z wyłączeniem plików testowych \texttt{*.spec.ts} oraz pliku startowego \texttt{main.ts}. Dla frontendu wliczane są funkcje pomocnicze z \texttt{utils}, moduł \texttt{i18n} oraz \texttt{constants/notificationSounds.ts}. Ścieżki użytkownika, współpraca z bazą PostgreSQL oraz wymagania niefunkcjonalne są sprawdzane osobno: testami integracyjnymi, E2E i NFR.
 	
 	\begin{figure}[H]
 		\centering
 		\includegraphics[width=0.7\linewidth]{coverage}
-		\label{fig:coverage}
 		\caption[Code coverage]{Code coverage -- opracowanie własne na podstawie wyniku kodu}
+		\label{fig:coverage}
+		
 	\end{figure}
 	
-	Na każdą z tych metryk został ustawiony obowiązkowy próg procentowy do spełnienia bez którego nie da się wrzucić zmian na główną gałąź aplikacji. Sprawia to, że kwestia testów nie zostanie zaniedbana wraz z rozwojem aplikacji.
-	\begin{table}[htbp]
+	Na każdą z tych metryk został ustawiony obowiązkowy próg procentowy do spełnienia, bez którego nie da się scalić zmian na główną gałąź aplikacji. Sprawia to, że kwestia testów nie zostanie zaniedbana wraz z rozwojem aplikacji.
+	\begin{table}[H]
 		\centering
-		\caption{Wyniki pokrycia kodu oraz progi egzekwowane w potoku CI}
+		\caption[Wyniki pokrycia kodu oraz progi egzekwowane w potoku CI]{Wyniki pokrycia kodu oraz progi egzekwowane w potoku CI. Źródło: opracowanie własne.}
 		\label{tab:coverage--wynik}
+		\vspace{4pt}
+		\small
+		\renewcommand{\arraystretch}{1.25}
 		\begin{tabular}{lcccc}
-			\hline
-			Warstwa & Linie & Instrukcje & Funkcje & Gałęzie \\
-			\hline
-			Backend -- wynik & 72,33\% & 71,27\% & 67,59\% & 59,46\% \\
-			Backend -- próg  & 70\%    & 68\%    & 65\%    & 55\%    \\
+			\toprule
+			\textbf{Warstwa} & \textbf{Linie} & \textbf{Instrukcje} & \textbf{Funkcje} & \textbf{Gałęzie} \\
+			\midrule
+			Backend -- wynik  & 72,33\% & 71,27\% & 67,59\% & 59,46\% \\
+			Backend -- próg   & 70\%    & 68\%    & 65\%    & 55\%    \\
 			Frontend -- wynik & 49,51\% & 47,83\% & 50,80\% & 39,81\% \\
 			Frontend -- próg  & 47\%    & 45\%    & 48\%    & 37\%    \\
-			\hline
+			\bottomrule
 		\end{tabular}
 	\end{table}
+	Progi w potoku CI wyznaczono względem aktualnych wyników jako punkt odniesienia, z bezpiecznym marginesem ok. 2,3--4,5 punktu procentowego poniżej bieżącego stanu, co blokuje regresję pokrycia przy dalszym rozwoju kodu. Niższy wynik pokrycia gałęzi po stronie warstwy klienckiej wynika ze świadomego skupienia priorytetów testowych na krytycznej logice backendu oraz obecności pobocznych ścieżek warunkowych w modułach pomocniczych.
+	
 	
 	\section{Podsumowanie i analiza wyników badań}
 	Pisząc testy do aplikacji nie da się dostać gwarancji, że jest ich wystarczająco. Ilość i typ testów zależy tylko od umiejętności osób, które je piszą. Testy aplikacji zostały przeprowadzone według zalecanych metryk oraz zautomatyzowane. Pamiętać należy o regularnym aktualizowaniu i dodawaniu nowych wraz z rozwojem aplikacji.
